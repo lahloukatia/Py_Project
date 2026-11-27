@@ -27,6 +27,7 @@ class MetadataError(Exception):
 
 @dataclass
 class AudioMetadata:
+    """Métadonnées d'un morceau (tags ID3 ou Vorbis comment + propriétés techniques du flux audio)."""
     path: str
     format: str = ""            
     title: str = ""
@@ -45,13 +46,16 @@ class AudioMetadata:
 
     @property
     def duration_str(self) -> str:
+        """Durée au format minutes:secondes (ex. 3:07)."""
         minutes, seconds = divmod(int(round(self.duration)), 60)
         return f"{minutes}:{seconds:02d}"
 
     def to_dict(self) -> dict:
+        """Renvoie les métadonnées sous forme de dictionnaire."""
         return asdict(self)
 
     def __str__(self) -> str:
+        """Texte multi-lignes affiché par la console et par la GUI."""
         lines = [
             f"Fichier      : {self.path}",
             f"Format       : {self.format}",
@@ -91,6 +95,7 @@ def _first(tags, *keys) -> str:
 
 
 def _from_mp3(path: str) -> AudioMetadata:
+    """Lit les métadonnées d'un fichier MP3 (tags ID3 : TIT2, TPE1, TALB...)."""
     audio = MP3(path)
     meta = AudioMetadata(path=path, format="MP3")
     meta.duration = audio.info.length
@@ -116,6 +121,7 @@ def _from_mp3(path: str) -> AudioMetadata:
 
 
 def _from_flac(path: str) -> AudioMetadata:
+    """Lit les métadonnées d'un fichier FLAC (Vorbis comment : title, artist, album...)."""
     audio = FLAC(path)
     meta = AudioMetadata(path=path, format="FLAC")
     meta.duration = audio.info.length

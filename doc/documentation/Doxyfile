@@ -1,0 +1,37 @@
+# Configuration Doxygen du projet. À lancer DEPUIS LA RACINE du dépôt :
+#     doxygen doc/documentation/Doxyfile
+# Résultat : doc/documentation/html/index.html
+# (Doxygen : https://www.doxygen.nl/  -  sous Ubuntu : sudo apt install doxygen graphviz)
+
+PROJECT_NAME           = "Bibliothèque musicale MP3 / FLAC"
+PROJECT_BRIEF          = "Métadonnées, playlists XSPF, lecture, tags et albums (CLI + GUI) - L3 I Python 2026-2027"
+OUTPUT_LANGUAGE        = French
+OUTPUT_DIRECTORY       = doc/documentation
+HTML_OUTPUT            = html
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+
+# Sources : tout le dossier src (library, cli, gui, tests-auto) + la page d'accueil
+INPUT                  = src doc/documentation/mainpage.md
+FILE_PATTERNS          = *.py *.md
+RECURSIVE              = YES
+EXCLUDE_PATTERNS       = */__pycache__/*
+USE_MDFILE_AS_MAINPAGE = doc/documentation/mainpage.md
+
+# Python : les docstrings """...""" sont lues comme documentation
+OPTIMIZE_OUTPUT_JAVA   = YES
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+SOURCE_BROWSER         = YES
+GENERATE_TREEVIEW      = YES
+WARN_IF_UNDOCUMENTED   = YES
+
+# Diagrammes (nécessite Graphviz)
+HAVE_DOT               = YES
+UML_LOOK               = YES
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = NO
+DOT_IMAGE_FORMAT       = svg

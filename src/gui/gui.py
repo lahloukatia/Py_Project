@@ -31,11 +31,14 @@ BLANC = "#FFF9F1"
 
 
 def friendly_error(error):
+    """Texte lisible d'une exception (son message, ou son nom de classe s'il est vide)."""
     return str(error) or type(error).__name__
 
 
 class MusicGUI:
+    """Fenêtre principale : liste des morceaux, lecteur, métadonnées, édition des tags, album et paroles, playlists XSPF."""
     def __init__(self, root):
+        """Crée la fenêtre, l'état de l'application (liste, lecteur, cache des métadonnées) et lance la surveillance du lecteur."""
         self.root = root
         self.root.title("Bibliothèque musicale MP3 / FLAC")
         self.root.geometry("1170x760")
@@ -58,6 +61,7 @@ class MusicGUI:
         self.root.after(500, self._poll_player)
 
     def _configure_style(self):
+        """Définit le thème (couleurs crème/caramel) des widgets ttk."""
         style = ttk.Style(self.root)
         style.theme_use("clam")
         style.configure("TFrame", background=CREME)
@@ -72,6 +76,7 @@ class MusicGUI:
                   padding=[("selected", (12, 8))])
 
     def _build(self):
+        """Construit tous les widgets : boutons, liste des morceaux, commandes de lecture, onglets, barre d'état."""
         header = ttk.Frame(self.root)
         header.pack(fill="x", padx=18, pady=(15, 8))
         ttk.Label(header, text="Ma bibliothèque musicale", style="Title.TLabel").pack(anchor="w")
@@ -144,6 +149,7 @@ class MusicGUI:
         status.pack(fill="x", side="bottom")
 
     def _text_area(self, parent):
+        """Crée une zone de texte en lecture seule avec ascenseur et la renvoie."""
         frame = ttk.Frame(parent)
         frame.pack(fill="both", expand=True, padx=8, pady=(0, 8))
         widget = tk.Text(frame, wrap="word", bg=BLANC, fg=CHOCOLAT, relief="flat",
@@ -156,20 +162,24 @@ class MusicGUI:
 
     @staticmethod
     def _set_text(widget, text):
+        """Remplace le contenu d'une zone de texte en lecture seule."""
         widget.configure(state="normal")
         widget.delete("1.0", "end")
         widget.insert("1.0", text)
         widget.configure(state="disabled")
 
     def selected_index(self):
+        """Indice du morceau sélectionné dans la liste, ou None."""
         selection = self.listbox.curselection()
         return selection[0] if selection else None
 
     def selected_path(self):
+        """Chemin du morceau sélectionné, ou None."""
         index = self.selected_index()
         return self.paths[index] if index is not None and index < len(self.paths) else None
 
     def _set_files(self, paths, description):
+        """Remplace la liste des morceaux (arrête la lecture, vide les caches) et sélectionne le premier."""
         self.stop()
         self.paths = list(paths)
         self.track_meta.clear()
@@ -187,11 +197,13 @@ class MusicGUI:
             self.show_selected()
 
     def choose_folder(self):
+        """Boîte de dialogue de choix d'un dossier, puis exploration de celui-ci."""
         folder = filedialog.askdirectory(parent=self.root, title="Choisir un dossier de musique", initialdir=self.directory or str(Path.home()))
         if folder:
             self.load_directory(folder)
 
     def load_directory(self, folder):
+        """Explore le dossier récursivement et affiche les MP3/FLAC valides (les faux fichiers sont comptés comme rejetés)."""
         try:
             if hasattr(explorer, "explore"):
                 result = explorer.explore(folder)
@@ -213,18 +225,21 @@ class MusicGUI:
             messagebox.showinfo("Aucun fichier audio", "Aucun MP3/FLAC valide trouvé dans ce dossier.", parent=self.root)
 
     def refresh(self):
+        """Relance l'exploration du dossier courant."""
         if self.directory:
             self.load_directory(self.directory)
         else:
             self.status_var.set("Ouvrez un dossier pour actualiser son contenu.")
 
     def open_playlist_dialog(self):
+        """Boîte de dialogue de choix d'une playlist XSPF à ouvrir."""
         path = filedialog.askopenfilename(parent=self.root, title="Ouvrir une playlist XSPF",
                                           filetypes=[("Playlists XSPF", "*.xspf"), ("Tous les fichiers", "*.*")])
         if path:
             self.open_playlist(path)
 
     def open_playlist(self, path):
+        """Charge une playlist XSPF (chemins absolus, relatifs ou file://) et signale les fichiers manquants."""
         try:
             raw_paths = load_playlist(path)
         except Exception as exc:
@@ -250,6 +265,7 @@ class MusicGUI:
             messagebox.showinfo("Playlist vide", "Ce fichier XSPF ne contient aucune piste.", parent=self.root)
 
     def save_playlist_dialog(self):
+        """Enregistre la liste affichée dans une playlist XSPF choisie par l'utilisateur."""
         if not self.paths:
             messagebox.showinfo("Playlist vide", "Chargez d'abord des morceaux.", parent=self.root)
             return
@@ -272,11 +288,13 @@ class MusicGUI:
             messagebox.showwarning("Morceaux ignorés", f"{len(errors)} fichier(s) illisible(s) n'ont pas été ajoutés.", parent=self.root)
 
     def _metadata_for(self, path):
+        """Métadonnées d'un fichier, lues une seule fois puis gardées en cache."""
         if path not in self.track_meta:
             self.track_meta[path] = extract_metadata(path)
         return self.track_meta[path]
 
     def show_selected(self, event=None):
+        """Affiche les métadonnées du morceau sélectionné dans l'onglet « Métadonnées »."""
         path = self.selected_path()
         if not path:
             return
@@ -288,11 +306,13 @@ class MusicGUI:
         self._set_text(self.meta_text, str(meta) + f"\nChemin complet : {meta.path}")
 
     def _ensure_player(self):
+        """Crée le lecteur audio à la première utilisation."""
         if self.player is None:
             self.player = AudioPlayer()
         return self.player
 
     def play_selected(self):
+        """Joue le morceau sélectionné."""
         path = self.selected_path()
         if not path:
             messagebox.showinfo("Lecture", "Sélectionnez d'abord un morceau.", parent=self.root)
@@ -308,18 +328,21 @@ class MusicGUI:
         self.now_var.set(f"Lecture : {os.path.basename(path)}")
 
     def pause(self):
+        """Met la lecture en pause."""
         if self.player and self.playing_index is not None and not self.paused:
             self.player.pause()
             self.paused = True
             self.now_var.set("Lecture en pause")
 
     def resume(self):
+        """Reprend la lecture après une pause."""
         if self.player and self.playing_index is not None and self.paused:
             self.player.resume()
             self.paused = False
             self.now_var.set(f"Lecture : {os.path.basename(self.paths[self.playing_index])}")
 
     def stop(self):
+        """Arrête la lecture."""
         if self.player:
             self.player.stop()
         self.playing_index = None
@@ -328,6 +351,7 @@ class MusicGUI:
 
     def _poll_player(self):
         # Enchaîne les morceaux sans bloquer l'interface Tkinter.
+        """Toutes les 500 ms : passe au morceau suivant quand le courant est fini (sans bloquer Tkinter)."""
         try:
             if self.player and self.playing_index is not None and not self.paused and not self.player.is_playing():
                 next_index = self.playing_index + 1
@@ -346,6 +370,7 @@ class MusicGUI:
             self.root.after(500, self._poll_player)
 
     def edit_tags(self):
+        """Ouvre la fenêtre de modification des tags du morceau sélectionné."""
         path = self.selected_path()
         if not path:
             messagebox.showinfo("Tags", "Sélectionnez d'abord un morceau.", parent=self.root)
@@ -374,6 +399,7 @@ class MusicGUI:
         form.columnconfigure(1, weight=1)
 
         def save():
+            """Enregistre les tags modifiés dans le fichier puis rafraîchit l'affichage."""
             old = current_tags(meta)
             changes = {key: widget.get().strip() for key, widget in entries.items()
                        if widget.get().strip() != old[key]}
@@ -394,6 +420,7 @@ class MusicGUI:
         ttk.Button(dialog, text="Enregistrer les modifications", command=save).pack(pady=14)
 
     def search_album(self):
+        """Lance en arrière-plan la recherche de l'album et des paroles via les API Web."""
         path = self.selected_path()
         if not path:
             messagebox.showinfo("Album", "Sélectionnez d'abord un morceau.", parent=self.root)
@@ -412,6 +439,7 @@ class MusicGUI:
         self._set_text(self.album_text, f"Recherche de « {meta.album} »…\nTéléchargement des informations et des paroles, veuillez patienter.")
 
         def worker():
+            """Tâche du thread de recherche : interroge les API Web puis renvoie le résultat à l'interface."""
             try:
                 info = fetch_album_info(meta.album_artist or meta.artist, meta.album, with_lyrics=True)
                 result = (info, None)
@@ -422,6 +450,7 @@ class MusicGUI:
         threading.Thread(target=worker, daemon=True).start()
 
     def _album_result(self, serial, info, error):
+        """Affiche l'album trouvé et les paroles (ignoré si une recherche plus récente a été lancée)."""
         if serial != self.request_serial:
             return
         self.album_btn.configure(state="normal")
@@ -437,12 +466,14 @@ class MusicGUI:
         self.status_var.set(f"Album trouvé : {info.title} — {len(info.tracks)} piste(s)")
 
     def open_cover(self):
+        """Ouvre l'URL de la pochette de l'album dans le navigateur."""
         if not self.album_info or not self.album_info.cover_url:
             messagebox.showinfo("Pochette", "Aucune pochette disponible. Recherchez d'abord un album.", parent=self.root)
             return
         webbrowser.open(self.album_info.cover_url)
 
     def close(self):
+        """Arrête le lecteur et ferme la fenêtre."""
         self.request_serial += 1
         if self.player:
             try:
@@ -453,6 +484,7 @@ class MusicGUI:
 
 
 def main():
+    """Lance l'interface graphique."""
     root = tk.Tk()
     MusicGUI(root)
     root.mainloop()

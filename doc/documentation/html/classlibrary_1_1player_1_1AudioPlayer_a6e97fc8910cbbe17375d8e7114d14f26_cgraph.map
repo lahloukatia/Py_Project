@@ -1,0 +1,11 @@
+<map id="library.player.AudioPlayer.toggle_pause" name="library.player.AudioPlayer.toggle_pause">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,73,237,113"/>
+<area shape="rect" id="Node000002" href="$classgui_1_1MusicGUI.html#a358a6c3460f7524e869289ad82259896" title=" " alt="" coords="330,5,481,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,70,285,39,321,31,322,36,286,45,182,75"/>
+<area shape="rect" id="Node000003" href="$classlibrary_1_1player_1_1AudioPlayer.html#a954633039cfee53006e9d3df91dbeecd" title=" " alt="" coords="290,55,521,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="237,80,276,76,277,81,238,85"/>
+<area shape="rect" id="Node000004" href="$classgui_1_1MusicGUI.html#a26dabe7b9e149ab1c0f58d7cd247785f" title=" " alt="" coords="325,104,486,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="238,100,311,106,311,111,237,105"/>
+<area shape="rect" id="Node000005" href="$classlibrary_1_1player_1_1AudioPlayer.html#a43f0a82efc551b0a8d4ee24297987154" title=" " alt="" coords="285,153,525,179"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="187,110,286,138,327,148,326,153,285,143,186,115"/>
+</map>

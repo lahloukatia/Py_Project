@@ -1,0 +1,59 @@
+@startuml cas_utilisation
+skinparam backgroundColor white
+skinparam dpi 150
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor #F5EBDD
+  BorderColor #8B6248
+  ArrowColor #4E3528
+}
+skinparam actor {
+  BackgroundColor #E8D5BE
+  BorderColor #8B6248
+}
+skinparam rectangle {
+  BorderColor #8B6248
+  BackgroundColor white
+}
+left to right direction
+
+actor "Utilisateur" as U
+actor "API Web\n(MusicBrainz, LRCLIB)" as API <<système externe>>
+
+rectangle "Bibliothèque musicale MP3 / FLAC" {
+
+  rectangle "Console (cli.py) et interface graphique (gui.py)" as COMMUN {
+    usecase "Afficher les métadonnées\nd'un fichier MP3 / FLAC" as UC1
+    usecase "Explorer un dossier\n(récursif, filtre MP3 / FLAC)" as UC2
+    usecase "Générer et sauvegarder\nune playlist XSPF" as UC3
+    usecase "Écouter un morceau\nou une playlist" as UC4
+    usecase "Modifier et sauvegarder\nles tags" as UC5
+    usecase "Chercher l'album\net les paroles" as UC6
+  }
+
+  rectangle "Interface graphique uniquement" as GUIONLY {
+    usecase "Ouvrir une playlist\nenregistrée" as UC7
+    usecase "Composer une playlist\npar glisser-déposer" as UC8 #D9D9D9
+    usecase "Afficher et enregistrer\nla pochette de l'album" as UC9 #D9D9D9
+  }
+}
+
+U --> UC1
+U --> UC2
+U --> UC3
+U --> UC4
+U --> UC5
+U --> UC6
+U --> UC7
+U --> UC8
+U --> UC9
+
+UC3 .> UC2 : <<include>>
+UC6 --> API
+UC9 --> API
+
+legend right
+  <back:#D9D9D9>   </back> fonctionnalité attendue, pas encore réalisée
+endlegend
+@enduml

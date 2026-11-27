@@ -11,6 +11,8 @@ Exemples :
     python3 cli.py -a music.mp3 -t 1,8     (paroles des pistes 1 et 8 de l'album)
     python3 cli.py -p music.mp3            (écouter un morceau)
     python3 cli.py -p playlist.xspf        (écouter une playlist enregistrée)
+
+Pendant l'écoute : q = quitter, espace = pause / reprise, n = morceau suivant.
 """
 from __future__ import annotations
 
@@ -30,6 +32,7 @@ from library.player import PlayerError, play_file, play_playlist  # noqa: E402
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Construit l'analyseur d'arguments (options -f, -d, -e, -a, -p, -s, -t, -o, --no-lyrics)."""
     parser = argparse.ArgumentParser(
         prog="cli.py",
         description="Analyse de fichiers musicaux MP3/FLAC et génération de playlists XSPF.",
@@ -46,7 +49,8 @@ def build_parser() -> argparse.ArgumentParser:
                         help="chercher les infos complètes de l'album du fichier "
                              "(pistes, paroles) via une API Web")
     source.add_argument("-p", "--play", metavar="FICHIER",
-                        help="écouter un fichier MP3/FLAC ou une playlist .xspf enregistrée")
+                        help="écouter un fichier MP3/FLAC ou une playlist .xspf enregistrée "
+                             "(touches : q = quitter, espace = pause, n = suivant)")
     parser.add_argument("-s", "--set", metavar="CLE=VALEUR", action="append",
                         help="tag à modifier avec -e (on peut en mettre plusieurs). Clés : titre, "
                              "artiste, album, artiste_album, date, genre, piste. Valeur vide = suppression")
@@ -62,6 +66,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def run_file(path: str) -> int:
+    """Option -f : affiche les métadonnées d'un fichier MP3/FLAC. Renvoie 0, ou 1 en cas d'erreur."""
     try:
         print(extract_metadata(path))
     except MetadataError as exc:
@@ -207,7 +212,8 @@ def run_play(path: str) -> int:
     """Option -p : joue un morceau MP3/FLAC ou une playlist XSPF.
 
     Renvoie 0 si tout s'est bien passé, 1 en cas d'erreur (fichier, son, pygame...).
-    Ctrl+C arrête la lecture proprement.
+    Pendant la lecture : « q » quitte, « espace » met en pause, « n » passe au morceau
+    suivant (playlist). Ctrl+C reste possible mais n'est plus nécessaire.
     """
     try:
         if path.lower().endswith(".xspf"):
@@ -215,10 +221,10 @@ def run_play(path: str) -> int:
                 print(f"Erreur : playlist introuvable : {path}", file=sys.stderr)
                 return 1
             count = play_playlist(path)
-            print(f"\nFin de la playlist ({count} morceau(x) joué(s)).")
+            print(f"\nLecture terminée ({count} morceau(x) joué(s)).")
         else:
-            play_file(path)
-            print("Fin du morceau.")
+            if play_file(path):
+                print("Fin du morceau.")
     except (MetadataError, PlayerError) as exc:
         print(f"Erreur : {exc}", file=sys.stderr)
         return 1
@@ -228,6 +234,7 @@ def run_play(path: str) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Point d'entrée : vérifie la cohérence des options puis lance le mode demandé. Renvoie le code de sortie."""
     parser = build_parser()
     args = parser.parse_args(argv)
 

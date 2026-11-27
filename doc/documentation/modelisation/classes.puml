@@ -1,0 +1,107 @@
+@startuml classes
+skinparam backgroundColor white
+skinparam dpi 150
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #F5EBDD
+  BorderColor #8B6248
+  ArrowColor #4E3528
+  HeaderBackgroundColor #E8D5BE
+}
+skinparam note {
+  BackgroundColor #FFF9F1
+  BorderColor #C7A98B
+}
+hide empty members
+hide circle
+
+class MusicGUI {
+  - paths : list
+  - track_meta : dict
+  - album_info : InfosAlbum
+  - playing_index : int
+  --
+  + choose_folder()
+  + open_playlist()
+  + save_playlist_dialog()
+  + play_selected()
+  + edit_tags()
+  + search_album()
+}
+
+class AudioPlayer {
+  + play(path)
+  + pause()
+  + resume()
+  + toggle_pause()
+  + stop()
+  + is_playing()
+  + close()
+}
+
+class AudioMetadata {
+  + path : str
+  + format : str
+  + title : str
+  + artist : str
+  + album : str
+  + date : str
+  + genre : str
+  + track_number : str
+  + duration : float
+  + bitrate : int
+  + has_cover : bool
+  --
+  + duration_str()
+  + to_dict()
+}
+
+class InfosAlbum {
+  + title : str
+  + artist : str
+  + date : str
+  + country : str
+  + label : str
+  + cover_url : str
+}
+
+class Piste {
+  + position : int
+  + title : str
+  + duration : int
+  + lyrics : str
+}
+
+class ScanResult {
+  + directory : str
+  + files : list
+  + rejected : list
+  + scanned : int
+  + mp3_count : int
+  + flac_count : int
+}
+
+class ConsoleKeys {
+  + get_key() : str
+}
+
+MusicGUI --> "0..1" AudioPlayer : lit la musique
+MusicGUI --> "0..*" AudioMetadata : met en cache
+MusicGUI --> "0..1" InfosAlbum : affiche
+InfosAlbum *-- "1..*" Piste : pistes
+
+AudioPlayer -[hidden]down- ConsoleKeys
+AudioMetadata -[hidden]down- ScanResult
+
+note bottom of ScanResult
+  Produit par explorer.explore()
+end note
+
+note bottom of ConsoleKeys
+  Touches q, espace, n
+  (écoute en console)
+end note
+
+@enduml

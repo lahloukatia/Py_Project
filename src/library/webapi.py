@@ -115,6 +115,7 @@ class Piste:
     """Une piste de l'album."""
 
     def __init__(self, piste):
+        """Construit une piste à partir du dictionnaire renvoyé par chercher_album."""
         self.position = piste["numero"]
         self.title = piste["titre"]
         self.duration = piste["duree"]
@@ -125,6 +126,7 @@ class InfosAlbum:
     """Les infos d'un album : mêmes données que le dictionnaire de chercher_album."""
 
     def __init__(self, infos):
+        """Construit l'objet album (et ses pistes) à partir du dictionnaire de chercher_album."""
         self.title = infos["titre"]
         self.artist = infos["artiste"]
         self.date = infos["date"]
@@ -134,6 +136,7 @@ class InfosAlbum:
         self.tracks = [Piste(p) for p in infos["pistes"]]
 
     def __str__(self):
+        """Texte multi-lignes décrivant l'album et la liste de ses pistes."""
         lignes = [
             f"Album    : {self.title}",
             f"Artiste  : {self.artist}",

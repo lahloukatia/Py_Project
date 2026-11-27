@@ -1,0 +1,141 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bibliothèque musicale MP3 / FLAC: Bibliothèque musicale MP3 / FLAC</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bibliothèque musicale MP3 / FLAC
+   </div>
+   <div id="projectbrief">Métadonnées, playlists XSPF, lecture, tags et albums (CLI + GUI) - L3 I Python 2026-2027</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('index.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Bibliothèque musicale MP3 / FLAC </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="mainpage"></a> Application Python (projet L3 I 2026-2027) qui lit les <b>métadonnées</b> de fichiers MP3 (ID3) et FLAC (Vorbis comment), explore des dossiers, génère des <b>playlists XSPF</b>, joue la musique, modifie les tags et récupère les informations d'un album (pistes, paroles) via des API Web. Elle s'utilise en <b>console</b> (<code><a class="el" href="cli_8py.html">src/cli/cli.py</a></code>) et en <b>interface graphique</b> (<code><a class="el" href="gui_8py.html">src/gui/gui.py</a></code>).</p>
+<h1><a class="anchor" id="autotoc_md0"></a>
+Architecture</h1>
+<p>Le code est découpé en trois couches : la bibliothèque <code>library</code> ne dépend d'aucune interface, le CLI et la GUI sont deux façons d'utiliser les mêmes modules.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Dossier   </th><th class="markdownTableHeadNone">Module   </th><th class="markdownTableHeadNone">Rôle    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>src/library</code>   </td><td class="markdownTableBodyNone"><code><a class="el" href="metadata_8py.html">metadata.py</a></code>   </td><td class="markdownTableBodyNone">Lit les métadonnées d'un MP3/FLAC (classe <code>AudioMetadata</code>)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><code><a class="el" href="explorer_8py.html">explorer.py</a></code>   </td><td class="markdownTableBodyNone">Parcourt un dossier récursivement et ne garde que les vrais MP3/FLAC (extension, type MIME, contenu)    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><code><a class="el" href="playlist_8py.html">playlist.py</a></code>   </td><td class="markdownTableBodyNone">Écrit et relit les playlists XSPF    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><code><a class="el" href="tags_8py.html">tags.py</a></code>   </td><td class="markdownTableBodyNone">Modifie et enregistre les tags (mutagen, noms communs MP3/FLAC)    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><code><a class="el" href="webapi_8py.html">webapi.py</a></code>   </td><td class="markdownTableBodyNone">Infos d'album (MusicBrainz) et paroles (LRCLIB), sans clé d'API    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"></td><td class="markdownTableBodyNone"><code><a class="el" href="player_8py.html">player.py</a></code>   </td><td class="markdownTableBodyNone">Lecture audio (pygame) : <code>AudioPlayer</code> non bloquant, fonctions console avec touches    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>src/cli</code>   </td><td class="markdownTableBodyNone"><code><a class="el" href="cli_8py.html">cli.py</a></code>   </td><td class="markdownTableBodyNone">Ligne de commande : <code>-f -d -o -e -s -a -t -p -h</code>    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>src/gui</code>   </td><td class="markdownTableBodyNone"><code><a class="el" href="gui_8py.html">gui.py</a></code>   </td><td class="markdownTableBodyNone">Interface Tkinter (classe <code>MusicGUI</code>)   </td></tr>
+</table>
+<h1><a class="anchor" id="autotoc_md1"></a>
+Lancer</h1>
+<pre class="fragment">python3 src/cli/cli.py -h                       # aide
+python3 src/cli/cli.py -f music.mp3             # métadonnées d'un fichier
+python3 src/cli/cli.py -d ./music/ -o liste.xspf  # playlist d'un dossier
+python3 src/cli/cli.py -p music.mp3             # écouter (q = quitter, espace = pause, n = suivant)
+python3 src/gui/gui.py                          # interface graphique
+</pre><p> Dépendances : <code>pip install mutagen pygame</code> (Pillow facultatif).</p>
+<h1><a class="anchor" id="autotoc_md2"></a>
+Gestion des erreurs</h1>
+<p>Chaque module définit sa propre exception (<code>MetadataError</code>, <code>TagError</code>, <code>PlayerError</code>, <code>WebApiError</code>) : les interfaces les attrapent et affichent un message clair au lieu de planter. </p>
+</div></div><!-- PageDoc -->
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+@startuml modules
+skinparam backgroundColor white
+skinparam dpi 150
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam rectangle {
+  BorderColor #8B6248
+  BackgroundColor #FFF9F1
+}
+skinparam component {
+  BackgroundColor #F5EBDD
+  BorderColor #8B6248
+  ArrowColor #4E3528
+}
+skinparam cloud {
+  BackgroundColor #E8D5BE
+  BorderColor #8B6248
+}
+skinparam legend {
+  BackgroundColor #FFF9F1
+  BorderColor #C7A98B
+}
+
+rectangle "Interfaces (une seule règle : elles utilisent library, jamais l'inverse)" as IF {
+  [cli.py\nmode console] as CLI
+  [gui.py\ninterface Tkinter] as GUI
+}
+
+rectangle "src/library" as LIB {
+  [explorer.py\nexploration + filtre] as EXP
+  [webapi.py\nalbum + paroles] as WEB
+  [tags.py\nédition des tags] as TAGS
+  [playlist.py\nXSPF] as PL
+  [player.py\nlecture] as PLAY
+  [metadata.py\nlecture ID3 / Vorbis] as META
+}
+
+cloud "mutagen" as MUT
+cloud "pygame" as PYG
+cloud "MusicBrainz\net LRCLIB" as NET
+
+IF -down-> LIB : utilisent les 6 modules
+
+TAGS -down-> META
+PL -down-> META
+PLAY -down-> PL
+PLAY -down-> META
+
+META ..> MUT
+EXP ..> MUT
+TAGS ..> MUT
+PLAY ..> PYG
+WEB ..> NET
+@enduml

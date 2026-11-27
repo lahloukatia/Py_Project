@@ -21,6 +21,7 @@ class ScanResult:
     """Résultat de l'exploration d'un dossier."""
 
     def __init__(self, directory):
+        """Prépare un résultat vide pour le dossier exploré."""
         self.directory = directory
         self.files = []       # fichiers MP3/FLAC valides
         self.rejected = []    # liste de (chemin, raison) pour les faux MP3/FLAC
