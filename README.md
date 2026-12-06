@@ -36,10 +36,6 @@ une API Web. Elle s'utilise en **console (CLI)** et en **interface graphique (GU
   morceaux, lecture audio, création/ouverture de playlists par glisser-déposer, édition des tags,
   recherche d'album et affichage des paroles.
 
-Katia a apporté quelques petites modifications à `gui.py` : branchement du module de pochettes
-(affichage, enregistrement dans le dossier de l'album et validation d'une pochette téléchargée)
-et ajout des tests de l'interface.
-
 ## Installation
 
 Python 3.10 ou plus récent est conseillé. Tkinter est fourni avec Python (sous Ubuntu/Debian :
