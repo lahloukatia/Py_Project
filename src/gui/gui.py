@@ -31,7 +31,7 @@ from library.player import AudioPlayer, PlayerError
 
 CREME = "#FAF7F2"
 BEIGE = "#F2E5E3"
-CARAMEL = "#B52B38"
+CARAMEL ="#B52B38"
 MARRON = "#801C2A"
 CHOCOLAT = "#52151D"
 BLANC = "#FFFDFA"
@@ -57,28 +57,28 @@ class MusicGUI:
         self.playing_index = None
         self.paused = False
         self.track_meta = {}
-        self.album_info = None
+        self.album_info =None
         self.cover_photo = None
-        self.request_serial = 0
+        self.request_serial=0
         self.album_path = None
-        self.album_meta = None
-        self.album_track = None
+        self.album_meta =None
+        self.album_track= None
         self.full_album = False
         self.selected_album_path = None
         self.status_var = tk.StringVar(value="Choisissez un dossier ou ouvrez une playlist XSPF.")
         self.now_var = tk.StringVar(value="Aucune lecture en cours")
         self._configure_style()
         self._build()
-        self.root.protocol("WM_DELETE_WINDOW", self.close)
+        self.root.protocol( "WM_DELETE_WINDOW", self.close)
         self.root.after(500, self._poll_player)
 
     def _configure_style(self):
         """Définit le thème (couleurs crème/caramel) des widgets ttk."""
-        style = ttk.Style(self.root)
+        style= ttk.Style(self.root)
         style.theme_use("clam")
-        style.configure("TFrame", background=CREME)
+        style.configure( "TFrame", background=CREME)
         style.configure("TLabel", background=CREME, foreground=CHOCOLAT, font=("Arial", 10))
-        style.configure("Title.TLabel", font=("Arial", 20, "bold"), background=CREME, foreground=CHOCOLAT)
+        style.configure("Title.TLabel", font=("Arial", 20,"bold"), background=CREME, foreground=CHOCOLAT)
         style.configure("TButton", font=("Arial", 10, "bold"), padding=(10, 8), background=CARAMEL, foreground=BLANC)
         style.map("TButton", background=[("active", BEIGE), ("disabled", BEIGE)], foreground=[("active", CHOCOLAT), ("disabled", CHOCOLAT)])
         style.configure("Secondary.TButton", background=BEIGE, foreground=CHOCOLAT)
@@ -87,12 +87,12 @@ class MusicGUI:
         style.map("TNotebook.Tab",
                   background=[("selected", CARAMEL)],
                   foreground=[("selected", BLANC)],
-                  expand=[("selected", (0, 0, 0, 0))],
+                  expand=[("selected", (0, 0, 0,0))],
                   padding=[("selected", (12, 8))])
 
     def _build(self):
         """Construit tous les widgets : boutons, liste des morceaux, commandes de lecture, onglets, barre d'état."""
-        header = ttk.Frame(self.root)
+        header= ttk.Frame(self.root)
         header.pack(fill="x", padx=18, pady=(15, 8))
         ttk.Label(header, text="Ma bibliothèque musicale", style="Title.TLabel").pack(anchor="w")
         ttk.Label(header, text="MP3 • FLAC • Playlists XSPF • Tags • Albums et paroles").pack(anchor="w", pady=(3, 0))
@@ -101,17 +101,17 @@ class MusicGUI:
         actions.pack(fill="x", padx=18, pady=8)
         ttk.Button(actions, text="Choisir un dossier", command=self.choose_folder).pack(side="left", padx=(0, 7))
         ttk.Button(actions, text="Ouvrir une playlist", command=self.open_playlist_dialog).pack(side="left", padx=7)
-        ttk.Button(actions, text="Enregistrer en XSPF", command=self.save_playlist_dialog).pack(side="left", padx=7)
+        ttk.Button(actions, text="Créer une Playlist", command=self.save_playlist_dialog).pack(side="left", padx=7)
         ttk.Button(actions, text="Actualiser", command=self.refresh).pack(side="left", padx=7)
 
         content = ttk.Panedwindow(self.root, orient="horizontal")
         content.pack(fill="both", expand=True, padx=18, pady=8)
         left = ttk.Frame(content)
-        right = ttk.Frame(content)
+        right =ttk.Frame(content)
         content.add(left, weight=2)
         content.add(right, weight=3)
 
-        ttk.Label(left, text="Morceaux", font=("Arial", 12, "bold")).pack(anchor="w", pady=(0, 6))
+        ttk.Label(left,text="Morceaux", font=("Arial", 12, "bold")).pack(anchor="w", pady=(0, 6))
         listframe = ttk.Frame(left)
         listframe.pack(fill="both", expand=True, padx=(0, 10))
         self.listbox = tk.Listbox(listframe, bg=BLANC, fg=CHOCOLAT, selectbackground=MARRON,
@@ -146,7 +146,7 @@ class MusicGUI:
         self.notebook.add(album_tab, text="Album et paroles")
 
         meta_toolbar = ttk.Frame(meta_tab)
-        meta_toolbar.pack(fill="x", pady=(8, 5), padx=8)
+        meta_toolbar.pack(fill="x", pady=(8,5), padx=8)
         ttk.Button(meta_toolbar, text="Modifier les tags", command=self.edit_tags).pack(side="left")
         self.meta_text = self._text_area(meta_tab)
         self._set_text(self.meta_text, "Sélectionnez un morceau pour afficher ses métadonnées.")
@@ -161,9 +161,9 @@ class MusicGUI:
         summary.pack(fill="x", padx=8, pady=8)
         self.cover_label = tk.Label(summary, text="♪", bg=BEIGE, fg=MARRON, font=("Arial", 24), width=7, height=3)
         self.cover_label.pack(side="left", padx=(0, 12))
-        details = ttk.Frame(summary)
+        details =ttk.Frame(summary)
         details.pack(side="left", fill="both", expand=True)
-        self.album_heading = ttk.Label(details, text="Aucun morceau", font=("Arial", 15, "bold"), wraplength=300)
+        self.album_heading=ttk.Label(details, text="Aucun morceau", font=("Arial", 15, "bold"), wraplength=300)
         self.album_heading.pack(anchor="w")
         self.album_details = ttk.Label(details, text="", wraplength=300, justify="left")
         self.album_details.pack(anchor="w", pady=5)
@@ -180,17 +180,17 @@ class MusicGUI:
         frame.pack(fill="both", expand=True, padx=8, pady=(0, 8))
         widget = tk.Text(frame, wrap="word", bg=BLANC, fg=CHOCOLAT, relief="flat",
                          font=("Arial", 10), padx=12, pady=12, state="disabled")
-        scroll = ttk.Scrollbar(frame, orient="vertical", command=widget.yview)
+        scroll=ttk.Scrollbar(frame, orient="vertical", command=widget.yview)
         widget.configure(yscrollcommand=scroll.set)
         widget.pack(side="left", fill="both", expand=True)
-        scroll.pack(side="right", fill="y")
+        scroll.pack(side="right",fill="y")
         return widget
 
     @staticmethod
     def _set_text(widget, text):
         """Remplace le contenu d'une zone de texte en lecture seule."""
         widget.configure(state="normal")
-        widget.delete("1.0", "end")
+        widget.delete("1.0","end")
         widget.insert("1.0", text)
         widget.configure(state="disabled")
 
@@ -204,10 +204,10 @@ class MusicGUI:
         index = self.selected_index()
         return self.paths[index] if index is not None and index < len(self.paths) else None
 
-    def _set_files(self, paths, description):
+    def _set_files(self,paths, description):
         """Remplace la liste des morceaux (arrête la lecture, vide les caches) et sélectionne le premier."""
         self.stop()
-        self.paths = list(paths)
+        self.paths=list(paths)
         self.track_meta.clear()
         self.selected_album_path = None
         self._reset_album()
@@ -233,8 +233,8 @@ class MusicGUI:
             if hasattr(explorer, "explore"):
                 result = explorer.explore(folder)
                 paths = result.files
-                rejected = getattr(result, "rejected", [])
-                errors = getattr(result, "errors", [])
+                rejected= getattr(result, "rejected", [])
+                errors =getattr(result, "errors", [])
             else:
                 paths = explorer.scan_directory(folder)
                 rejected = []
@@ -290,27 +290,225 @@ class MusicGUI:
             messagebox.showinfo("Playlist vide", "Ce fichier XSPF ne contient aucune piste.", parent=self.root)
 
     def save_playlist_dialog(self):
-        """Enregistre la liste affichée dans une playlist XSPF choisie par l'utilisateur."""
+        """Permet de choisir les morceaux et de créer une playlist XSPF."""
+
         if not self.paths:
-            messagebox.showinfo("Playlist vide", "Chargez d'abord des morceaux.", parent=self.root)
+            messagebox.showinfo(
+                "Playlist vide",
+                "Chargez d'abord des morceaux.",
+                parent=self.root
+            )
             return
-        path = filedialog.asksaveasfilename(parent=self.root, title="Enregistrer la playlist",
-                                             defaultextension=".xspf", initialfile="ma_playlist.xspf",
-                                             filetypes=[("Playlists XSPF", "*.xspf")])
+
+        # Fenêtre de création de playlist
+        window = tk.Toplevel(self.root)
+        window.title("Créer une playlist")
+        window.geometry("550x600")
+        window.configure(bg=CREME)
+        window.transient(self.root)
+        window.grab_set()
+
+        ttk.Label(
+            window,
+            text="Créer une playlist",
+            style="Title.TLabel"
+        ).pack(anchor="w", padx=20, pady=15)
+
+        ttk.Label(
+            window,
+            text="Sélectionnez les morceaux à ajouter à votre playlist."
+        ).pack(anchor="w", padx=20)
+
+        variables = []
+        selected_paths = []
+        paths = list(self.paths)
+        count_var = tk.StringVar()
+
+        # Actualisation du nombre de morceaux sélectionnés
+        def update_count():
+            count = sum(var.get() for var in variables)
+            count_var.set(
+                f"{count} morceau(x) sélectionné(s) sur {len(paths)}"
+            )
+
+        # Sélectionner ou désélectionner tous les morceaux
+        def select_all(value):
+            for var in variables:
+                var.set(value)
+            update_count()
+
+        actions=ttk.Frame(window)
+        actions.pack(fill="x", padx=20, pady=10)
+
+        ttk.Button(
+            actions,
+            text="Tout sélectionner",
+            command=lambda: select_all(True),
+            style="Secondary.TButton"
+        ).pack(side="left", padx=(0, 5))
+
+        ttk.Button(
+            actions,
+            text="Tout désélectionner",
+            command=lambda: select_all(False),
+            style="Secondary.TButton"
+        ).pack(side="left")
+
+        # Zone défilante contenant les morceaux
+        container = ttk.Frame(window)
+        container.pack(fill="both", expand=True, padx=20)
+
+        canvas = tk.Canvas(
+            container,
+            bg=BLANC,
+            highlightthickness=0
+        )
+
+        scrollbar = ttk.Scrollbar(
+            container,
+            orient="vertical",
+            command=canvas.yview
+        )
+
+        canvas.configure(yscrollcommand=scrollbar.set)
+
+        canvas.pack(side="left", fill="both", expand=True)
+        scrollbar.pack(side="right", fill="y")
+
+        tracks_frame = tk.Frame(canvas, bg=BLANC)
+
+        frame_id = canvas.create_window(
+            (0, 0),
+            window=tracks_frame,
+            anchor="nw"
+        )
+
+        tracks_frame.bind(
+            "<Configure>",
+            lambda event: canvas.configure(
+                scrollregion=canvas.bbox("all")
+            )
+        )
+
+        canvas.bind(
+            "<Configure>",
+            lambda event: canvas.itemconfigure(
+                frame_id, width=event.width
+            )
+        )
+
+        # Création d'une case à cocher pour chaque morceau
+        for music_path in paths:
+            var = tk.BooleanVar(master=window, value=True)
+            variables.append(var)
+
+            tk.Checkbutton(
+                tracks_frame,
+                text=os.path.basename(music_path),
+                variable=var,
+                command=update_count,
+                bg=BLANC,
+                fg=CHOCOLAT,
+                activebackground=BEIGE,
+                activeforeground=CHOCOLAT,
+                selectcolor=BLANC,
+                font=("Arial", 11),
+                anchor="w"
+            ).pack(fill="x",padx=10, pady=5)
+
+        # Nombre de morceaux sélectionnés
+        ttk.Label(
+            window,
+            textvariable=count_var
+        ).pack(anchor="w", padx=20, pady=10)
+
+        update_count()
+
+        # Validation de la sélection
+        def confirm():
+            selected_paths.extend(
+                music_path
+                for music_path, var in zip(paths, variables)
+                if var.get()
+            )
+
+            if not selected_paths:
+                messagebox.showwarning(
+                    "Playlist vide",
+                    "Sélectionnez au moins un morceau.",
+                    parent=window
+                )
+                return
+
+            window.destroy()
+
+        buttons = ttk.Frame(window)
+        buttons.pack(fill="x", padx=20,pady=(0, 15))
+
+        ttk.Button(
+            buttons,
+            text="Enregistrer la playlist",
+            command=confirm
+        ).pack(side="right")
+
+        ttk.Button(
+            buttons,
+            text="Annuler",
+            style="Secondary.TButton",
+            command=window.destroy
+        ).pack(side="right", padx=10)
+
+        # Attend la validation ou la fermeture de la fenêtre
+        self.root.wait_window(window)
+
+        if not selected_paths:
+            return
+
+        # Choix du nom et de l'emplacement du fichier XSPF
+        path = filedialog.asksaveasfilename(
+            parent=self.root,
+            title="Enregistrer la playlist",
+            defaultextension=".xspf",
+            initialfile= "ma_playlist.xspf",
+            filetypes=[("Playlists XSPF", "*.xspf")]
+        )
+
         if not path:
             return
-        tracks, errors = tracks_from_paths(self.paths)
+
+        # Extraction des métadonnées des morceaux choisis uniquement
+        tracks, errors = tracks_from_paths(selected_paths)
+
         if not tracks:
-            messagebox.showerror("Enregistrement impossible", "Aucun morceau lisible à enregistrer.", parent=self.root)
+            messagebox.showerror(
+                "Enregistrement impossible",
+                "Aucun morceau lisible à enregistrer.",
+                parent=self.root
+            )
             return
+
         try:
             save_playlist(tracks, path, title=Path(path).stem)
+
         except (OSError, ValueError) as exc:
-            messagebox.showerror("Enregistrement impossible", friendly_error(exc), parent=self.root)
+            messagebox.showerror(
+                "Enregistrement impossible",
+                friendly_error(exc),
+                parent=self.root
+            )
             return
-        self.status_var.set(f"Playlist enregistrée : {path} ({len(tracks)} piste(s))")
+
+        self.status_var.set(
+            f"Playlist enregistrée : {path} ({len(tracks)} piste(s))"
+        )
+
         if errors:
-            messagebox.showwarning("Morceaux ignorés", f"{len(errors)} fichier(s) illisible(s) n'ont pas été ajoutés.", parent=self.root)
+            messagebox.showwarning(
+                "Morceaux ignorés",
+                f"{len(errors)} fichier(s) illisible(s) "
+                "n'ont pas été ajoutés.",
+                parent=self.root
+            )
 
     def _metadata_for(self, path):
         """Métadonnées d'un fichier, lues une seule fois puis gardées en cache."""
@@ -320,7 +518,7 @@ class MusicGUI:
 
     def show_selected(self, event=None):
         """Affiche les métadonnées du morceau sélectionné dans l'onglet « Métadonnées »."""
-        path = self.selected_path()
+        path=self.selected_path()
         if not path:
             return
         try:
@@ -342,12 +540,12 @@ class MusicGUI:
     def _ensure_player(self):
         """Crée le lecteur audio à la première utilisation."""
         if self.player is None:
-            self.player = AudioPlayer()
+            self.player=AudioPlayer()
         return self.player
 
     def play_selected(self):
         """Joue le morceau sélectionné."""
-        path = self.selected_path()
+        path= self.selected_path()
         print("Morceau sélectionné :", path)
 
         if not path:
@@ -374,7 +572,7 @@ class MusicGUI:
             )
             return
 
-        self.playing_index = self.selected_index()
+        self.playing_index=self.selected_index()
         self.paused = False
         self.now_var.set(f"Lecture : {os.path.basename(path)}")
         print("Index du morceau :", self.playing_index)
@@ -430,7 +628,7 @@ class MusicGUI:
         try:
             meta = self._metadata_for(path)
         except MetadataError as exc:
-            messagebox.showerror("Tags", friendly_error(exc), parent=self.root)
+            messagebox.showerror("Tags", friendly_error(exc),parent=self.root)
             return
         dialog = tk.Toplevel(self.root)
         dialog.title("Modifier les métadonnées")
@@ -478,7 +676,7 @@ class MusicGUI:
         self.album_info = self.album_meta = self.album_track = None
         self.full_album = False
         self.cover_label.configure(image="", text="♪", font=("Arial", 24), width=7, height=3)
-        self.cover_photo = None
+        self.cover_photo =None
         self.album_heading.configure(text="Aucun morceau")
         self.album_details.configure(text="")
         self.album_btn.configure(state="normal")
@@ -487,11 +685,11 @@ class MusicGUI:
 
     @staticmethod
     def _normalize_title(title):
-        return "".join(c for c in unicodedata.normalize("NFKD", title.casefold()) if c.isalnum())
+        return "".join(c for c in unicodedata.normalize( "NFKD", title.casefold()) if c.isalnum())
 
     def search_album(self):
         """Récupère les pistes, la pochette et les paroles du seul morceau choisi."""
-        path = self.selected_path()
+        path=self.selected_path()
         if not path:
             return
         try:
@@ -511,7 +709,7 @@ class MusicGUI:
 
         def worker():
             try:
-                info = fetch_album_info(meta.album_artist or meta.artist, meta.album, with_lyrics=False)
+                info =fetch_album_info(meta.album_artist or meta.artist, meta.album, with_lyrics=False)
                 title = meta.title or Path(path).stem
                 track = next((t for t in info.tracks if self._normalize_title(t.title) == self._normalize_title(title)), None)
                 lyrics = get_lyrics(meta.artist or info.artist, track.title if track else title)
@@ -522,14 +720,14 @@ class MusicGUI:
                     try:
                         request = Request(info.cover_url, headers={"User-Agent": USER_AGENT})
                         with urlopen(request, timeout=10) as response:
-                            data = response.read(10_000_001)
+                            data= response.read(10_000_001)
                         if len(data) <= 10_000_000:
                             with Image.open(BytesIO(data)) as img:
                                 img.thumbnail((130, 130))
                                 cover = img.convert("RGB")
                     except Exception:
                         pass
-                result = (info, track, lyrics, cover, None)
+                result= (info, track,lyrics, cover, None)
             except Exception as exc:
                 result = (None, None, None, None, exc)
             try:
