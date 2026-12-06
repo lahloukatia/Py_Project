@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['open_5fcover_0',['open_cover',['../classgui_1_1MusicGUI.html#a330561c02ed3a504629443d132adae4e',1,'gui::MusicGUI']]],
-  ['open_5fplaylist_1',['open_playlist',['../classgui_1_1MusicGUI.html#ae5cc6b1117ac897450a9c52051828c8f',1,'gui::MusicGUI']]],
-  ['open_5fplaylist_5fdialog_2',['open_playlist_dialog',['../classgui_1_1MusicGUI.html#a5e597801fdeca58b50df17389f1e20b7',1,'gui::MusicGUI']]]
+  ['main_0',['main',['../namespacecli.html#ad48fc51710a1da2062a0d72191742db4',1,'cli.main()'],['../namespacegui.html#a9d06e0761c67bdea9d9a431d584b3447',1,'gui.main()']]],
+  ['make_1',['make',['../namespacemake__fixtures.html#a3847e1d0e43991f32fd15e47e79034ef',1,'make_fixtures']]],
+  ['modifier_5ftags_2',['modifier_tags',['../namespacelibrary_1_1tags.html#ab447bdfe52efe82ec48d53e71b74bbee',1,'library::tags']]]
 ];

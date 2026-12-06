@@ -41,7 +41,7 @@ var NAVTREE =
       [ "Index des classes", "classes.html", null ],
       [ "Hiérarchie des classes", "hierarchy.html", "hierarchy" ],
       [ "Membres de classe", "functions.html", [
-        [ "Tout", "functions.html", null ],
+        [ "Tout", "functions.html", "functions_dup" ],
         [ "Fonctions", "functions_func.html", null ],
         [ "Variables", "functions_vars.html", null ]
       ] ]
@@ -55,7 +55,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "____init_____8py.html",
-"cli_8py.html#abcb7feaa61e5aa2df74c3c8e02b61989"
+"classlibrary_1_1player_1_1ConsoleKeys.html#add6dab5f303846f20a367b6f25f23ff0",
+"classtest__player_1_1AudioPlayerTests.html#af73e30f6fb67d652381b50eaf1b677db",
+"metadata_8py.html#a0c4a84b3c8bf97ef48b74895bd2a4233"
 ];
 
 var SYNCONMSG = 'cliquez pour désactiver la synchronisation du panel';

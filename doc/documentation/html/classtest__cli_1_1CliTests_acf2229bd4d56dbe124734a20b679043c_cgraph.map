@@ -1,0 +1,24 @@
+<map id="test_cli.CliTests.test_help" name="test_cli.CliTests.test_help">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,129,192,155"/>
+<area shape="rect" id="Node000002" href="$namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e" title=" " alt="" coords="240,129,335,155"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,139,226,139,226,145,192,145"/>
+<area shape="rect" id="Node000003" href="$namespacecli.html#ad48fc51710a1da2062a0d72191742db4" title=" " alt="" coords="383,129,457,155"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="335,139,369,139,369,145,335,145"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="397,130,393,121,395,111,405,105,420,103,438,106,446,114,442,118,435,111,420,108,407,110,400,114,398,120,402,128"/>
+<area shape="rect" id="Node000004" href="$namespacecli.html#abcb7feaa61e5aa2df74c3c8e02b61989" title=" " alt="" coords="508,5,629,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="427,128,457,85,479,61,504,40,512,35,515,39,507,44,483,65,461,89,431,131"/>
+<area shape="rect" id="Node000005" href="$namespacecli.html#a022603e04b0f8294333b957b4ab3a272" title=" " alt="" coords="513,55,624,80"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="439,127,504,89,518,83,520,87,507,94,442,131"/>
+<area shape="rect" id="Node000007" href="$namespacecli.html#a2e0e1f59b11954c9a98b64a394cf30f6" title=" " alt="" coords="505,104,632,129"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="457,133,491,127,492,132,458,138"/>
+<area shape="rect" id="Node000008" href="$namespacecli.html#af4db21ca43d3a116020963b9205f20ab" title=" " alt="" coords="521,153,616,179"/>
+<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="458,145,508,154,507,159,457,151"/>
+<area shape="rect" id="Node000010" href="$namespacecli.html#a4105ad0b040136f27ee0906ddca6f3e9" title=" " alt="" coords="524,203,613,228"/>
+<area shape="poly" id="edge10_Node000003_Node000010" title=" " alt="" coords="443,152,507,188,522,195,520,200,504,192,441,157"/>
+<area shape="rect" id="Node000011" href="$namespacecli.html#ae5a4d7a5ab88cc7ec35a093385825fe5" title=" " alt="" coords="520,252,617,277"/>
+<area shape="poly" id="edge11_Node000003_Node000011" title=" " alt="" coords="432,153,462,194,483,217,507,237,517,244,514,248,504,241,479,221,458,198,427,157"/>
+<area shape="rect" id="Node000006" href="$namespacecli.html#a3a6ccbfe536c7b46d45c58217c8ec09e" title=" " alt="" coords="686,55,817,80"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="624,65,672,65,672,70,624,70"/>
+<area shape="rect" id="Node000009" href="$namespacecli.html#a5d21c7493ff12e93afaa0dad6f3e07a5" title=" " alt="" coords="680,153,823,179"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="616,163,666,163,666,169,616,169"/>
+</map>

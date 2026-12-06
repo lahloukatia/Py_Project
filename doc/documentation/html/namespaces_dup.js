@@ -12,5 +12,32 @@ var namespaces_dup =
       [ "run_play", "namespacecli.html#ae5a4d7a5ab88cc7ec35a093385825fe5", null ]
     ] ],
     [ "gui", "namespacegui.html", "namespacegui" ],
-    [ "library", "namespacelibrary.html", "namespacelibrary" ]
+    [ "helpers", "namespacehelpers.html", [
+      [ "copy_sample", "namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a", null ],
+      [ "embed_cover", "namespacehelpers.html#aed54e65fd90dc3398645d3f6172b7e91", null ],
+      [ "remove_all_tags", "namespacehelpers.html#af6f959392a6243e8cfbd4dc5c9cf3fed", null ],
+      [ "write_text", "namespacehelpers.html#ac5655011831757abda8b83d21e49ce71", null ],
+      [ "DATA", "namespacehelpers.html#a1ff1941e73d8b63782b85b11adcdded3", null ],
+      [ "HERE", "namespacehelpers.html#a1b0c6bc52f2a31b7060629d1a5857f12", null ],
+      [ "JPEG_BYTES", "namespacehelpers.html#a071e17f51de300ee93e59858eb677909", null ],
+      [ "PNG_BYTES", "namespacehelpers.html#a52f39702b44ffc41f86ecbb8e5269912", null ],
+      [ "SAMPLE_FLAC", "namespacehelpers.html#a78bd764012508bdbac7363485c5401fd", null ],
+      [ "SAMPLE_MP3", "namespacehelpers.html#a973c51b332a0a5814170bc49f7ea3d87", null ],
+      [ "SRC", "namespacehelpers.html#a62d0bfd48ac466702bc00281bac01dee", null ]
+    ] ],
+    [ "library", "namespacelibrary.html", "namespacelibrary" ],
+    [ "make_fixtures", "namespacemake__fixtures.html", [
+      [ "make", "namespacemake__fixtures.html#a3847e1d0e43991f32fd15e47e79034ef", null ],
+      [ "DATA", "namespacemake__fixtures.html#ad8fdaf18d2c7d53c72b5bd26ec8a63bc", null ],
+      [ "TAGS", "namespacemake__fixtures.html#a2d5cbd9a8bba8db76b1002a16c9fef96", null ]
+    ] ],
+    [ "test_cli", "namespacetest__cli.html", "namespacetest__cli" ],
+    [ "test_cover", "namespacetest__cover.html", "namespacetest__cover" ],
+    [ "test_explorer", "namespacetest__explorer.html", "namespacetest__explorer" ],
+    [ "test_gui", "namespacetest__gui.html", "namespacetest__gui" ],
+    [ "test_metadata", "namespacetest__metadata.html", "namespacetest__metadata" ],
+    [ "test_player", "namespacetest__player.html", "namespacetest__player" ],
+    [ "test_playlist", "namespacetest__playlist.html", "namespacetest__playlist" ],
+    [ "test_tags", "namespacetest__tags.html", "namespacetest__tags" ],
+    [ "test_webapi", "namespacetest__webapi.html", "namespacetest__webapi" ]
 ];

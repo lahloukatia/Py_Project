@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['metadataerror_0',['MetadataError',['../classlibrary_1_1metadata_1_1MetadataError.html',1,'library::metadata']]],
-  ['musicgui_1',['MusicGUI',['../classgui_1_1MusicGUI.html',1,'gui']]]
+  ['explorertests_0',['ExplorerTests',['../classtest__explorer_1_1ExplorerTests.html',1,'test_explorer']]],
+  ['extracttests_1',['ExtractTests',['../classtest__cover_1_1ExtractTests.html',1,'test_cover']]]
 ];

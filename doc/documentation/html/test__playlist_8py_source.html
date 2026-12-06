@@ -1,0 +1,238 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bibliothèque musicale MP3 / FLAC:  Fichier source de src/tests-auto/test_playlist.py</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bibliothèque musicale MP3 / FLAC
+   </div>
+   <div id="projectbrief">Métadonnées, playlists XSPF, lecture, tags et albums (CLI + GUI) - L3 I Python 2026-2027</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('test__playlist_8py_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">test_playlist.py</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="test__playlist_8py.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespacetest__playlist.html">    1</a></span><span class="stringliteral">&quot;&quot;&quot;Tests de library/playlist.py : génération, sauvegarde et relecture de playlists XSPF.&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="keyword">import</span> os</div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">import</span> tempfile</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">import</span> unittest</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">import</span> xml.etree.ElementTree <span class="keyword">as</span> ET</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">import</span> helpers</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">from</span> <a class="code hl_namespace" href="namespacelibrary_1_1metadata.html">library.metadata</a> <span class="keyword">import</span> AudioMetadata, extract_metadata</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">from</span> <a class="code hl_namespace" href="namespacelibrary_1_1playlist.html">library.playlist</a> <span class="keyword">import</span> (DEFAULT_PLAYLIST_NAME, XSPF_NS, build_xspf, load_playlist,</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>                              save_playlist, tracks_from_paths)</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="namespacetest__playlist.html#af980eaf11a0276a665278d381cffb426">   12</a></span>NS = {<span class="stringliteral">&quot;x&quot;</span>: XSPF_NS}</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="foldopen" id="foldopen00015" data-start="" data-end="">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="classtest__playlist_1_1PlaylistTests.html">   15</a></span><span class="keyword">class </span><a class="code hl_class" href="classtest__playlist_1_1PlaylistTests.html">PlaylistTests</a>(unittest.TestCase):</div>
+<div class="foldopen" id="foldopen00016" data-start="" data-end="">
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="classtest__playlist_1_1PlaylistTests.html#abc3f9c7cee0c4cbe75f947b5fc87024f">   16</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__playlist_1_1PlaylistTests.html#abc3f9c7cee0c4cbe75f947b5fc87024f">setUp</a>(self):</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="classtest__playlist_1_1PlaylistTests.html#a1c035c530a8d35d165f47344de2d8b4b">   17</a></span>        self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#a1c035c530a8d35d165f47344de2d8b4b">tmp</a> = tempfile.TemporaryDirectory()</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        self.addCleanup(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#a1c035c530a8d35d165f47344de2d8b4b">tmp</a>.cleanup)</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="classtest__playlist_1_1PlaylistTests.html#aa4224e77311a04327eeaec10654f5880">   19</a></span>        self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#aa4224e77311a04327eeaec10654f5880">mp3</a> = <a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#a1c035c530a8d35d165f47344de2d8b4b">tmp</a>.name, <span class="stringliteral">&quot;mp3&quot;</span>)</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="classtest__playlist_1_1PlaylistTests.html#a70cfaff595fd04d5ec023f19633fdcfd">   20</a></span>        self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#a70cfaff595fd04d5ec023f19633fdcfd">flac</a> = <a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#a1c035c530a8d35d165f47344de2d8b4b">tmp</a>.name, <span class="stringliteral">&quot;flac&quot;</span>)</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+</div>
+<div class="foldopen" id="foldopen00022" data-start="" data-end="">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="classtest__playlist_1_1PlaylistTests.html#a4dc5e4c9f82abb183ff7d7ca7a102982">   22</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__playlist_1_1PlaylistTests.html#a4dc5e4c9f82abb183ff7d7ca7a102982">test_default_name</a>(self):</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        self.assertEqual(DEFAULT_PLAYLIST_NAME, <span class="stringliteral">&quot;default_playlist.xspf&quot;</span>)</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+</div>
+<div class="foldopen" id="foldopen00025" data-start="" data-end="">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classtest__playlist_1_1PlaylistTests.html#a28ab648a50f081b73bb128b15f4b580d">   25</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__playlist_1_1PlaylistTests.html#a28ab648a50f081b73bb128b15f4b580d">test_structure</a>(self):</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        tracks = [extract_metadata(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#aa4224e77311a04327eeaec10654f5880">mp3</a>), extract_metadata(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#a70cfaff595fd04d5ec023f19633fdcfd">flac</a>)]</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        root = build_xspf(tracks, <span class="stringliteral">&quot;Ma playlist&quot;</span>).getroot()</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        self.assertEqual(root.tag, f<span class="stringliteral">&quot;{{{XSPF_NS}}}playlist&quot;</span>)</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        self.assertEqual(root.get(<span class="stringliteral">&quot;version&quot;</span>), <span class="stringliteral">&quot;1&quot;</span>)</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        self.assertEqual(root.find(<span class="stringliteral">&quot;x:title&quot;</span>, NS).text, <span class="stringliteral">&quot;Ma playlist&quot;</span>)</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        found = root.findall(<span class="stringliteral">&quot;x:trackList/x:track&quot;</span>, NS)</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        self.assertEqual(len(found), 2)</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+</div>
+<div class="foldopen" id="foldopen00034" data-start="" data-end="">
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classtest__playlist_1_1PlaylistTests.html#aca665c0e943466f377bb560e4121b36d">   34</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__playlist_1_1PlaylistTests.html#aca665c0e943466f377bb560e4121b36d">test_track_content</a>(self):</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        meta = extract_metadata(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#aa4224e77311a04327eeaec10654f5880">mp3</a>)</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        track = build_xspf([meta]).getroot().find(<span class="stringliteral">&quot;x:trackList/x:track&quot;</span>, NS)</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        self.assertTrue(track.find(<span class="stringliteral">&quot;x:location&quot;</span>, NS).text.startswith(<span class="stringliteral">&quot;file:///&quot;</span>))</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        self.assertEqual(track.find(<span class="stringliteral">&quot;x:title&quot;</span>, NS).text, <span class="stringliteral">&quot;Titre Test&quot;</span>)</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        self.assertEqual(track.find(<span class="stringliteral">&quot;x:creator&quot;</span>, NS).text, <span class="stringliteral">&quot;Artiste Test&quot;</span>)</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        self.assertEqual(track.find(<span class="stringliteral">&quot;x:album&quot;</span>, NS).text, <span class="stringliteral">&quot;Album Test&quot;</span>)</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        self.assertEqual(track.find(<span class="stringliteral">&quot;x:trackNum&quot;</span>, NS).text, <span class="stringliteral">&quot;3&quot;</span>)           <span class="comment"># &quot;3/12&quot; -&gt; 3</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        self.assertAlmostEqual(int(track.find(<span class="stringliteral">&quot;x:duration&quot;</span>, NS).text), 1000, delta=200)   <span class="comment"># en ms</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+</div>
+<div class="foldopen" id="foldopen00044" data-start="" data-end="">
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classtest__playlist_1_1PlaylistTests.html#a559ed4fac8499e9aea47af2cfa1b7b0f">   44</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__playlist_1_1PlaylistTests.html#a559ed4fac8499e9aea47af2cfa1b7b0f">test_missing_tags_are_left_out</a>(self):</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        meta = <a class="code hl_class" href="classlibrary_1_1metadata_1_1AudioMetadata.html">AudioMetadata</a>(path=self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#aa4224e77311a04327eeaec10654f5880">mp3</a>, track_number=<span class="stringliteral">&quot;abc&quot;</span>)</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        track = build_xspf([meta]).getroot().find(<span class="stringliteral">&quot;x:trackList/x:track&quot;</span>, NS)</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        self.assertIsNotNone(track.find(<span class="stringliteral">&quot;x:location&quot;</span>, NS))</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <span class="keywordflow">for</span> tag <span class="keywordflow">in</span> (<span class="stringliteral">&quot;title&quot;</span>, <span class="stringliteral">&quot;creator&quot;</span>, <span class="stringliteral">&quot;album&quot;</span>, <span class="stringliteral">&quot;trackNum&quot;</span>, <span class="stringliteral">&quot;duration&quot;</span>):</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>            self.assertIsNone(track.find(f<span class="stringliteral">&quot;x:{tag}&quot;</span>, NS), tag)</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+</div>
+<div class="foldopen" id="foldopen00051" data-start="" data-end="">
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classtest__playlist_1_1PlaylistTests.html#a83466e151307e66dfe244b510de97ba8">   51</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__playlist_1_1PlaylistTests.html#a83466e151307e66dfe244b510de97ba8">test_save_and_reload</a>(self):</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        out = os.path.join(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#a1c035c530a8d35d165f47344de2d8b4b">tmp</a>.name, <span class="stringliteral">&quot;liste.xspf&quot;</span>)</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        tracks = [extract_metadata(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#aa4224e77311a04327eeaec10654f5880">mp3</a>), extract_metadata(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#a70cfaff595fd04d5ec023f19633fdcfd">flac</a>)]</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        self.assertEqual(save_playlist(tracks, out, <span class="stringliteral">&quot;Test&quot;</span>), out)</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keyword">with</span> open(out, encoding=<span class="stringliteral">&quot;utf-8&quot;</span>) <span class="keyword">as</span> handle:</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>            self.assertTrue(handle.read().startswith(<span class="stringliteral">&quot;&lt;?xml&quot;</span>))</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        ET.parse(out)                                                       <span class="comment"># XML bien formé</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        self.assertEqual(load_playlist(out), [os.path.abspath(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#aa4224e77311a04327eeaec10654f5880">mp3</a>), os.path.abspath(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#a70cfaff595fd04d5ec023f19633fdcfd">flac</a>)])</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+</div>
+<div class="foldopen" id="foldopen00060" data-start="" data-end="">
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="classtest__playlist_1_1PlaylistTests.html#aca3cfa933e4b547c4737105e03ae3d43">   60</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__playlist_1_1PlaylistTests.html#aca3cfa933e4b547c4737105e03ae3d43">test_accents_and_spaces_in_paths</a>(self):</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        path = <a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#a1c035c530a8d35d165f47344de2d8b4b">tmp</a>.name, <span class="stringliteral">&quot;mp3&quot;</span>, os.path.join(<span class="stringliteral">&quot;Mon dossier é&quot;</span>, <span class="stringliteral">&quot;ma chanson #1.mp3&quot;</span>))</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        out = os.path.join(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#a1c035c530a8d35d165f47344de2d8b4b">tmp</a>.name, <span class="stringliteral">&quot;accents.xspf&quot;</span>)</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        save_playlist([extract_metadata(path)], out)</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        self.assertEqual(load_playlist(out), [os.path.abspath(path)])</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+</div>
+<div class="foldopen" id="foldopen00066" data-start="" data-end="">
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="classtest__playlist_1_1PlaylistTests.html#a4b2c85735e8d6033888df78f149c4152">   66</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__playlist_1_1PlaylistTests.html#a4b2c85735e8d6033888df78f149c4152">test_empty_playlist</a>(self):</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        out = os.path.join(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#a1c035c530a8d35d165f47344de2d8b4b">tmp</a>.name, <span class="stringliteral">&quot;vide.xspf&quot;</span>)</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        save_playlist([], out)</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        self.assertEqual(load_playlist(out), [])</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
+</div>
+<div class="foldopen" id="foldopen00071" data-start="" data-end="">
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="classtest__playlist_1_1PlaylistTests.html#a8008c50ba58e3cc44f4414940cab3976">   71</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__playlist_1_1PlaylistTests.html#a8008c50ba58e3cc44f4414940cab3976">test_non_file_location_is_kept_as_is</a>(self):</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        out = os.path.join(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#a1c035c530a8d35d165f47344de2d8b4b">tmp</a>.name, <span class="stringliteral">&quot;relatif.xspf&quot;</span>)</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        <span class="keyword">with</span> open(out, <span class="stringliteral">&quot;w&quot;</span>, encoding=<span class="stringliteral">&quot;utf-8&quot;</span>) <span class="keyword">as</span> handle:</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            handle.write(f<span class="stringliteral">&#39;&lt;playlist version=&quot;1&quot; xmlns=&quot;{XSPF_NS}&quot;&gt;&lt;trackList&gt;&#39;</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>                         <span class="stringliteral">&#39;&lt;track&gt;&lt;location&gt;musique/a.mp3&lt;/location&gt;&lt;/track&gt;&lt;/trackList&gt;&lt;/playlist&gt;&#39;</span>)</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        self.assertEqual(load_playlist(out), [<span class="stringliteral">&quot;musique/a.mp3&quot;</span>])</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+</div>
+<div class="foldopen" id="foldopen00078" data-start="" data-end="">
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classtest__playlist_1_1PlaylistTests.html#a282aca9418db9679878839dabf6652c1">   78</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__playlist_1_1PlaylistTests.html#a282aca9418db9679878839dabf6652c1">test_tracks_from_paths_keeps_going_after_an_error</a>(self):</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        broken = <a class="code hl_function" href="namespacehelpers.html#ac5655011831757abda8b83d21e49ce71">helpers.write_text</a>(os.path.join(self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#a1c035c530a8d35d165f47344de2d8b4b">tmp</a>.name, <span class="stringliteral">&quot;faux.mp3&quot;</span>))</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        tracks, errors = tracks_from_paths([self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#aa4224e77311a04327eeaec10654f5880">mp3</a>, broken, self.<a class="code hl_variable" href="classtest__playlist_1_1PlaylistTests.html#a70cfaff595fd04d5ec023f19633fdcfd">flac</a>, <span class="stringliteral">&quot;absent.mp3&quot;</span>])</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        self.assertEqual(len(tracks), 2)</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        self.assertEqual(len(errors), 2)</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+</div>
+</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span><span class="keywordflow">if</span> __name__ == <span class="stringliteral">&quot;__main__&quot;</span>:</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    unittest.main()</div>
+<div class="ttc" id="aclasslibrary_1_1metadata_1_1AudioMetadata_html"><div class="ttname"><a href="classlibrary_1_1metadata_1_1AudioMetadata.html">library.metadata.AudioMetadata</a></div><div class="ttdef"><b>Definition</b> <a href="metadata_8py_source.html#l00029">metadata.py:29</a></div></div>
+<div class="ttc" id="aclasstest__playlist_1_1PlaylistTests_html"><div class="ttname"><a href="classtest__playlist_1_1PlaylistTests.html">test_playlist.PlaylistTests</a></div><div class="ttdef"><b>Definition</b> <a href="test__playlist_8py_source.html#l00015">test_playlist.py:15</a></div></div>
+<div class="ttc" id="aclasstest__playlist_1_1PlaylistTests_html_a1c035c530a8d35d165f47344de2d8b4b"><div class="ttname"><a href="classtest__playlist_1_1PlaylistTests.html#a1c035c530a8d35d165f47344de2d8b4b">test_playlist.PlaylistTests.tmp</a></div><div class="ttdeci">tmp</div><div class="ttdef"><b>Definition</b> <a href="test__playlist_8py_source.html#l00017">test_playlist.py:17</a></div></div>
+<div class="ttc" id="aclasstest__playlist_1_1PlaylistTests_html_a282aca9418db9679878839dabf6652c1"><div class="ttname"><a href="classtest__playlist_1_1PlaylistTests.html#a282aca9418db9679878839dabf6652c1">test_playlist.PlaylistTests.test_tracks_from_paths_keeps_going_after_an_error</a></div><div class="ttdeci">test_tracks_from_paths_keeps_going_after_an_error(self)</div><div class="ttdef"><b>Definition</b> <a href="test__playlist_8py_source.html#l00078">test_playlist.py:78</a></div></div>
+<div class="ttc" id="aclasstest__playlist_1_1PlaylistTests_html_a28ab648a50f081b73bb128b15f4b580d"><div class="ttname"><a href="classtest__playlist_1_1PlaylistTests.html#a28ab648a50f081b73bb128b15f4b580d">test_playlist.PlaylistTests.test_structure</a></div><div class="ttdeci">test_structure(self)</div><div class="ttdef"><b>Definition</b> <a href="test__playlist_8py_source.html#l00025">test_playlist.py:25</a></div></div>
+<div class="ttc" id="aclasstest__playlist_1_1PlaylistTests_html_a4b2c85735e8d6033888df78f149c4152"><div class="ttname"><a href="classtest__playlist_1_1PlaylistTests.html#a4b2c85735e8d6033888df78f149c4152">test_playlist.PlaylistTests.test_empty_playlist</a></div><div class="ttdeci">test_empty_playlist(self)</div><div class="ttdef"><b>Definition</b> <a href="test__playlist_8py_source.html#l00066">test_playlist.py:66</a></div></div>
+<div class="ttc" id="aclasstest__playlist_1_1PlaylistTests_html_a4dc5e4c9f82abb183ff7d7ca7a102982"><div class="ttname"><a href="classtest__playlist_1_1PlaylistTests.html#a4dc5e4c9f82abb183ff7d7ca7a102982">test_playlist.PlaylistTests.test_default_name</a></div><div class="ttdeci">test_default_name(self)</div><div class="ttdef"><b>Definition</b> <a href="test__playlist_8py_source.html#l00022">test_playlist.py:22</a></div></div>
+<div class="ttc" id="aclasstest__playlist_1_1PlaylistTests_html_a559ed4fac8499e9aea47af2cfa1b7b0f"><div class="ttname"><a href="classtest__playlist_1_1PlaylistTests.html#a559ed4fac8499e9aea47af2cfa1b7b0f">test_playlist.PlaylistTests.test_missing_tags_are_left_out</a></div><div class="ttdeci">test_missing_tags_are_left_out(self)</div><div class="ttdef"><b>Definition</b> <a href="test__playlist_8py_source.html#l00044">test_playlist.py:44</a></div></div>
+<div class="ttc" id="aclasstest__playlist_1_1PlaylistTests_html_a70cfaff595fd04d5ec023f19633fdcfd"><div class="ttname"><a href="classtest__playlist_1_1PlaylistTests.html#a70cfaff595fd04d5ec023f19633fdcfd">test_playlist.PlaylistTests.flac</a></div><div class="ttdeci">flac</div><div class="ttdef"><b>Definition</b> <a href="test__playlist_8py_source.html#l00020">test_playlist.py:20</a></div></div>
+<div class="ttc" id="aclasstest__playlist_1_1PlaylistTests_html_a8008c50ba58e3cc44f4414940cab3976"><div class="ttname"><a href="classtest__playlist_1_1PlaylistTests.html#a8008c50ba58e3cc44f4414940cab3976">test_playlist.PlaylistTests.test_non_file_location_is_kept_as_is</a></div><div class="ttdeci">test_non_file_location_is_kept_as_is(self)</div><div class="ttdef"><b>Definition</b> <a href="test__playlist_8py_source.html#l00071">test_playlist.py:71</a></div></div>
+<div class="ttc" id="aclasstest__playlist_1_1PlaylistTests_html_a83466e151307e66dfe244b510de97ba8"><div class="ttname"><a href="classtest__playlist_1_1PlaylistTests.html#a83466e151307e66dfe244b510de97ba8">test_playlist.PlaylistTests.test_save_and_reload</a></div><div class="ttdeci">test_save_and_reload(self)</div><div class="ttdef"><b>Definition</b> <a href="test__playlist_8py_source.html#l00051">test_playlist.py:51</a></div></div>
+<div class="ttc" id="aclasstest__playlist_1_1PlaylistTests_html_aa4224e77311a04327eeaec10654f5880"><div class="ttname"><a href="classtest__playlist_1_1PlaylistTests.html#aa4224e77311a04327eeaec10654f5880">test_playlist.PlaylistTests.mp3</a></div><div class="ttdeci">mp3</div><div class="ttdef"><b>Definition</b> <a href="test__playlist_8py_source.html#l00019">test_playlist.py:19</a></div></div>
+<div class="ttc" id="aclasstest__playlist_1_1PlaylistTests_html_abc3f9c7cee0c4cbe75f947b5fc87024f"><div class="ttname"><a href="classtest__playlist_1_1PlaylistTests.html#abc3f9c7cee0c4cbe75f947b5fc87024f">test_playlist.PlaylistTests.setUp</a></div><div class="ttdeci">setUp(self)</div><div class="ttdef"><b>Definition</b> <a href="test__playlist_8py_source.html#l00016">test_playlist.py:16</a></div></div>
+<div class="ttc" id="aclasstest__playlist_1_1PlaylistTests_html_aca3cfa933e4b547c4737105e03ae3d43"><div class="ttname"><a href="classtest__playlist_1_1PlaylistTests.html#aca3cfa933e4b547c4737105e03ae3d43">test_playlist.PlaylistTests.test_accents_and_spaces_in_paths</a></div><div class="ttdeci">test_accents_and_spaces_in_paths(self)</div><div class="ttdef"><b>Definition</b> <a href="test__playlist_8py_source.html#l00060">test_playlist.py:60</a></div></div>
+<div class="ttc" id="aclasstest__playlist_1_1PlaylistTests_html_aca665c0e943466f377bb560e4121b36d"><div class="ttname"><a href="classtest__playlist_1_1PlaylistTests.html#aca665c0e943466f377bb560e4121b36d">test_playlist.PlaylistTests.test_track_content</a></div><div class="ttdeci">test_track_content(self)</div><div class="ttdef"><b>Definition</b> <a href="test__playlist_8py_source.html#l00034">test_playlist.py:34</a></div></div>
+<div class="ttc" id="anamespacehelpers_html_a8786c7130330acb7d1e7e9602349c88a"><div class="ttname"><a href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a></div><div class="ttdeci">copy_sample(folder, kind=&quot;mp3&quot;, name=None)</div><div class="ttdef"><b>Definition</b> <a href="helpers_8py_source.html#l00034">helpers.py:34</a></div></div>
+<div class="ttc" id="anamespacehelpers_html_ac5655011831757abda8b83d21e49ce71"><div class="ttname"><a href="namespacehelpers.html#ac5655011831757abda8b83d21e49ce71">helpers.write_text</a></div><div class="ttdeci">write_text(path, text=&quot;ceci n'est pas de la musique&quot;)</div><div class="ttdef"><b>Definition</b> <a href="helpers_8py_source.html#l00043">helpers.py:43</a></div></div>
+<div class="ttc" id="anamespacelibrary_1_1metadata_html"><div class="ttname"><a href="namespacelibrary_1_1metadata.html">library.metadata</a></div><div class="ttdef"><b>Definition</b> <a href="metadata_8py_source.html#l00001">metadata.py:1</a></div></div>
+<div class="ttc" id="anamespacelibrary_1_1playlist_html"><div class="ttname"><a href="namespacelibrary_1_1playlist.html">library.playlist</a></div><div class="ttdef"><b>Definition</b> <a href="playlist_8py_source.html#l00001">playlist.py:1</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_3ea08e3f1714c50f419f1b9049ef374a.html">tests-auto</a></li><li class="navelem"><a class="el" href="test__playlist_8py.html">test_playlist.py</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>

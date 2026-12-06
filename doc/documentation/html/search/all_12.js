@@ -1,15 +1,18 @@
 var searchData=
 [
-  ['tag_5flabels_0',['TAG_LABELS',['../namespacelibrary_1_1tags.html#a523f1ea0a565aab585fff5fd5363c3c1',1,'library::tags']]],
-  ['tagerror_1',['TagError',['../classlibrary_1_1tags_1_1TagError.html',1,'library::tags']]],
-  ['tags_2',['TAGS',['../namespacelibrary_1_1tags.html#a82b83c34be8de2d636e93e6adb4da948',1,'library::tags']]],
-  ['tags_2epy_3',['tags.py',['../tags_8py.html',1,'']]],
-  ['title_4',['title',['../classlibrary_1_1metadata_1_1AudioMetadata.html#a8797bbf68fd7b686e83f11704ec3d530',1,'library.metadata.AudioMetadata.title'],['../classlibrary_1_1webapi_1_1Piste.html#ada14a0e63d15383d8c8e5b2333e7969b',1,'library.webapi.Piste.title'],['../classlibrary_1_1webapi_1_1InfosAlbum.html#a9c38f938c6b6dc5ffb142a55127d5739',1,'library.webapi.InfosAlbum.title']]],
-  ['to_5fdict_5',['to_dict',['../classlibrary_1_1metadata_1_1AudioMetadata.html#a07218828a6426830c3def497b93f5f58',1,'library::metadata::AudioMetadata']]],
-  ['toggle_5fpause_6',['toggle_pause',['../classlibrary_1_1player_1_1AudioPlayer.html#a6e97fc8910cbbe17375d8e7114d14f26',1,'library::player::AudioPlayer']]],
-  ['track_5fmeta_7',['track_meta',['../classgui_1_1MusicGUI.html#a8e26f7c483de808e993216d06ba941ba',1,'gui::MusicGUI']]],
-  ['track_5fnumber_8',['track_number',['../classlibrary_1_1metadata_1_1AudioMetadata.html#a057a85cb6938dc7012eac5e5f21170fb',1,'library::metadata::AudioMetadata']]],
-  ['tracks_9',['tracks',['../classlibrary_1_1webapi_1_1InfosAlbum.html#ad9e204aa54a33d36bea89377ea5a6f73',1,'library::webapi::InfosAlbum']]],
-  ['tracks_5ffrom_5fpaths_10',['tracks_from_paths',['../namespacelibrary_1_1playlist.html#a1b7935a1a5f3ab31df0e81763a591898',1,'library::playlist']]],
-  ['types_5fmime_5facceptes_11',['TYPES_MIME_ACCEPTES',['../namespacelibrary_1_1explorer.html#aed19125332076c7859cec8dbdcaddee9',1,'library::explorer']]]
+  ['refresh_0',['refresh',['../classgui_1_1MusicGUI.html#a4609b52c9d97a45fafa11b9ba4c8bb06',1,'gui::MusicGUI']]],
+  ['rejected_1',['rejected',['../classlibrary_1_1explorer_1_1ScanResult.html#a8ed51da7c009fcaef9886b9c15741d82',1,'library::explorer::ScanResult']]],
+  ['release_5fdetail_2',['RELEASE_DETAIL',['../namespacetest__webapi.html#a71c08e1cbc9aed1cbecd62feee53f20f',1,'test_webapi']]],
+  ['release_5fsearch_3',['RELEASE_SEARCH',['../namespacetest__webapi.html#a73aa2c0faaf62f6f7dda1f3b8a9171f2',1,'test_webapi']]],
+  ['remove_5fall_5ftags_4',['remove_all_tags',['../namespacehelpers.html#af6f959392a6243e8cfbd4dc5c9cf3fed',1,'helpers']]],
+  ['reply_5',['reply',['../namespacetest__webapi.html#ade9843586845853f331e28bb30b87c2b',1,'test_webapi']]],
+  ['request_5fserial_6',['request_serial',['../classgui_1_1MusicGUI.html#a417fd2081726272e0b1bb73d8841fcf3',1,'gui::MusicGUI']]],
+  ['resume_7',['resume',['../classgui_1_1MusicGUI.html#acb539b8bed8e7ab5e562554bc86f2a93',1,'gui.MusicGUI.resume'],['../classgui_1_1MusicGUI.html#a26dabe7b9e149ab1c0f58d7cd247785f',1,'gui.MusicGUI.resume(self)'],['../classlibrary_1_1player_1_1AudioPlayer.html#a43f0a82efc551b0a8d4ee24297987154',1,'library.player.AudioPlayer.resume()']]],
+  ['root_8',['root',['../classgui_1_1MusicGUI.html#a42c349b898135799fcd5bc12e548fe0d',1,'gui.MusicGUI.root'],['../classtest__explorer_1_1ExplorerTests.html#ab14d34bbc8ae5ab5d1258ef64dd07668',1,'test_explorer.ExplorerTests.root'],['../classtest__gui_1_1GuiTests.html#aaf37d71a029170022b3c482866f6d936',1,'test_gui.GuiTests.root']]],
+  ['run_9',['run',['../namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e',1,'test_cli']]],
+  ['run_5falbum_10',['run_album',['../namespacecli.html#a022603e04b0f8294333b957b4ab3a272',1,'cli']]],
+  ['run_5fdirectory_11',['run_directory',['../namespacecli.html#a2e0e1f59b11954c9a98b64a394cf30f6',1,'cli']]],
+  ['run_5fedit_12',['run_edit',['../namespacecli.html#af4db21ca43d3a116020963b9205f20ab',1,'cli']]],
+  ['run_5ffile_13',['run_file',['../namespacecli.html#a4105ad0b040136f27ee0906ddca6f3e9',1,'cli']]],
+  ['run_5fplay_14',['run_play',['../namespacecli.html#ae5a4d7a5ab88cc7ec35a093385825fe5',1,'cli']]]
 ];

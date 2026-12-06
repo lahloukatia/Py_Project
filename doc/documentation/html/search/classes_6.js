@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['tagerror_0',['TagError',['../classlibrary_1_1tags_1_1TagError.html',1,'library::tags']]]
+  ['infosalbum_0',['InfosAlbum',['../classlibrary_1_1webapi_1_1InfosAlbum.html',1,'library::webapi']]]
 ];

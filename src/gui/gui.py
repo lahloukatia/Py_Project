@@ -14,7 +14,6 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 import unicodedata
 from io import BytesIO
-from urllib.request import Request, urlopen
 
 try:
     from PIL import Image, ImageTk
@@ -23,11 +22,12 @@ except ImportError:
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from library import cover as covers
 from library import explorer
 from library.metadata import MetadataError, extract_metadata
 from library.playlist import load_playlist, save_playlist, tracks_from_paths
 from library.tags import TAG_LABELS, TagError, current_tags, write_tags
-from library.webapi import fetch_album_info, USER_AGENT
+from library.webapi import fetch_album_info
 
 # Compatibilité avec les deux versions du module webapi.
 try:
@@ -66,6 +66,7 @@ class MusicGUI:
         self.track_meta = {}
         self.album_info = None
         self.cover_photo = None
+        self.local_cover = None          # pochette affichée (intégrée au fichier, déjà enregistrée ou validée)
         self.request_serial = 0
         self.album_results = queue.Queue()
         self.album_meta = None
@@ -551,6 +552,7 @@ class MusicGUI:
             self._reset_album()
             self.album_heading.configure(text=meta.title or Path(path).stem)
             self.album_details.configure(text=f"{meta.artist}\nAlbum : {meta.album or 'Inconnu'}\nDurée : {meta.duration_str}")
+            self._load_local_cover(path)
             if self.notebook.index(self.notebook.select()) == 1 and meta.album:
                 self.search_album()
 
@@ -680,14 +682,103 @@ class MusicGUI:
             dialog.destroy()
         ttk.Button(dialog, text="Enregistrer les modifications", command=save).pack(pady=14)
 
-    def _reset_album(self):
-        """Invalide les résultats précédents et réinitialise la vue."""
+    def _display_cover(self, cover):
+        """Affiche une pochette (objet library.cover.Cover) dans l'onglet Album.
+
+        Renvoie False si l'image ne peut pas être affichée (Pillow absent ou image illisible).
+        """
+        if Image is None or ImageTk is None:
+            return False
+        try:
+            with Image.open(BytesIO(cover.data)) as img:
+                img.thumbnail((130, 130))
+                photo = ImageTk.PhotoImage(img.convert("RGB"), master=self.root)
+        except Exception:
+            return False
+        self.cover_photo = photo
+        self.cover_label.configure(image=photo, text="", width=130, height=130)
+        return True
+
+    def _no_cover(self):
+        """Indique qu'aucune pochette n'est disponible."""
+        self.cover_label.configure(image="", text="Sans\npochette", font=("Arial", 10), width=15, height=7)
+        self.cover_photo = None
+
+    def _load_local_cover(self, path):
+        """Cherche la pochette d'un morceau sans réseau : image intégrée au fichier, sinon image du dossier.
+
+        Une pochette intégrée est affichée puis enregistrée dans le dossier de l'album (cover.jpg/png).
+        """
+        folder = os.path.dirname(path)
+        message = None
+        try:
+            cover = covers.extract_cover(path)
+            if cover is not None:
+                try:
+                    saved = covers.save_cover(cover, folder)
+                    message = f"Pochette extraite du fichier et enregistrée : {saved}"
+                except covers.CoverError as exc:
+                    message = f"Pochette extraite, mais non enregistrée : {exc}"
+            else:
+                saved = covers.find_saved_cover(folder)
+                if saved:
+                    cover = covers.load_cover_file(saved)
+                    message = f"Pochette du dossier : {os.path.basename(saved)}"
+        except covers.CoverError as exc:
+            self.status_var.set(f"Pochette illisible : {exc}")
+            return
+        if cover is not None and self._display_cover(cover):
+            self.local_cover = cover
+            if message:
+                self.status_var.set(message)
+
+    def _confirm_cover(self, cover):
+        """Montre une pochette téléchargée et demande à l'utilisateur de la valider. Renvoie True/False."""
+        dialog = tk.Toplevel(self.root)
+        dialog.title("Valider la pochette")
+        dialog.configure(bg=CREME, padx=16, pady=14)
+        dialog.transient(self.root)
+        answer = {"ok": False}
+        ttk.Label(dialog, text="Cette pochette a été trouvée sur Internet.\nLa conserver pour cet album ?",
+                  justify="center").pack(pady=(0, 10))
+        preview = None
+        if Image is not None and ImageTk is not None:
+            try:
+                with Image.open(BytesIO(cover.data)) as img:
+                    img.thumbnail((300, 300))
+                    preview = ImageTk.PhotoImage(img.convert("RGB"), master=dialog)
+            except Exception:
+                preview = None
+        if preview is not None:
+            tk.Label(dialog, image=preview, bg=CREME).pack(pady=(0, 10))
+            dialog.preview = preview               # garde une référence, sinon l'image disparaît
+        buttons = ttk.Frame(dialog)
+        buttons.pack()
+
+        def choose(value):
+            answer["ok"] = value
+            dialog.destroy()
+        ttk.Button(buttons, text="Valider", command=lambda: choose(True)).pack(side="left", padx=6)
+        ttk.Button(buttons, text="Refuser", style="Secondary.TButton",
+                   command=lambda: choose(False)).pack(side="left", padx=6)
+        dialog.protocol("WM_DELETE_WINDOW", lambda: choose(False))
+        dialog.grab_set()
+        self.root.wait_window(dialog)
+        return answer["ok"]
+
+    def _reset_album(self, keep_cover=False):
+        """Invalide les résultats précédents et réinitialise la vue.
+
+        keep_cover=True conserve la pochette déjà affichée (celle du fichier ou du dossier).
+        """
         self.request_serial += 1
         self.album_info = self.album_meta = self.album_track = None
         self.album_lyrics = None
         self.full_album = False
-        self.cover_label.configure(image="", text="♪", font=("Arial", 24), width=7, height=3)
-        self.cover_photo = None
+        if not keep_cover:
+            self.local_cover = None
+            self.cover_label.configure(image="", text="♪", font=("Arial", 24), width=7, height=3)
+            self.cover_photo = None
         self.album_heading.configure(text="Aucun morceau")
         self.album_details.configure(text="")
         self.album_btn.configure(state="normal")
@@ -711,7 +802,8 @@ class MusicGUI:
         if not meta.album:
             messagebox.showinfo("Album", "Le tag album est manquant.", parent=self.root)
             return
-        self._reset_album()
+        self._reset_album(keep_cover=True)
+        need_cover = self.local_cover is None       # on ne télécharge que si le fichier/dossier n'a pas de pochette
         serial = self.request_serial
         self.album_heading.configure(text=meta.title or Path(path).stem)
         self.album_details.configure(text=f"{meta.artist}\nAlbum : {meta.album}\nDurée : {meta.duration_str}")
@@ -727,17 +819,11 @@ class MusicGUI:
                 if track:
                     track.lyrics = lyrics
                 cover = None
-                if Image is not None and info.cover_url:
+                if need_cover and info.cover_url:
                     try:
-                        request = Request(info.cover_url, headers={"User-Agent": USER_AGENT})
-                        with urlopen(request, timeout=10) as response:
-                            data = response.read(10_000_001)
-                        if len(data) <= 10_000_000:
-                            with Image.open(BytesIO(data)) as img:
-                                img.thumbnail((130, 130))
-                                cover = img.convert("RGB")
-                    except Exception:
-                        pass
+                        cover = covers.download_cover(info.cover_url, timeout=10)
+                    except covers.CoverError:
+                        cover = None
                 result = (info, track, lyrics, cover, None)
             except Exception as exc:
                 result = (None, None, None, None, exc)
@@ -764,14 +850,21 @@ class MusicGUI:
             return
         self.album_info, self.album_meta, self.album_track = info, meta, track
         self.album_lyrics = lyrics
-        if cover is not None:
-            self.cover_photo = ImageTk.PhotoImage(cover, master=self.root)
-            self.cover_label.configure(image=self.cover_photo, text="", width=130, height=130)
-        else:
-            self.cover_label.configure(text="Sans\npochette", font=("Arial", 10), width=15, height=7)
         self.toggle_btn.configure(state="normal")
         self._render_album()
-        self.status_var.set(f"Album trouvé : {info.title} — {len(info.tracks)} piste(s)")
+        status = f"Album trouvé : {info.title} — {len(info.tracks)} piste(s)"
+        if self.local_cover is None:
+            # pas de pochette dans le fichier ni dans le dossier : celle d'Internet doit être validée
+            if cover is not None and self._display_cover(cover) and self._confirm_cover(cover):
+                try:
+                    saved = covers.save_cover(cover, os.path.dirname(path))
+                    self.local_cover = cover
+                    status += f" — pochette enregistrée : {saved}"
+                except covers.CoverError as exc:
+                    messagebox.showerror("Pochette", str(exc), parent=self.root)
+            if self.local_cover is None:
+                self._no_cover()
+        self.status_var.set(status)
 
     def toggle_album(self):
         if self.album_info is not None:

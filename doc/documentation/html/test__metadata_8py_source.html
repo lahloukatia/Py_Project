@@ -1,0 +1,244 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bibliothèque musicale MP3 / FLAC:  Fichier source de src/tests-auto/test_metadata.py</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bibliothèque musicale MP3 / FLAC
+   </div>
+   <div id="projectbrief">Métadonnées, playlists XSPF, lecture, tags et albums (CLI + GUI) - L3 I Python 2026-2027</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('test__metadata_8py_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">test_metadata.py</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="test__metadata_8py.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespacetest__metadata.html">    1</a></span><span class="stringliteral">&quot;&quot;&quot;Tests de library/metadata.py : extraction des métadonnées MP3 (ID3) et FLAC (Vorbis comment).&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="keyword">import</span> os</div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">import</span> tempfile</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">import</span> unittest</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">import</span> helpers</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">from</span> <a class="code hl_namespace" href="namespacelibrary_1_1metadata.html">library.metadata</a> <span class="keyword">import</span> AudioMetadata, MetadataError, extract_metadata, is_supported_file</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="foldopen" id="foldopen00010" data-start="" data-end="">
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno"><a class="line" href="classtest__metadata_1_1MetadataTests.html">   10</a></span><span class="keyword">class </span><a class="code hl_class" href="classtest__metadata_1_1MetadataTests.html">MetadataTests</a>(unittest.TestCase):</div>
+<div class="foldopen" id="foldopen00011" data-start="" data-end="">
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="classtest__metadata_1_1MetadataTests.html#a80b3f344ee865871b74c74548a7236a8">   11</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__metadata_1_1MetadataTests.html#a80b3f344ee865871b74c74548a7236a8">setUp</a>(self):</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="classtest__metadata_1_1MetadataTests.html#a69fc98e41cae4821b9a65059aef0503d">   12</a></span>        self.<a class="code hl_variable" href="classtest__metadata_1_1MetadataTests.html#a69fc98e41cae4821b9a65059aef0503d">tmp</a> = tempfile.TemporaryDirectory()</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>        self.addCleanup(self.<a class="code hl_variable" href="classtest__metadata_1_1MetadataTests.html#a69fc98e41cae4821b9a65059aef0503d">tmp</a>.cleanup)</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+</div>
+<div class="foldopen" id="foldopen00015" data-start="" data-end="">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="classtest__metadata_1_1MetadataTests.html#a087eeceb4587362887cd53219fe06c75">   15</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__metadata_1_1MetadataTests.html#a087eeceb4587362887cd53219fe06c75">check_sample</a>(self, meta, fmt):</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>        self.assertEqual(meta.format, fmt)</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        self.assertEqual(meta.title, <span class="stringliteral">&quot;Titre Test&quot;</span>)</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        self.assertEqual(meta.artist, <span class="stringliteral">&quot;Artiste Test&quot;</span>)</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        self.assertEqual(meta.album, <span class="stringliteral">&quot;Album Test&quot;</span>)</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        self.assertEqual(meta.album_artist, <span class="stringliteral">&quot;Artiste Album Test&quot;</span>)</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        self.assertEqual(meta.date, <span class="stringliteral">&quot;2020&quot;</span>)</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        self.assertEqual(meta.genre, <span class="stringliteral">&quot;Rock&quot;</span>)</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        self.assertEqual(meta.track_number, <span class="stringliteral">&quot;3/12&quot;</span>)</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        self.assertAlmostEqual(meta.duration, 1.0, delta=0.2)</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        self.assertGreater(meta.sample_rate, 0)</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        self.assertGreaterEqual(meta.channels, 1)</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        self.assertFalse(meta.has_cover)</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+</div>
+<div class="foldopen" id="foldopen00029" data-start="" data-end="">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classtest__metadata_1_1MetadataTests.html#afbffd872e6e1adf4f4b1b141f64f9855">   29</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__metadata_1_1MetadataTests.html#afbffd872e6e1adf4f4b1b141f64f9855">test_mp3</a>(self):</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        self.<a class="code hl_function" href="classtest__metadata_1_1MetadataTests.html#a087eeceb4587362887cd53219fe06c75">check_sample</a>(extract_metadata(helpers.SAMPLE_MP3), <span class="stringliteral">&quot;MP3&quot;</span>)</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+</div>
+<div class="foldopen" id="foldopen00032" data-start="" data-end="">
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classtest__metadata_1_1MetadataTests.html#a1ceee9057a279a301711029019bf2810">   32</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__metadata_1_1MetadataTests.html#a1ceee9057a279a301711029019bf2810">test_flac</a>(self):</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        self.<a class="code hl_function" href="classtest__metadata_1_1MetadataTests.html#a087eeceb4587362887cd53219fe06c75">check_sample</a>(extract_metadata(helpers.SAMPLE_FLAC), <span class="stringliteral">&quot;FLAC&quot;</span>)</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+</div>
+<div class="foldopen" id="foldopen00035" data-start="" data-end="">
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classtest__metadata_1_1MetadataTests.html#a574164f91a4978da157a37f18a9b1ba8">   35</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__metadata_1_1MetadataTests.html#a574164f91a4978da157a37f18a9b1ba8">test_duration_text</a>(self):</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        meta = <a class="code hl_class" href="classlibrary_1_1metadata_1_1AudioMetadata.html">AudioMetadata</a>(path=<span class="stringliteral">&quot;x.mp3&quot;</span>, duration=187.4)</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        self.assertEqual(meta.duration_str, <span class="stringliteral">&quot;3:07&quot;</span>)</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        self.assertEqual(<a class="code hl_class" href="classlibrary_1_1metadata_1_1AudioMetadata.html">AudioMetadata</a>(path=<span class="stringliteral">&quot;x.mp3&quot;</span>, duration=0).duration_str, <span class="stringliteral">&quot;0:00&quot;</span>)</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+</div>
+<div class="foldopen" id="foldopen00040" data-start="" data-end="">
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classtest__metadata_1_1MetadataTests.html#a18367ea5b70efc2997a5220d23e29535">   40</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__metadata_1_1MetadataTests.html#a18367ea5b70efc2997a5220d23e29535">test_to_dict_and_str</a>(self):</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        meta = extract_metadata(helpers.SAMPLE_MP3)</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        data = meta.to_dict()</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        self.assertEqual(data[<span class="stringliteral">&quot;title&quot;</span>], <span class="stringliteral">&quot;Titre Test&quot;</span>)</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        self.assertIn(<span class="stringliteral">&quot;duration&quot;</span>, data)</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        self.assertIn(<span class="stringliteral">&quot;Titre Test&quot;</span>, str(meta))</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        self.assertIn(<span class="stringliteral">&quot;MP3&quot;</span>, str(meta))</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+</div>
+<div class="foldopen" id="foldopen00048" data-start="" data-end="">
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classtest__metadata_1_1MetadataTests.html#a27db61741dffd0957e97a18a36e40554">   48</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__metadata_1_1MetadataTests.html#a27db61741dffd0957e97a18a36e40554">test_mp3_without_any_tag</a>(self):</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        path = <a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__metadata_1_1MetadataTests.html#a69fc98e41cae4821b9a65059aef0503d">tmp</a>.name, <span class="stringliteral">&quot;mp3&quot;</span>)</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <a class="code hl_function" href="namespacehelpers.html#af6f959392a6243e8cfbd4dc5c9cf3fed">helpers.remove_all_tags</a>(path)</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        meta = extract_metadata(path)</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        self.assertEqual(meta.format, <span class="stringliteral">&quot;MP3&quot;</span>)</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        self.assertEqual(meta.title, <span class="stringliteral">&quot;&quot;</span>)</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        self.assertEqual(meta.artist, <span class="stringliteral">&quot;&quot;</span>)</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        self.assertGreater(meta.duration, 0)</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+</div>
+<div class="foldopen" id="foldopen00057" data-start="" data-end="">
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="classtest__metadata_1_1MetadataTests.html#a09a233543096203f2a7497c85de2f065">   57</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__metadata_1_1MetadataTests.html#a09a233543096203f2a7497c85de2f065">test_cover_detected</a>(self):</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <span class="keywordflow">for</span> kind <span class="keywordflow">in</span> (<span class="stringliteral">&quot;mp3&quot;</span>, <span class="stringliteral">&quot;flac&quot;</span>):</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            path = <a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__metadata_1_1MetadataTests.html#a69fc98e41cae4821b9a65059aef0503d">tmp</a>.name, kind, name=<span class="stringliteral">&quot;avec_pochette.&quot;</span> + kind)</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>            <a class="code hl_function" href="namespacehelpers.html#aed54e65fd90dc3398645d3f6172b7e91">helpers.embed_cover</a>(path, helpers.JPEG_BYTES)</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            self.assertTrue(extract_metadata(path).has_cover, kind)</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+</div>
+<div class="foldopen" id="foldopen00063" data-start="" data-end="">
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="classtest__metadata_1_1MetadataTests.html#adda5b98b952974f207f645fe6217e26e">   63</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__metadata_1_1MetadataTests.html#adda5b98b952974f207f645fe6217e26e">test_missing_file</a>(self):</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keyword">with</span> self.assertRaises(MetadataError):</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>            extract_metadata(os.path.join(self.<a class="code hl_variable" href="classtest__metadata_1_1MetadataTests.html#a69fc98e41cae4821b9a65059aef0503d">tmp</a>.name, <span class="stringliteral">&quot;absent.mp3&quot;</span>))</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+</div>
+<div class="foldopen" id="foldopen00067" data-start="" data-end="">
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="classtest__metadata_1_1MetadataTests.html#af6a897855d892ac5800573dd723db0ce">   67</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__metadata_1_1MetadataTests.html#af6a897855d892ac5800573dd723db0ce">test_unsupported_extension</a>(self):</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        path = <a class="code hl_function" href="namespacehelpers.html#ac5655011831757abda8b83d21e49ce71">helpers.write_text</a>(os.path.join(self.<a class="code hl_variable" href="classtest__metadata_1_1MetadataTests.html#a69fc98e41cae4821b9a65059aef0503d">tmp</a>.name, <span class="stringliteral">&quot;notes.txt&quot;</span>))</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <span class="keyword">with</span> self.assertRaises(MetadataError):</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            extract_metadata(path)</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+</div>
+<div class="foldopen" id="foldopen00072" data-start="" data-end="">
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="classtest__metadata_1_1MetadataTests.html#a6231337538d4194dff2bd7f796485346">   72</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__metadata_1_1MetadataTests.html#a6231337538d4194dff2bd7f796485346">test_corrupted_files</a>(self):</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        <span class="keywordflow">for</span> name <span class="keywordflow">in</span> (<span class="stringliteral">&quot;faux.mp3&quot;</span>, <span class="stringliteral">&quot;faux.flac&quot;</span>):</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            path = <a class="code hl_function" href="namespacehelpers.html#ac5655011831757abda8b83d21e49ce71">helpers.write_text</a>(os.path.join(self.<a class="code hl_variable" href="classtest__metadata_1_1MetadataTests.html#a69fc98e41cae4821b9a65059aef0503d">tmp</a>.name, name))</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>            <span class="keyword">with</span> self.assertRaises(MetadataError, msg=name):</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>                extract_metadata(path)</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+</div>
+<div class="foldopen" id="foldopen00078" data-start="" data-end="">
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classtest__metadata_1_1MetadataTests.html#ac70e57c85a6282a3c877454e1d2ca8cc">   78</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__metadata_1_1MetadataTests.html#ac70e57c85a6282a3c877454e1d2ca8cc">test_is_supported_file</a>(self):</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        self.assertTrue(is_supported_file(<span class="stringliteral">&quot;a.mp3&quot;</span>))</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        self.assertTrue(is_supported_file(<span class="stringliteral">&quot;A.FLAC&quot;</span>))</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        self.assertFalse(is_supported_file(<span class="stringliteral">&quot;a.ogg&quot;</span>))</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        self.assertFalse(is_supported_file(<span class="stringliteral">&quot;a.mp3.txt&quot;</span>))</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        self.assertFalse(is_supported_file(<span class="stringliteral">&quot;mp3&quot;</span>))</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
+</div>
+</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span><span class="keywordflow">if</span> __name__ == <span class="stringliteral">&quot;__main__&quot;</span>:</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    unittest.main()</div>
+<div class="ttc" id="aclasslibrary_1_1metadata_1_1AudioMetadata_html"><div class="ttname"><a href="classlibrary_1_1metadata_1_1AudioMetadata.html">library.metadata.AudioMetadata</a></div><div class="ttdef"><b>Definition</b> <a href="metadata_8py_source.html#l00029">metadata.py:29</a></div></div>
+<div class="ttc" id="aclasstest__metadata_1_1MetadataTests_html"><div class="ttname"><a href="classtest__metadata_1_1MetadataTests.html">test_metadata.MetadataTests</a></div><div class="ttdef"><b>Definition</b> <a href="test__metadata_8py_source.html#l00010">test_metadata.py:10</a></div></div>
+<div class="ttc" id="aclasstest__metadata_1_1MetadataTests_html_a087eeceb4587362887cd53219fe06c75"><div class="ttname"><a href="classtest__metadata_1_1MetadataTests.html#a087eeceb4587362887cd53219fe06c75">test_metadata.MetadataTests.check_sample</a></div><div class="ttdeci">check_sample(self, meta, fmt)</div><div class="ttdef"><b>Definition</b> <a href="test__metadata_8py_source.html#l00015">test_metadata.py:15</a></div></div>
+<div class="ttc" id="aclasstest__metadata_1_1MetadataTests_html_a09a233543096203f2a7497c85de2f065"><div class="ttname"><a href="classtest__metadata_1_1MetadataTests.html#a09a233543096203f2a7497c85de2f065">test_metadata.MetadataTests.test_cover_detected</a></div><div class="ttdeci">test_cover_detected(self)</div><div class="ttdef"><b>Definition</b> <a href="test__metadata_8py_source.html#l00057">test_metadata.py:57</a></div></div>
+<div class="ttc" id="aclasstest__metadata_1_1MetadataTests_html_a18367ea5b70efc2997a5220d23e29535"><div class="ttname"><a href="classtest__metadata_1_1MetadataTests.html#a18367ea5b70efc2997a5220d23e29535">test_metadata.MetadataTests.test_to_dict_and_str</a></div><div class="ttdeci">test_to_dict_and_str(self)</div><div class="ttdef"><b>Definition</b> <a href="test__metadata_8py_source.html#l00040">test_metadata.py:40</a></div></div>
+<div class="ttc" id="aclasstest__metadata_1_1MetadataTests_html_a1ceee9057a279a301711029019bf2810"><div class="ttname"><a href="classtest__metadata_1_1MetadataTests.html#a1ceee9057a279a301711029019bf2810">test_metadata.MetadataTests.test_flac</a></div><div class="ttdeci">test_flac(self)</div><div class="ttdef"><b>Definition</b> <a href="test__metadata_8py_source.html#l00032">test_metadata.py:32</a></div></div>
+<div class="ttc" id="aclasstest__metadata_1_1MetadataTests_html_a27db61741dffd0957e97a18a36e40554"><div class="ttname"><a href="classtest__metadata_1_1MetadataTests.html#a27db61741dffd0957e97a18a36e40554">test_metadata.MetadataTests.test_mp3_without_any_tag</a></div><div class="ttdeci">test_mp3_without_any_tag(self)</div><div class="ttdef"><b>Definition</b> <a href="test__metadata_8py_source.html#l00048">test_metadata.py:48</a></div></div>
+<div class="ttc" id="aclasstest__metadata_1_1MetadataTests_html_a574164f91a4978da157a37f18a9b1ba8"><div class="ttname"><a href="classtest__metadata_1_1MetadataTests.html#a574164f91a4978da157a37f18a9b1ba8">test_metadata.MetadataTests.test_duration_text</a></div><div class="ttdeci">test_duration_text(self)</div><div class="ttdef"><b>Definition</b> <a href="test__metadata_8py_source.html#l00035">test_metadata.py:35</a></div></div>
+<div class="ttc" id="aclasstest__metadata_1_1MetadataTests_html_a6231337538d4194dff2bd7f796485346"><div class="ttname"><a href="classtest__metadata_1_1MetadataTests.html#a6231337538d4194dff2bd7f796485346">test_metadata.MetadataTests.test_corrupted_files</a></div><div class="ttdeci">test_corrupted_files(self)</div><div class="ttdef"><b>Definition</b> <a href="test__metadata_8py_source.html#l00072">test_metadata.py:72</a></div></div>
+<div class="ttc" id="aclasstest__metadata_1_1MetadataTests_html_a69fc98e41cae4821b9a65059aef0503d"><div class="ttname"><a href="classtest__metadata_1_1MetadataTests.html#a69fc98e41cae4821b9a65059aef0503d">test_metadata.MetadataTests.tmp</a></div><div class="ttdeci">tmp</div><div class="ttdef"><b>Definition</b> <a href="test__metadata_8py_source.html#l00012">test_metadata.py:12</a></div></div>
+<div class="ttc" id="aclasstest__metadata_1_1MetadataTests_html_a80b3f344ee865871b74c74548a7236a8"><div class="ttname"><a href="classtest__metadata_1_1MetadataTests.html#a80b3f344ee865871b74c74548a7236a8">test_metadata.MetadataTests.setUp</a></div><div class="ttdeci">setUp(self)</div><div class="ttdef"><b>Definition</b> <a href="test__metadata_8py_source.html#l00011">test_metadata.py:11</a></div></div>
+<div class="ttc" id="aclasstest__metadata_1_1MetadataTests_html_ac70e57c85a6282a3c877454e1d2ca8cc"><div class="ttname"><a href="classtest__metadata_1_1MetadataTests.html#ac70e57c85a6282a3c877454e1d2ca8cc">test_metadata.MetadataTests.test_is_supported_file</a></div><div class="ttdeci">test_is_supported_file(self)</div><div class="ttdef"><b>Definition</b> <a href="test__metadata_8py_source.html#l00078">test_metadata.py:78</a></div></div>
+<div class="ttc" id="aclasstest__metadata_1_1MetadataTests_html_adda5b98b952974f207f645fe6217e26e"><div class="ttname"><a href="classtest__metadata_1_1MetadataTests.html#adda5b98b952974f207f645fe6217e26e">test_metadata.MetadataTests.test_missing_file</a></div><div class="ttdeci">test_missing_file(self)</div><div class="ttdef"><b>Definition</b> <a href="test__metadata_8py_source.html#l00063">test_metadata.py:63</a></div></div>
+<div class="ttc" id="aclasstest__metadata_1_1MetadataTests_html_af6a897855d892ac5800573dd723db0ce"><div class="ttname"><a href="classtest__metadata_1_1MetadataTests.html#af6a897855d892ac5800573dd723db0ce">test_metadata.MetadataTests.test_unsupported_extension</a></div><div class="ttdeci">test_unsupported_extension(self)</div><div class="ttdef"><b>Definition</b> <a href="test__metadata_8py_source.html#l00067">test_metadata.py:67</a></div></div>
+<div class="ttc" id="aclasstest__metadata_1_1MetadataTests_html_afbffd872e6e1adf4f4b1b141f64f9855"><div class="ttname"><a href="classtest__metadata_1_1MetadataTests.html#afbffd872e6e1adf4f4b1b141f64f9855">test_metadata.MetadataTests.test_mp3</a></div><div class="ttdeci">test_mp3(self)</div><div class="ttdef"><b>Definition</b> <a href="test__metadata_8py_source.html#l00029">test_metadata.py:29</a></div></div>
+<div class="ttc" id="anamespacehelpers_html_a8786c7130330acb7d1e7e9602349c88a"><div class="ttname"><a href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a></div><div class="ttdeci">copy_sample(folder, kind=&quot;mp3&quot;, name=None)</div><div class="ttdef"><b>Definition</b> <a href="helpers_8py_source.html#l00034">helpers.py:34</a></div></div>
+<div class="ttc" id="anamespacehelpers_html_ac5655011831757abda8b83d21e49ce71"><div class="ttname"><a href="namespacehelpers.html#ac5655011831757abda8b83d21e49ce71">helpers.write_text</a></div><div class="ttdeci">write_text(path, text=&quot;ceci n'est pas de la musique&quot;)</div><div class="ttdef"><b>Definition</b> <a href="helpers_8py_source.html#l00043">helpers.py:43</a></div></div>
+<div class="ttc" id="anamespacehelpers_html_aed54e65fd90dc3398645d3f6172b7e91"><div class="ttname"><a href="namespacehelpers.html#aed54e65fd90dc3398645d3f6172b7e91">helpers.embed_cover</a></div><div class="ttdeci">embed_cover(path, data, picture_type=3)</div><div class="ttdef"><b>Definition</b> <a href="helpers_8py_source.html#l00051">helpers.py:51</a></div></div>
+<div class="ttc" id="anamespacehelpers_html_af6f959392a6243e8cfbd4dc5c9cf3fed"><div class="ttname"><a href="namespacehelpers.html#af6f959392a6243e8cfbd4dc5c9cf3fed">helpers.remove_all_tags</a></div><div class="ttdeci">remove_all_tags(path)</div><div class="ttdef"><b>Definition</b> <a href="helpers_8py_source.html#l00071">helpers.py:71</a></div></div>
+<div class="ttc" id="anamespacelibrary_1_1metadata_html"><div class="ttname"><a href="namespacelibrary_1_1metadata.html">library.metadata</a></div><div class="ttdef"><b>Definition</b> <a href="metadata_8py_source.html#l00001">metadata.py:1</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_3ea08e3f1714c50f419f1b9049ef374a.html">tests-auto</a></li><li class="navelem"><a class="el" href="test__metadata_8py.html">test_metadata.py</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>

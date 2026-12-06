@@ -8,5 +8,6 @@ var namespacegui =
     [ "CARAMEL", "namespacegui.html#a5f7ed0cb2977d763180f057da868f922", null ],
     [ "CHOCOLAT", "namespacegui.html#a9024e8eb747ce8db18e62f609988632c", null ],
     [ "CREME", "namespacegui.html#a1ec1182ac80b39d21582a34e533dba27", null ],
+    [ "Image", "namespacegui.html#a119e3756711e7c59d193e0a78bba967c", null ],
     [ "MARRON", "namespacegui.html#acf849b60cbcb6ed8dbf5483ef9f7b6fc", null ]
 ];

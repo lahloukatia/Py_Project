@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['infosalbum_0',['InfosAlbum',['../classlibrary_1_1webapi_1_1InfosAlbum.html',1,'library::webapi']]]
+  ['detecttests_0',['DetectTests',['../classtest__cover_1_1DetectTests.html',1,'test_cover']]],
+  ['downloadtests_1',['DownloadTests',['../classtest__cover_1_1DownloadTests.html',1,'test_cover']]]
 ];

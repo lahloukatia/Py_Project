@@ -1,11 +1,13 @@
 <map id="Graphe hiérarchique des classes" name="Graphe hiérarchique des classes">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,95,92,121"/>
-<area shape="rect" id="Node000001" href="$classlibrary_1_1metadata_1_1MetadataError.html" title=" " alt="" coords="141,5,336,45"/>
-<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="80,86,139,55,169,43,171,48,141,60,83,91"/>
-<area shape="rect" id="Node000002" href="$classlibrary_1_1player_1_1PlayerError.html" title=" " alt="" coords="147,70,330,95"/>
-<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="105,98,147,92,148,98,106,103"/>
-<area shape="rect" id="Node000003" href="$classlibrary_1_1tags_1_1TagError.html" title=" " alt="" coords="163,119,314,145"/>
-<area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="106,112,163,120,163,125,105,118"/>
-<area shape="rect" id="Node000004" href="$classlibrary_1_1webapi_1_1WebApiError.html" title=" " alt="" coords="140,169,337,194"/>
-<area shape="poly" id="edge4_Node000000_Node000004" title=" " alt="" coords="83,125,141,154,180,166,178,171,139,158,81,130"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,120,92,145"/>
+<area shape="rect" id="Node000001" href="$classlibrary_1_1cover_1_1CoverError.html" title=" " alt="" coords="151,5,326,31"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="66,107,98,73,139,41,168,28,171,33,141,46,101,77,70,110"/>
+<area shape="rect" id="Node000002" href="$classlibrary_1_1metadata_1_1MetadataError.html" title=" " alt="" coords="141,55,336,95"/>
+<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="104,113,171,93,173,98,106,118"/>
+<area shape="rect" id="Node000003" href="$classlibrary_1_1player_1_1PlayerError.html" title=" " alt="" coords="147,120,330,145"/>
+<area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="106,130,147,130,147,135,106,135"/>
+<area shape="rect" id="Node000004" href="$classlibrary_1_1tags_1_1TagError.html" title=" " alt="" coords="163,169,314,195"/>
+<area shape="poly" id="edge4_Node000000_Node000004" title=" " alt="" coords="106,145,141,154,189,167,188,172,139,159,105,150"/>
+<area shape="rect" id="Node000005" href="$classlibrary_1_1webapi_1_1WebApiError.html" title=" " alt="" coords="140,219,337,244"/>
+<area shape="poly" id="edge5_Node000000_Node000005" title=" " alt="" coords="73,153,104,180,141,204,174,216,172,221,139,208,101,184,70,157"/>
 </map>

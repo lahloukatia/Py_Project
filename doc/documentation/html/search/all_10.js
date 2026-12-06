@@ -1,13 +1,23 @@
 var searchData=
 [
-  ['refresh_0',['refresh',['../classgui_1_1MusicGUI.html#a4609b52c9d97a45fafa11b9ba4c8bb06',1,'gui::MusicGUI']]],
-  ['rejected_1',['rejected',['../classlibrary_1_1explorer_1_1ScanResult.html#a8ed51da7c009fcaef9886b9c15741d82',1,'library::explorer::ScanResult']]],
-  ['request_5fserial_2',['request_serial',['../classgui_1_1MusicGUI.html#a417fd2081726272e0b1bb73d8841fcf3',1,'gui::MusicGUI']]],
-  ['resume_3',['resume',['../classgui_1_1MusicGUI.html#acb539b8bed8e7ab5e562554bc86f2a93',1,'gui.MusicGUI.resume'],['../classgui_1_1MusicGUI.html#a26dabe7b9e149ab1c0f58d7cd247785f',1,'gui.MusicGUI.resume(self)'],['../classlibrary_1_1player_1_1AudioPlayer.html#a43f0a82efc551b0a8d4ee24297987154',1,'library.player.AudioPlayer.resume()']]],
-  ['root_4',['root',['../classgui_1_1MusicGUI.html#a42c349b898135799fcd5bc12e548fe0d',1,'gui::MusicGUI']]],
-  ['run_5falbum_5',['run_album',['../namespacecli.html#a022603e04b0f8294333b957b4ab3a272',1,'cli']]],
-  ['run_5fdirectory_6',['run_directory',['../namespacecli.html#a2e0e1f59b11954c9a98b64a394cf30f6',1,'cli']]],
-  ['run_5fedit_7',['run_edit',['../namespacecli.html#af4db21ca43d3a116020963b9205f20ab',1,'cli']]],
-  ['run_5ffile_8',['run_file',['../namespacecli.html#a4105ad0b040136f27ee0906ddca6f3e9',1,'cli']]],
-  ['run_5fplay_9',['run_play',['../namespacecli.html#ae5a4d7a5ab88cc7ec35a093385825fe5',1,'cli']]]
+  ['path_0',['path',['../classlibrary_1_1metadata_1_1AudioMetadata.html#a4134cbdf01928040f81b7cd9a22d3f7a',1,'library::metadata::AudioMetadata']]],
+  ['paths_1',['paths',['../classgui_1_1MusicGUI.html#a09451894d48c2b3fbc2ccda51263e01d',1,'gui::MusicGUI']]],
+  ['pause_2',['pause',['../classlibrary_1_1player_1_1AudioPlayer.html#a954633039cfee53006e9d3df91dbeecd',1,'library.player.AudioPlayer.pause()'],['../classgui_1_1MusicGUI.html#a358a6c3460f7524e869289ad82259896',1,'gui.MusicGUI.pause(self)'],['../classgui_1_1MusicGUI.html#a5561383ea4f39d447515dc7b34027801',1,'gui.MusicGUI.pause']]],
+  ['paused_3',['paused',['../classtest__player_1_1FakePlayer.html#a3fef1a6d53250483b328338d11b0d6f4',1,'test_player.FakePlayer.paused'],['../classgui_1_1MusicGUI.html#a487719eb4696a1a79ac99f8cc795e207',1,'gui.MusicGUI.paused']]],
+  ['piste_4',['Piste',['../classlibrary_1_1webapi_1_1Piste.html',1,'library::webapi']]],
+  ['play_5',['play',['../classlibrary_1_1player_1_1AudioPlayer.html#a070761e65ed4e3931d3308298897337e',1,'library::player::AudioPlayer']]],
+  ['play_5ffile_6',['play_file',['../namespacelibrary_1_1player.html#acbf13b378d4db29df2c29303f75d1936',1,'library::player']]],
+  ['play_5fplaylist_7',['play_playlist',['../namespacelibrary_1_1player.html#ae02dc72d3aef7cd8a3f9e70ed75ee488',1,'library::player']]],
+  ['play_5fselected_8',['play_selected',['../classgui_1_1MusicGUI.html#a7bf47068932e9cce0b223dd7955af8f7',1,'gui.MusicGUI.play_selected'],['../classgui_1_1MusicGUI.html#a46288bcfbe103ebb70c3b99a2ff3aec0',1,'gui.MusicGUI.play_selected(self)']]],
+  ['player_9',['player',['../classgui_1_1MusicGUI.html#a84baafbbc93bb472728f7d51aae93738',1,'gui.MusicGUI.player'],['../classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9',1,'test_player.AudioPlayerTests.player']]],
+  ['player_2epy_10',['player.py',['../player_8py.html',1,'']]],
+  ['player_5fjob_11',['player_job',['../classgui_1_1MusicGUI.html#a61e3fc6be90fe063cf313aef9a73c863',1,'gui::MusicGUI']]],
+  ['playererror_12',['PlayerError',['../classlibrary_1_1player_1_1PlayerError.html',1,'library::player']]],
+  ['playfunctionstests_13',['PlayFunctionsTests',['../classtest__player_1_1PlayFunctionsTests.html',1,'test_player']]],
+  ['playing_5findex_14',['playing_index',['../classgui_1_1MusicGUI.html#a3b9954a0ae33a1710595c687de325088',1,'gui::MusicGUI']]],
+  ['playlist_2epy_15',['playlist.py',['../playlist_8py.html',1,'']]],
+  ['playlisttests_16',['PlaylistTests',['../classtest__playlist_1_1PlaylistTests.html',1,'test_playlist']]],
+  ['png_17',['png',['../classtest__cover_1_1SaveTests.html#a2242458a58e53cefde6ca7c894ce1841',1,'test_cover::SaveTests']]],
+  ['png_5fbytes_18',['PNG_BYTES',['../namespacehelpers.html#a52f39702b44ffc41f86ecbb8e5269912',1,'helpers']]],
+  ['position_19',['position',['../classlibrary_1_1webapi_1_1Piste.html#ac03d0fe4c5eed3b357b6345c2b511c00',1,'library::webapi::Piste']]]
 ];

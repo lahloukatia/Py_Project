@@ -1,3 +1,7 @@
 <map id="Graphe hiérarchique des classes" name="Graphe hiérarchique des classes">
-<area shape="rect" id="Node000000" href="$classlibrary_1_1explorer_1_1ScanResult.html" title=" " alt="" coords="5,5,200,31"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,31,95,56"/>
+<area shape="rect" id="Node000001" href="$classtest__cover_1_1FakeResponse.html" title=" " alt="" coords="149,5,334,31"/>
+<area shape="poly" id="edge6_Node000000_Node000001" title=" " alt="" coords="108,33,148,28,149,33,109,38"/>
+<area shape="rect" id="Node000002" href="$classtest__webapi_1_1FakeResponse.html" title=" " alt="" coords="143,55,340,80"/>
+<area shape="poly" id="edge7_Node000000_Node000002" title=" " alt="" coords="109,48,143,52,142,58,108,53"/>
 </map>

@@ -116,7 +116,7 @@ $(document).ready(function(){initNavTree('playlist_8py_source.html',''); initRes
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
 <div class="foldopen" id="foldopen00018" data-start="" data-end="">
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="namespacelibrary_1_1playlist.html#a6c7b433156f1acdc77be385bc0920535">   18</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacelibrary_1_1playlist.html#a6c7b433156f1acdc77be385bc0920535">build_xspf</a>(tracks: Iterable[AudioMetadata], title: str = <span class="stringliteral">&quot;Playlist&quot;</span>) -&gt; ET.ElementTree:</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="namespacelibrary_1_1playlist.html#a6c7b433156f1acdc77be385bc0920535">   18</a></span><span class="keyword">def </span>build_xspf(tracks: Iterable[AudioMetadata], title: str = <span class="stringliteral">&quot;Playlist&quot;</span>) -&gt; ET.ElementTree:</div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="stringliteral">&quot;&quot;&quot;Construit l&#39;arbre XML XSPF à partir d&#39;une liste de morceaux.&quot;&quot;&quot;</span></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    ET.register_namespace(<span class="stringliteral">&quot;&quot;</span>, XSPF_NS)</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    playlist = ET.Element(f<span class="stringliteral">&quot;{{{XSPF_NS}}}playlist&quot;</span>, {<span class="stringliteral">&quot;version&quot;</span>: <span class="stringliteral">&quot;1&quot;</span>})</div>
@@ -151,7 +151,7 @@ $(document).ready(function(){initNavTree('playlist_8py_source.html',''); initRes
 <div class="foldopen" id="foldopen00049" data-start="" data-end="">
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="namespacelibrary_1_1playlist.html#a39460b889e90c0fe50391a74dfa0696f">   49</a></span><span class="keyword">def </span>save_playlist(tracks: Iterable[AudioMetadata], output_path: str, title: str = <span class="stringliteral">&quot;Playlist&quot;</span>) -&gt; str:</div>
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="stringliteral">&quot;&quot;&quot;Écrit la playlist XSPF dans output_path et renvoie le chemin.&quot;&quot;&quot;</span></div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    tree = <a class="code hl_function" href="namespacelibrary_1_1playlist.html#a6c7b433156f1acdc77be385bc0920535">build_xspf</a>(tracks, title)</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    tree = build_xspf(tracks, title)</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    tree.write(output_path, encoding=<span class="stringliteral">&quot;utf-8&quot;</span>, xml_declaration=<span class="keyword">True</span>)</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordflow">return</span> output_path</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
@@ -187,7 +187,6 @@ $(document).ready(function(){initNavTree('playlist_8py_source.html',''); initRes
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            paths.append(unquote(parsed.path) <span class="keywordflow">if</span> parsed.scheme == <span class="stringliteral">&quot;file&quot;</span> <span class="keywordflow">else</span> loc.text.strip())</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordflow">return</span> paths</div>
 </div>
-<div class="ttc" id="anamespacelibrary_1_1playlist_html_a6c7b433156f1acdc77be385bc0920535"><div class="ttname"><a href="namespacelibrary_1_1playlist.html#a6c7b433156f1acdc77be385bc0920535">library.playlist.build_xspf</a></div><div class="ttdeci">ET.ElementTree build_xspf(Iterable[AudioMetadata] tracks, str title=&quot;Playlist&quot;)</div><div class="ttdef"><b>Definition</b> <a href="playlist_8py_source.html#l00018">playlist.py:18</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

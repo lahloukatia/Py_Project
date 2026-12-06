@@ -1,0 +1,315 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bibliothèque musicale MP3 / FLAC:  Fichier source de src/tests-auto/test_cli.py</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bibliothèque musicale MP3 / FLAC
+   </div>
+   <div id="projectbrief">Métadonnées, playlists XSPF, lecture, tags et albums (CLI + GUI) - L3 I Python 2026-2027</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('test__cli_8py_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">test_cli.py</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="test__cli_8py.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespacetest__cli.html">    1</a></span><span class="stringliteral">&quot;&quot;&quot;Tests de cli/cli.py : options de la ligne de commande, messages d&#39;erreur, résultats.&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="keyword">import</span> contextlib</div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">import</span> io</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">import</span> os</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">import</span> subprocess</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">import</span> sys</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">import</span> tempfile</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> unittest</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">import</span> xml.etree.ElementTree <span class="keyword">as</span> ET</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">import</span> helpers</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">import</span> cli</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">from</span> <a class="code hl_namespace" href="namespacelibrary_1_1metadata.html">library.metadata</a> <span class="keyword">import</span> extract_metadata</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">from</span> <a class="code hl_namespace" href="namespacelibrary_1_1playlist.html">library.playlist</a> <span class="keyword">import</span> XSPF_NS</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="foldopen" id="foldopen00017" data-start="" data-end="">
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">   17</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(*args):</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="stringliteral">&quot;&quot;&quot;Lance cli.main(args) et renvoie (code de sortie, texte de stdout, texte de stderr).&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    out, err = io.StringIO(), io.StringIO()</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keyword">with</span> contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <span class="keywordflow">try</span>:</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>            code = <a class="code hl_function" href="namespacecli.html#ad48fc51710a1da2062a0d72191742db4">cli.main</a>(list(args))</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        <span class="keywordflow">except</span> SystemExit <span class="keyword">as</span> exc:                 <span class="comment"># argparse quitte avec SystemExit (-h, option invalide)</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>            code = exc.code</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordflow">return</span> code, out.getvalue(), err.getvalue()</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+</div>
+<div class="foldopen" id="foldopen00028" data-start="" data-end="">
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html">   28</a></span><span class="keyword">class </span><a class="code hl_class" href="classtest__cli_1_1CliTests.html">CliTests</a>(unittest.TestCase):</div>
+<div class="foldopen" id="foldopen00029" data-start="" data-end="">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#aae762cfa36ea19223d8d2e641bab1718">   29</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#aae762cfa36ea19223d8d2e641bab1718">setUp</a>(self):</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#a8e818f3984099a7476c07a368bf9d604">   30</a></span>        self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a8e818f3984099a7476c07a368bf9d604">tmp</a> = tempfile.TemporaryDirectory()</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        self.addCleanup(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a8e818f3984099a7476c07a368bf9d604">tmp</a>.cleanup)</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">   32</a></span>        self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">mp3</a> = <a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a8e818f3984099a7476c07a368bf9d604">tmp</a>.name, <span class="stringliteral">&quot;mp3&quot;</span>, <span class="stringliteral">&quot;music.mp3&quot;</span>)</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#a5699182ac84c1c1d523001ebbc049806">   33</a></span>        self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a5699182ac84c1c1d523001ebbc049806">music</a> = os.path.join(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a8e818f3984099a7476c07a368bf9d604">tmp</a>.name, <span class="stringliteral">&quot;music&quot;</span>)</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a5699182ac84c1c1d523001ebbc049806">music</a>, <span class="stringliteral">&quot;mp3&quot;</span>, <span class="stringliteral">&quot;un.mp3&quot;</span>)</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a5699182ac84c1c1d523001ebbc049806">music</a>, <span class="stringliteral">&quot;flac&quot;</span>, os.path.join(<span class="stringliteral">&quot;sous&quot;</span>, <span class="stringliteral">&quot;deux.flac&quot;</span>))</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <a class="code hl_function" href="namespacehelpers.html#ac5655011831757abda8b83d21e49ce71">helpers.write_text</a>(os.path.join(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a5699182ac84c1c1d523001ebbc049806">music</a>, <span class="stringliteral">&quot;faux.mp3&quot;</span>))</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+</div>
+<div class="foldopen" id="foldopen00038" data-start="" data-end="">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#a85c52740200aeb9c42715581295c70af">   38</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#a85c52740200aeb9c42715581295c70af">test_no_argument_gives_functional_error</a>(self):</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        code, out, err = <a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>()</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        self.assertEqual(code, 2)</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        self.assertIn(<span class="stringliteral">&quot;aucun paramètre&quot;</span>, err)</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        self.assertIn(<span class="stringliteral">&quot;-h&quot;</span>, err)</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+</div>
+<div class="foldopen" id="foldopen00044" data-start="" data-end="">
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#acf2229bd4d56dbe124734a20b679043c">   44</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#acf2229bd4d56dbe124734a20b679043c">test_help</a>(self):</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        code, out, err = <a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-h&quot;</span>)</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        self.assertEqual(code, 0)</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keywordflow">for</span> option <span class="keywordflow">in</span> (<span class="stringliteral">&quot;-f&quot;</span>, <span class="stringliteral">&quot;-d&quot;</span>, <span class="stringliteral">&quot;-o&quot;</span>, <span class="stringliteral">&quot;-p&quot;</span>, <span class="stringliteral">&quot;-e&quot;</span>, <span class="stringliteral">&quot;-a&quot;</span>):</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>            self.assertIn(option, out)</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+</div>
+<div class="foldopen" id="foldopen00050" data-start="" data-end="">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#a2ca228b26497f53fc52e5ca8cc1d2203">   50</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#a2ca228b26497f53fc52e5ca8cc1d2203">test_f_and_d_are_exclusive</a>(self):</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        code, _, err = <a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-f&quot;</span>, self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">mp3</a>, <span class="stringliteral">&quot;-d&quot;</span>, self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a5699182ac84c1c1d523001ebbc049806">music</a>)</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        self.assertEqual(code, 2)</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        self.assertIn(<span class="stringliteral">&quot;not allowed&quot;</span>, err)</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+</div>
+<div class="foldopen" id="foldopen00055" data-start="" data-end="">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#a50e9e04d0e5946295c0699b3645fb467">   55</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#a50e9e04d0e5946295c0699b3645fb467">test_f_shows_metadata</a>(self):</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        code, out, _ = <a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-f&quot;</span>, self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">mp3</a>)</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        self.assertEqual(code, 0)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <span class="keywordflow">for</span> text <span class="keywordflow">in</span> (<span class="stringliteral">&quot;Titre Test&quot;</span>, <span class="stringliteral">&quot;Artiste Test&quot;</span>, <span class="stringliteral">&quot;Album Test&quot;</span>, <span class="stringliteral">&quot;MP3&quot;</span>):</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>            self.assertIn(text, out)</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+</div>
+<div class="foldopen" id="foldopen00061" data-start="" data-end="">
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#afd36714f59fc0f1286cd3be4f816e8bc">   61</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#afd36714f59fc0f1286cd3be4f816e8bc">test_f_errors</a>(self):</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        code, _, err = <a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-f&quot;</span>, os.path.join(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a8e818f3984099a7476c07a368bf9d604">tmp</a>.name, <span class="stringliteral">&quot;absent.mp3&quot;</span>))</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        self.assertEqual(code, 1)</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        self.assertIn(<span class="stringliteral">&quot;Erreur&quot;</span>, err)</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        code, _, err = <a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-f&quot;</span>, os.path.join(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a5699182ac84c1c1d523001ebbc049806">music</a>, <span class="stringliteral">&quot;faux.mp3&quot;</span>))</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        self.assertEqual(code, 1)</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
+</div>
+<div class="foldopen" id="foldopen00068" data-start="" data-end="">
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#a91a4c3cba5fb437c65f657d46038df81">   68</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#a91a4c3cba5fb437c65f657d46038df81">test_d_with_output_file</a>(self):</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        out_file = os.path.join(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a8e818f3984099a7476c07a368bf9d604">tmp</a>.name, <span class="stringliteral">&quot;playlist.xspf&quot;</span>)</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        code, out, err = <a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-d&quot;</span>, self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a5699182ac84c1c1d523001ebbc049806">music</a>, <span class="stringliteral">&quot;-o&quot;</span>, out_file)</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        self.assertEqual(code, 0)</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        self.assertIn(<span class="stringliteral">&quot;2 fichier(s) MP3/FLAC retenu(s)&quot;</span>, out)</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        self.assertIn(<span class="stringliteral">&quot;faux.mp3&quot;</span>, err)                                   <span class="comment"># le faux MP3 est signalé</span></div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        tracks = ET.parse(out_file).getroot().findall(f<span class="stringliteral">&quot;.//{{{XSPF_NS}}}track&quot;</span>)</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        self.assertEqual(len(tracks), 2)</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span> </div>
+</div>
+<div class="foldopen" id="foldopen00077" data-start="" data-end="">
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#a0d63f7241afb4c0b12f6962ffe7f8080">   77</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#a0d63f7241afb4c0b12f6962ffe7f8080">test_d_default_playlist_in_current_folder</a>(self):</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        old = os.getcwd()</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        os.chdir(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a8e818f3984099a7476c07a368bf9d604">tmp</a>.name)</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        self.addCleanup(os.chdir, old)</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        code, out, _ = <a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-d&quot;</span>, self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a5699182ac84c1c1d523001ebbc049806">music</a>)</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        self.assertEqual(code, 0)</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        self.assertTrue(os.path.isfile(os.path.join(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a8e818f3984099a7476c07a368bf9d604">tmp</a>.name, <span class="stringliteral">&quot;default_playlist.xspf&quot;</span>)))</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+</div>
+<div class="foldopen" id="foldopen00085" data-start="" data-end="">
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#a51b3d960316a8798036af396883121d5">   85</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#a51b3d960316a8798036af396883121d5">test_d_missing_folder</a>(self):</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        code, _, err = <a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-d&quot;</span>, os.path.join(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a8e818f3984099a7476c07a368bf9d604">tmp</a>.name, <span class="stringliteral">&quot;n_existe_pas&quot;</span>))</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        self.assertEqual(code, 1)</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        self.assertIn(<span class="stringliteral">&quot;Erreur&quot;</span>, err)</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+</div>
+<div class="foldopen" id="foldopen00090" data-start="" data-end="">
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#a84c2c06385c885d6e3d726edbb9b0ef5">   90</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#a84c2c06385c885d6e3d726edbb9b0ef5">test_options_used_without_their_main_option</a>(self):</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        self.assertEqual(<a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-f&quot;</span>, self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">mp3</a>, <span class="stringliteral">&quot;-o&quot;</span>, <span class="stringliteral">&quot;x.xspf&quot;</span>)[0], 2)      <span class="comment"># -o sans -d</span></div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        self.assertEqual(<a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-f&quot;</span>, self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">mp3</a>, <span class="stringliteral">&quot;-s&quot;</span>, <span class="stringliteral">&quot;titre=x&quot;</span>)[0], 2)     <span class="comment"># -s sans -e</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        self.assertEqual(<a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-f&quot;</span>, self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">mp3</a>, <span class="stringliteral">&quot;-t&quot;</span>, <span class="stringliteral">&quot;1&quot;</span>)[0], 2)           <span class="comment"># -t sans -a</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+</div>
+<div class="foldopen" id="foldopen00095" data-start="" data-end="">
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#adcb283c1e655cbd89ead35a3f1e8d276">   95</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#adcb283c1e655cbd89ead35a3f1e8d276">test_edit_with_s</a>(self):</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        code, out, _ = <a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-e&quot;</span>, self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">mp3</a>, <span class="stringliteral">&quot;-s&quot;</span>, <span class="stringliteral">&quot;titre=Titre modifié&quot;</span>, <span class="stringliteral">&quot;-s&quot;</span>, <span class="stringliteral">&quot;genre=Jazz&quot;</span>)</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        self.assertEqual(code, 0)</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        meta = extract_metadata(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">mp3</a>)</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        self.assertEqual((meta.title, meta.genre), (<span class="stringliteral">&quot;Titre modifié&quot;</span>, <span class="stringliteral">&quot;Jazz&quot;</span>))</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+</div>
+<div class="foldopen" id="foldopen00101" data-start="" data-end="">
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#ab88e33823ad60b0505767044d4245f63">  101</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#ab88e33823ad60b0505767044d4245f63">test_edit_with_invalid_value</a>(self):</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        code, _, err = <a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-e&quot;</span>, self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">mp3</a>, <span class="stringliteral">&quot;-s&quot;</span>, <span class="stringliteral">&quot;date=hier&quot;</span>)</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        self.assertEqual(code, 1)</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        self.assertEqual(extract_metadata(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">mp3</a>).date, <span class="stringliteral">&quot;2020&quot;</span>)        <span class="comment"># fichier inchangé</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+</div>
+<div class="foldopen" id="foldopen00106" data-start="" data-end="">
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#a2e10b36fd9a7bf73db7618c7aba13d94">  106</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#a2e10b36fd9a7bf73db7618c7aba13d94">test_album_requires_album_tag</a>(self):</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        <span class="keyword">from</span> <a class="code hl_namespace" href="namespacelibrary_1_1tags.html">library.tags</a> <span class="keyword">import</span> modifier_tags</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        modifier_tags(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">mp3</a>, {<span class="stringliteral">&quot;album&quot;</span>: <span class="stringliteral">&quot;&quot;</span>})</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        code, _, err = <a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-a&quot;</span>, self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">mp3</a>)</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        self.assertEqual(code, 1)</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        self.assertIn(<span class="stringliteral">&quot;tag album&quot;</span>, err)</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+</div>
+<div class="foldopen" id="foldopen00113" data-start="" data-end="">
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#af1045700b5e5f2b13b13573aa3a6522a">  113</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#af1045700b5e5f2b13b13573aa3a6522a">test_play_missing_playlist_or_file</a>(self):</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        self.assertEqual(<a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-p&quot;</span>, os.path.join(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a8e818f3984099a7476c07a368bf9d604">tmp</a>.name, <span class="stringliteral">&quot;absente.xspf&quot;</span>))[0], 1)</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        self.assertEqual(<a class="code hl_function" href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">run</a>(<span class="stringliteral">&quot;-p&quot;</span>, os.path.join(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a8e818f3984099a7476c07a368bf9d604">tmp</a>.name, <span class="stringliteral">&quot;absent.mp3&quot;</span>))[0], 1)</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
+</div>
+<div class="foldopen" id="foldopen00117" data-start="" data-end="">
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#ad9c4ffa73b732c9aefaa63a992b0cee9">  117</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#ad9c4ffa73b732c9aefaa63a992b0cee9">test_choisir_pistes</a>(self):</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        album = {<span class="stringliteral">&quot;pistes&quot;</span>: [{<span class="stringliteral">&quot;numero&quot;</span>: 1, <span class="stringliteral">&quot;titre&quot;</span>: <span class="stringliteral">&quot;A&quot;</span>}, {<span class="stringliteral">&quot;numero&quot;</span>: 2, <span class="stringliteral">&quot;titre&quot;</span>: <span class="stringliteral">&quot;Titre Test&quot;</span>}]}</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        meta = extract_metadata(self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">mp3</a>)</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        self.assertEqual([p[<span class="stringliteral">&quot;numero&quot;</span>] <span class="keywordflow">for</span> p <span class="keywordflow">in</span> <a class="code hl_function" href="namespacecli.html#a3a6ccbfe536c7b46d45c58217c8ec09e">cli.choisir_pistes</a>(album, meta, <span class="stringliteral">&quot;1,2&quot;</span>)], [1, 2])</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        self.assertEqual(<a class="code hl_function" href="namespacecli.html#a3a6ccbfe536c7b46d45c58217c8ec09e">cli.choisir_pistes</a>(album, meta, <span class="keywordtype">None</span>)[0][<span class="stringliteral">&quot;numero&quot;</span>], 2)       <span class="comment"># même titre que le tag</span></div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <span class="keyword">with</span> contextlib.redirect_stderr(io.StringIO()):                               <span class="comment"># message « Piste ignorée »</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>            self.assertEqual(<a class="code hl_function" href="namespacecli.html#a3a6ccbfe536c7b46d45c58217c8ec09e">cli.choisir_pistes</a>(album, meta, <span class="stringliteral">&quot;9&quot;</span>), [])                <span class="comment"># piste inexistante</span></div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        other = {<span class="stringliteral">&quot;pistes&quot;</span>: [{<span class="stringliteral">&quot;numero&quot;</span>: 1, <span class="stringliteral">&quot;titre&quot;</span>: <span class="stringliteral">&quot;Autre&quot;</span>}]}</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        self.assertEqual(<a class="code hl_function" href="namespacecli.html#a3a6ccbfe536c7b46d45c58217c8ec09e">cli.choisir_pistes</a>(other, meta, <span class="keywordtype">None</span>), [{<span class="stringliteral">&quot;numero&quot;</span>: 0, <span class="stringliteral">&quot;titre&quot;</span>: <span class="stringliteral">&quot;Titre Test&quot;</span>}])</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+</div>
+<div class="foldopen" id="foldopen00127" data-start="" data-end="">
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classtest__cli_1_1CliTests.html#a4ff007e3d185ceee43f11123ef21e4ec">  127</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__cli_1_1CliTests.html#a4ff007e3d185ceee43f11123ef21e4ec">test_real_command_line</a>(self):</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        <span class="stringliteral">&quot;&quot;&quot;Lancement comme le fait l&#39;utilisateur : python3 cli.py -f fichier (depuis un autre dossier).&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        script = os.path.join(helpers.SRC, <span class="stringliteral">&quot;cli&quot;</span>, <span class="stringliteral">&quot;cli.py&quot;</span>)</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        done = subprocess.run([sys.executable, script, <span class="stringliteral">&quot;-f&quot;</span>, self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">mp3</a>], cwd=self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a8e818f3984099a7476c07a368bf9d604">tmp</a>.name,</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>                              capture_output=<span class="keyword">True</span>, text=<span class="keyword">True</span>, timeout=60)</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>        self.assertEqual(done.returncode, 0, done.stderr)</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>        self.assertIn(<span class="stringliteral">&quot;Titre Test&quot;</span>, done.stdout)</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        done = subprocess.run([sys.executable, script], cwd=self.<a class="code hl_variable" href="classtest__cli_1_1CliTests.html#a8e818f3984099a7476c07a368bf9d604">tmp</a>.name,</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>                              capture_output=<span class="keyword">True</span>, text=<span class="keyword">True</span>, timeout=60)</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        self.assertEqual(done.returncode, 2)</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+</div>
+</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><span class="keywordflow">if</span> __name__ == <span class="stringliteral">&quot;__main__&quot;</span>:</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    unittest.main()</div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html"><div class="ttname"><a href="classtest__cli_1_1CliTests.html">test_cli.CliTests</a></div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00028">test_cli.py:28</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_a0b542ffb3d5ba15642cceb15a786a418"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#a0b542ffb3d5ba15642cceb15a786a418">test_cli.CliTests.mp3</a></div><div class="ttdeci">mp3</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00032">test_cli.py:32</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_a0d63f7241afb4c0b12f6962ffe7f8080"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#a0d63f7241afb4c0b12f6962ffe7f8080">test_cli.CliTests.test_d_default_playlist_in_current_folder</a></div><div class="ttdeci">test_d_default_playlist_in_current_folder(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00077">test_cli.py:77</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_a2ca228b26497f53fc52e5ca8cc1d2203"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#a2ca228b26497f53fc52e5ca8cc1d2203">test_cli.CliTests.test_f_and_d_are_exclusive</a></div><div class="ttdeci">test_f_and_d_are_exclusive(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00050">test_cli.py:50</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_a2e10b36fd9a7bf73db7618c7aba13d94"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#a2e10b36fd9a7bf73db7618c7aba13d94">test_cli.CliTests.test_album_requires_album_tag</a></div><div class="ttdeci">test_album_requires_album_tag(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00106">test_cli.py:106</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_a4ff007e3d185ceee43f11123ef21e4ec"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#a4ff007e3d185ceee43f11123ef21e4ec">test_cli.CliTests.test_real_command_line</a></div><div class="ttdeci">test_real_command_line(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00127">test_cli.py:127</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_a50e9e04d0e5946295c0699b3645fb467"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#a50e9e04d0e5946295c0699b3645fb467">test_cli.CliTests.test_f_shows_metadata</a></div><div class="ttdeci">test_f_shows_metadata(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00055">test_cli.py:55</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_a51b3d960316a8798036af396883121d5"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#a51b3d960316a8798036af396883121d5">test_cli.CliTests.test_d_missing_folder</a></div><div class="ttdeci">test_d_missing_folder(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00085">test_cli.py:85</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_a5699182ac84c1c1d523001ebbc049806"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#a5699182ac84c1c1d523001ebbc049806">test_cli.CliTests.music</a></div><div class="ttdeci">music</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00033">test_cli.py:33</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_a84c2c06385c885d6e3d726edbb9b0ef5"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#a84c2c06385c885d6e3d726edbb9b0ef5">test_cli.CliTests.test_options_used_without_their_main_option</a></div><div class="ttdeci">test_options_used_without_their_main_option(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00090">test_cli.py:90</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_a85c52740200aeb9c42715581295c70af"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#a85c52740200aeb9c42715581295c70af">test_cli.CliTests.test_no_argument_gives_functional_error</a></div><div class="ttdeci">test_no_argument_gives_functional_error(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00038">test_cli.py:38</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_a8e818f3984099a7476c07a368bf9d604"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#a8e818f3984099a7476c07a368bf9d604">test_cli.CliTests.tmp</a></div><div class="ttdeci">tmp</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00030">test_cli.py:30</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_a91a4c3cba5fb437c65f657d46038df81"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#a91a4c3cba5fb437c65f657d46038df81">test_cli.CliTests.test_d_with_output_file</a></div><div class="ttdeci">test_d_with_output_file(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00068">test_cli.py:68</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_aae762cfa36ea19223d8d2e641bab1718"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#aae762cfa36ea19223d8d2e641bab1718">test_cli.CliTests.setUp</a></div><div class="ttdeci">setUp(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00029">test_cli.py:29</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_ab88e33823ad60b0505767044d4245f63"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#ab88e33823ad60b0505767044d4245f63">test_cli.CliTests.test_edit_with_invalid_value</a></div><div class="ttdeci">test_edit_with_invalid_value(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00101">test_cli.py:101</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_acf2229bd4d56dbe124734a20b679043c"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#acf2229bd4d56dbe124734a20b679043c">test_cli.CliTests.test_help</a></div><div class="ttdeci">test_help(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00044">test_cli.py:44</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_ad9c4ffa73b732c9aefaa63a992b0cee9"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#ad9c4ffa73b732c9aefaa63a992b0cee9">test_cli.CliTests.test_choisir_pistes</a></div><div class="ttdeci">test_choisir_pistes(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00117">test_cli.py:117</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_adcb283c1e655cbd89ead35a3f1e8d276"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#adcb283c1e655cbd89ead35a3f1e8d276">test_cli.CliTests.test_edit_with_s</a></div><div class="ttdeci">test_edit_with_s(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00095">test_cli.py:95</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_af1045700b5e5f2b13b13573aa3a6522a"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#af1045700b5e5f2b13b13573aa3a6522a">test_cli.CliTests.test_play_missing_playlist_or_file</a></div><div class="ttdeci">test_play_missing_playlist_or_file(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00113">test_cli.py:113</a></div></div>
+<div class="ttc" id="aclasstest__cli_1_1CliTests_html_afd36714f59fc0f1286cd3be4f816e8bc"><div class="ttname"><a href="classtest__cli_1_1CliTests.html#afd36714f59fc0f1286cd3be4f816e8bc">test_cli.CliTests.test_f_errors</a></div><div class="ttdeci">test_f_errors(self)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00061">test_cli.py:61</a></div></div>
+<div class="ttc" id="anamespacecli_html_a3a6ccbfe536c7b46d45c58217c8ec09e"><div class="ttname"><a href="namespacecli.html#a3a6ccbfe536c7b46d45c58217c8ec09e">cli.choisir_pistes</a></div><div class="ttdeci">choisir_pistes(album, meta, titres)</div><div class="ttdef"><b>Definition</b> <a href="cli_8py_source.html#l00143">cli.py:143</a></div></div>
+<div class="ttc" id="anamespacecli_html_ad48fc51710a1da2062a0d72191742db4"><div class="ttname"><a href="namespacecli.html#ad48fc51710a1da2062a0d72191742db4">cli.main</a></div><div class="ttdeci">int main(list[str]|None argv=None)</div><div class="ttdef"><b>Definition</b> <a href="cli_8py_source.html#l00236">cli.py:236</a></div></div>
+<div class="ttc" id="anamespacehelpers_html_a8786c7130330acb7d1e7e9602349c88a"><div class="ttname"><a href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a></div><div class="ttdeci">copy_sample(folder, kind=&quot;mp3&quot;, name=None)</div><div class="ttdef"><b>Definition</b> <a href="helpers_8py_source.html#l00034">helpers.py:34</a></div></div>
+<div class="ttc" id="anamespacehelpers_html_ac5655011831757abda8b83d21e49ce71"><div class="ttname"><a href="namespacehelpers.html#ac5655011831757abda8b83d21e49ce71">helpers.write_text</a></div><div class="ttdeci">write_text(path, text=&quot;ceci n'est pas de la musique&quot;)</div><div class="ttdef"><b>Definition</b> <a href="helpers_8py_source.html#l00043">helpers.py:43</a></div></div>
+<div class="ttc" id="anamespacelibrary_1_1metadata_html"><div class="ttname"><a href="namespacelibrary_1_1metadata.html">library.metadata</a></div><div class="ttdef"><b>Definition</b> <a href="metadata_8py_source.html#l00001">metadata.py:1</a></div></div>
+<div class="ttc" id="anamespacelibrary_1_1playlist_html"><div class="ttname"><a href="namespacelibrary_1_1playlist.html">library.playlist</a></div><div class="ttdef"><b>Definition</b> <a href="playlist_8py_source.html#l00001">playlist.py:1</a></div></div>
+<div class="ttc" id="anamespacelibrary_1_1tags_html"><div class="ttname"><a href="namespacelibrary_1_1tags.html">library.tags</a></div><div class="ttdef"><b>Definition</b> <a href="tags_8py_source.html#l00001">tags.py:1</a></div></div>
+<div class="ttc" id="anamespacetest__cli_html_a128cd1893cf4ff041009c3661d9a784e"><div class="ttname"><a href="namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e">test_cli.run</a></div><div class="ttdeci">run(*args)</div><div class="ttdef"><b>Definition</b> <a href="test__cli_8py_source.html#l00017">test_cli.py:17</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_3ea08e3f1714c50f419f1b9049ef374a.html">tests-auto</a></li><li class="navelem"><a class="el" href="test__cli_8py.html">test_cli.py</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>

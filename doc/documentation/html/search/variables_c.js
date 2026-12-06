@@ -1,11 +1,8 @@
 var searchData=
 [
-  ['path_0',['path',['../classlibrary_1_1metadata_1_1AudioMetadata.html#a4134cbdf01928040f81b7cd9a22d3f7a',1,'library::metadata::AudioMetadata']]],
-  ['paths_1',['paths',['../classgui_1_1MusicGUI.html#a09451894d48c2b3fbc2ccda51263e01d',1,'gui::MusicGUI']]],
-  ['pause_2',['pause',['../classgui_1_1MusicGUI.html#a5561383ea4f39d447515dc7b34027801',1,'gui::MusicGUI']]],
-  ['paused_3',['paused',['../classgui_1_1MusicGUI.html#a487719eb4696a1a79ac99f8cc795e207',1,'gui::MusicGUI']]],
-  ['play_5fselected_4',['play_selected',['../classgui_1_1MusicGUI.html#a7bf47068932e9cce0b223dd7955af8f7',1,'gui::MusicGUI']]],
-  ['player_5',['player',['../classgui_1_1MusicGUI.html#a84baafbbc93bb472728f7d51aae93738',1,'gui::MusicGUI']]],
-  ['playing_5findex_6',['playing_index',['../classgui_1_1MusicGUI.html#a3b9954a0ae33a1710595c687de325088',1,'gui::MusicGUI']]],
-  ['position_7',['position',['../classlibrary_1_1webapi_1_1Piste.html#ac03d0fe4c5eed3b357b6345c2b511c00',1,'library::webapi::Piste']]]
+  ['label_0',['label',['../classlibrary_1_1webapi_1_1InfosAlbum.html#a7acc5bb6b252a6c08c322662a61112a6',1,'library::webapi::InfosAlbum']]],
+  ['listbox_1',['listbox',['../classgui_1_1MusicGUI.html#a75af8c8db2bdb803f188eecb1b02c1b5',1,'gui::MusicGUI']]],
+  ['local_5fcover_2',['local_cover',['../classgui_1_1MusicGUI.html#a836ae29ce21e25a73f93062b8c315048',1,'gui::MusicGUI']]],
+  ['loops_3',['loops',['../classtest__player_1_1FakePlayer.html#a602f8c0e42a1beb6262b86ca39a6a5e7',1,'test_player::FakePlayer']]],
+  ['lyrics_4',['lyrics',['../classlibrary_1_1webapi_1_1Piste.html#a17ee72d1ebd8fbc6bdd89e017e1c9907',1,'library::webapi::Piste']]]
 ];

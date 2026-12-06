@@ -1,11 +1,13 @@
 var searchData=
 [
-  ['save_5fplaylist_0',['save_playlist',['../namespacelibrary_1_1playlist.html#a39460b889e90c0fe50391a74dfa0696f',1,'library::playlist']]],
-  ['save_5fplaylist_5fdialog_1',['save_playlist_dialog',['../classgui_1_1MusicGUI.html#aa99be3bf79df71daea36e275768be6c6',1,'gui::MusicGUI']]],
-  ['scan_5fdirectory_2',['scan_directory',['../namespacelibrary_1_1explorer.html#a65232b4f518eaa43c8f6064efa6676dd',1,'library::explorer']]],
-  ['search_5falbum_3',['search_album',['../classgui_1_1MusicGUI.html#a729d505bfa31d6760ab4d961af11a207',1,'gui::MusicGUI']]],
-  ['selected_5findex_4',['selected_index',['../classgui_1_1MusicGUI.html#a737a8f61da95b859fafd04a126e58ca8',1,'gui::MusicGUI']]],
-  ['selected_5fpath_5',['selected_path',['../classgui_1_1MusicGUI.html#a607f9300a576f6f475203a45199e0d95',1,'gui::MusicGUI']]],
-  ['show_5fselected_6',['show_selected',['../classgui_1_1MusicGUI.html#abb999aa003a4be3be3f9a4fcbde002ce',1,'gui::MusicGUI']]],
-  ['stop_7',['stop',['../classgui_1_1MusicGUI.html#aca5868009c80ab8b282e278631df9bc3',1,'gui.MusicGUI.stop()'],['../classlibrary_1_1player_1_1AudioPlayer.html#aaf966d11f7db319d144188b60d627487',1,'library.player.AudioPlayer.stop()']]]
+  ['refresh_0',['refresh',['../classgui_1_1MusicGUI.html#a4609b52c9d97a45fafa11b9ba4c8bb06',1,'gui::MusicGUI']]],
+  ['remove_5fall_5ftags_1',['remove_all_tags',['../namespacehelpers.html#af6f959392a6243e8cfbd4dc5c9cf3fed',1,'helpers']]],
+  ['reply_2',['reply',['../namespacetest__webapi.html#ade9843586845853f331e28bb30b87c2b',1,'test_webapi']]],
+  ['resume_3',['resume',['../classgui_1_1MusicGUI.html#a26dabe7b9e149ab1c0f58d7cd247785f',1,'gui.MusicGUI.resume()'],['../classlibrary_1_1player_1_1AudioPlayer.html#a43f0a82efc551b0a8d4ee24297987154',1,'library.player.AudioPlayer.resume()']]],
+  ['run_4',['run',['../namespacetest__cli.html#a128cd1893cf4ff041009c3661d9a784e',1,'test_cli']]],
+  ['run_5falbum_5',['run_album',['../namespacecli.html#a022603e04b0f8294333b957b4ab3a272',1,'cli']]],
+  ['run_5fdirectory_6',['run_directory',['../namespacecli.html#a2e0e1f59b11954c9a98b64a394cf30f6',1,'cli']]],
+  ['run_5fedit_7',['run_edit',['../namespacecli.html#af4db21ca43d3a116020963b9205f20ab',1,'cli']]],
+  ['run_5ffile_8',['run_file',['../namespacecli.html#a4105ad0b040136f27ee0906ddca6f3e9',1,'cli']]],
+  ['run_5fplay_9',['run_play',['../namespacecli.html#ae5a4d7a5ab88cc7ec35a093385825fe5',1,'cli']]]
 ];

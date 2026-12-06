@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['scanresult_0',['ScanResult',['../classlibrary_1_1explorer_1_1ScanResult.html',1,'library::explorer']]]
+  ['guitests_0',['GuiTests',['../classtest__gui_1_1GuiTests.html',1,'test_gui']]]
 ];

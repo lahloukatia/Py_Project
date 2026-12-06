@@ -1,5 +1,6 @@
 var namespacelibrary =
 [
+    [ "cover", "namespacelibrary_1_1cover.html", "namespacelibrary_1_1cover" ],
     [ "explorer", "namespacelibrary_1_1explorer.html", "namespacelibrary_1_1explorer" ],
     [ "metadata", "namespacelibrary_1_1metadata.html", "namespacelibrary_1_1metadata" ],
     [ "player", "namespacelibrary_1_1player.html", "namespacelibrary_1_1player" ],

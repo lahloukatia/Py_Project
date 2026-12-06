@@ -1,22 +1,38 @@
 <map id="gui.MusicGUI.edit_tags" name="gui.MusicGUI.edit_tags">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,131,177,156"/>
-<area shape="rect" id="Node000002" href="$classgui_1_1MusicGUI.html#a42ee10a3018a1622cf327ba50c30a234" title=" " alt="" coords="492,5,699,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,128,157,93,190,74,224,59,288,41,354,29,478,16,478,22,355,34,289,46,226,65,192,79,160,98,110,133"/>
-<area shape="rect" id="Node000003" href="$namespacegui.html#ab8ab4f80f00e1d4fc135bfe55b1b45f9" title=" " alt="" coords="528,56,663,81"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="119,128,167,108,225,91,301,78,378,70,514,65,514,70,379,76,302,84,226,97,169,113,121,133"/>
-<area shape="rect" id="Node000004" href="$classgui_1_1MusicGUI.html#a607f9300a576f6f475203a45199e0d95" title=" " alt="" coords="494,155,697,180"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="178,145,480,159,480,165,178,150"/>
-<area shape="rect" id="Node000006" href="$classgui_1_1MusicGUI.html#abb999aa003a4be3be3f9a4fcbde002ce" title=" " alt="" coords="231,105,439,131"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="177,132,217,128,217,133,178,137"/>
-<area shape="rect" id="Node000008" href="$classgui_1_1MusicGUI.html#aca5868009c80ab8b282e278631df9bc3" title=" " alt="" coords="265,207,405,232"/>
-<area shape="poly" id="edge10_Node000001_Node000008" title=" " alt="" coords="131,154,226,185,277,200,275,205,225,190,129,159"/>
-<area shape="rect" id="Node000009" href="$classlibrary_1_1player_1_1AudioPlayer.html#aaf966d11f7db319d144188b60d627487" title=" " alt="" coords="225,256,444,281"/>
-<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="107,154,157,198,190,222,226,242,244,249,242,254,224,247,187,226,153,202,104,158"/>
-<area shape="rect" id="Node000005" href="$classgui_1_1MusicGUI.html#a737a8f61da95b859fafd04a126e58ca8" title=" " alt="" coords="747,147,913,187"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="697,165,733,165,733,170,697,170"/>
-<area shape="poly" id="edge6_Node000006_Node000002" title=" " alt="" coords="358,103,417,72,491,41,520,32,522,37,493,46,420,77,360,107"/>
-<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="402,103,514,81,515,87,403,108"/>
-<area shape="poly" id="edge9_Node000006_Node000004" title=" " alt="" coords="403,128,514,149,513,155,402,133"/>
-<area shape="rect" id="Node000007" href="$classgui_1_1MusicGUI.html#a5243574886d9b674c948c7c77f078985" title=" " alt="" coords="509,105,681,131"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="439,115,496,115,496,121,439,121"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,424,177,449"/>
+<area shape="rect" id="Node000002" href="$classgui_1_1MusicGUI.html#a42ee10a3018a1622cf327ba50c30a234" title=" " alt="" coords="695,361,901,387"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,427,681,382,681,387,178,432"/>
+<area shape="rect" id="Node000003" href="$namespacegui.html#ab8ab4f80f00e1d4fc135bfe55b1b45f9" title=" " alt="" coords="731,411,865,436"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="178,434,647,427,717,425,717,430,647,433,178,439"/>
+<area shape="rect" id="Node000004" href="$classgui_1_1MusicGUI.html#a607f9300a576f6f475203a45199e0d95" title=" " alt="" coords="697,17,899,43"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="95,423,112,382,139,323,177,258,223,198,287,131,342,84,405,49,491,18,552,6,614,3,673,6,725,13,724,18,672,11,614,8,552,11,493,23,407,54,345,89,290,135,227,201,181,261,144,326,117,384,100,425"/>
+<area shape="rect" id="Node000006" href="$classgui_1_1MusicGUI.html#abb999aa003a4be3be3f9a4fcbde002ce" title=" " alt="" coords="231,212,439,237"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="106,422,307,245,310,249,109,426"/>
+<area shape="rect" id="Node000013" href="$classgui_1_1MusicGUI.html#aca5868009c80ab8b282e278631df9bc3" title=" " alt="" coords="265,500,405,525"/>
+<area shape="poly" id="edge21_Node000001_Node000013" title=" " alt="" coords="131,447,226,478,277,494,275,499,225,483,129,452"/>
+<area shape="rect" id="Node000014" href="$classlibrary_1_1player_1_1AudioPlayer.html#aaf966d11f7db319d144188b60d627487" title=" " alt="" coords="225,549,444,575"/>
+<area shape="poly" id="edge22_Node000001_Node000014" title=" " alt="" coords="107,448,157,491,190,515,226,536,244,543,242,548,224,541,187,520,153,495,104,452"/>
+<area shape="rect" id="Node000005" href="$classgui_1_1MusicGUI.html#a737a8f61da95b859fafd04a126e58ca8" title=" " alt="" coords="952,10,1119,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="900,27,938,27,938,33,900,33"/>
+<area shape="poly" id="edge8_Node000006_Node000002" title=" " alt="" coords="368,235,493,282,623,323,737,355,735,360,621,328,491,287,366,240"/>
+<area shape="poly" id="edge12_Node000006_Node000003" title=" " alt="" coords="352,235,412,282,451,309,493,333,547,357,592,371,695,397,727,405,725,410,694,402,590,376,546,362,491,338,448,314,408,287,349,240"/>
+<area shape="poly" id="edge20_Node000006_Node000004" title=" " alt="" coords="341,211,362,177,395,133,438,89,464,69,491,53,537,35,587,24,636,19,683,18,683,23,636,24,587,30,539,40,493,58,467,73,442,93,399,137,366,180,345,214"/>
+<area shape="rect" id="Node000007" href="$classgui_1_1MusicGUI.html#a81984de8a8b300e4671200d373db7969" title=" " alt="" coords="496,67,643,107"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="353,210,491,124,513,111,516,116,493,128,356,214"/>
+<area shape="rect" id="Node000009" href="$classgui_1_1MusicGUI.html#ab13acaf708053ea277d2e8f0a47992f3" title=" " alt="" coords="722,182,874,222"/>
+<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="439,217,708,204,708,209,439,222"/>
+<area shape="rect" id="Node000010" href="$classgui_1_1MusicGUI.html#a5243574886d9b674c948c7c77f078985" title=" " alt="" coords="949,189,1121,215"/>
+<area shape="poly" id="edge11_Node000006_Node000010" title=" " alt="" coords="389,209,485,190,612,172,756,161,830,162,902,168,979,183,978,188,901,173,829,167,756,167,613,177,485,196,390,215"/>
+<area shape="rect" id="Node000011" href="$classgui_1_1MusicGUI.html#a729d505bfa31d6760ab4d961af11a207" title=" " alt="" coords="492,233,647,273"/>
+<area shape="poly" id="edge13_Node000006_Node000011" title=" " alt="" coords="439,235,479,239,478,245,438,240"/>
+<area shape="rect" id="Node000008" href="$classgui_1_1MusicGUI.html#af65e681ef6f521476c6449f805aac171" title=" " alt="" coords="715,67,881,107"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="643,85,701,85,701,90,643,90"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="874,199,936,199,936,205,874,205"/>
+<area shape="poly" id="edge14_Node000011_Node000002" title=" " alt="" coords="618,271,648,289,663,303,672,316,681,328,696,340,727,355,725,359,693,344,678,332,668,319,659,307,645,294,615,275"/>
+<area shape="poly" id="edge18_Node000011_Node000003" title=" " alt="" coords="590,271,649,341,670,372,680,385,696,397,719,408,717,413,693,402,676,389,666,375,645,344,586,275"/>
+<area shape="poly" id="edge19_Node000011_Node000004" title=" " alt="" coords="580,231,640,129,672,80,693,54,705,46,707,51,696,57,676,83,645,132,585,234"/>
+<area shape="poly" id="edge16_Node000011_Node000009" title=" " alt="" coords="647,233,708,219,709,225,648,238"/>
+<area shape="poly" id="edge17_Node000011_Node000010" title=" " alt="" coords="615,270,653,285,695,296,753,306,799,312,844,310,900,296,933,282,963,263,1010,223,1014,227,966,267,935,286,902,301,845,315,799,317,752,312,694,301,652,290,613,275"/>
+<area shape="rect" id="Node000012" href="$classgui_1_1MusicGUI.html#a2dfd5e40f48648e8fbb0791cf0cff3ec" title=" " alt="" coords="706,246,890,286"/>
+<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="647,255,693,257,692,263,647,260"/>
 </map>

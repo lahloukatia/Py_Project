@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['label_0',['label',['../classlibrary_1_1webapi_1_1InfosAlbum.html#a7acc5bb6b252a6c08c322662a61112a6',1,'library::webapi::InfosAlbum']]],
-  ['listbox_1',['listbox',['../classgui_1_1MusicGUI.html#a75af8c8db2bdb803f188eecb1b02c1b5',1,'gui::MusicGUI']]],
-  ['lyrics_2',['lyrics',['../classlibrary_1_1webapi_1_1Piste.html#a17ee72d1ebd8fbc6bdd89e017e1c9907',1,'library::webapi::Piste']]]
+  ['image_0',['Image',['../namespacegui.html#a119e3756711e7c59d193e0a78bba967c',1,'gui']]],
+  ['image_5fextensions_1',['IMAGE_EXTENSIONS',['../namespacelibrary_1_1cover.html#ae7165b14f74939fb720ebc6041ce70ac',1,'library::cover']]]
 ];

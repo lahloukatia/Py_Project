@@ -1,0 +1,267 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bibliothèque musicale MP3 / FLAC:  Fichier source de src/tests-auto/test_gui.py</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bibliothèque musicale MP3 / FLAC
+   </div>
+   <div id="projectbrief">Métadonnées, playlists XSPF, lecture, tags et albums (CLI + GUI) - L3 I Python 2026-2027</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('test__gui_8py_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">test_gui.py</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="test__gui_8py.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespacetest__gui.html">    1</a></span><span class="stringliteral">&quot;&quot;&quot;Test de lancement de l&#39;interface graphique (gui/gui.py).</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="stringliteral">Ce test a besoin de tkinter ET d&#39;un écran : sinon il est simplement ignoré.</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="stringliteral">Sous Linux sans écran (serveur, intégration continue) : xvfb-run python3 -m unittest discover -s src/tests-auto</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">import</span> importlib.util</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">import</span> os</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> tempfile</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">import</span> types</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">import</span> unittest</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">import</span> helpers</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keywordflow">try</span>:</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keyword">import</span> tkinter <span class="keyword">as</span> tk</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keywordflow">except</span> ImportError:</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="namespacetest__gui.html#ab085b94e5667a4bb2a5c51bc93bb1372">   17</a></span>    tk = <span class="keywordtype">None</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="foldopen" id="foldopen00020" data-start="" data-end="">
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="namespacetest__gui.html#aea5028873013f6d9a54762323a199eaa">   20</a></span><span class="keyword">def </span><a class="code hl_function" href="namespacetest__gui.html#aea5028873013f6d9a54762323a199eaa">open_root</a>():</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="stringliteral">&quot;&quot;&quot;Crée une fenêtre Tk invisible, ou renvoie None s&#39;il n&#39;y a pas d&#39;écran.&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordflow">if</span> tk <span class="keywordflow">is</span> <span class="keywordtype">None</span>:</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        <span class="keywordflow">return</span> <span class="keywordtype">None</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keywordflow">try</span>:</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        root = tk.Tk()</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordflow">except</span> tk.TclError:</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <span class="keywordflow">return</span> <span class="keywordtype">None</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    root.withdraw()</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordflow">return</span> root</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="preprocessor">@unittest.skipIf(tk is None, &quot;tkinter n&#39;est pas installé&quot;)</span></div>
+</div>
+<div class="foldopen" id="foldopen00033" data-start="" data-end="">
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classtest__gui_1_1GuiTests.html">   33</a></span><span class="keyword">class </span><a class="code hl_class" href="classtest__gui_1_1GuiTests.html">GuiTests</a>(unittest.TestCase):</div>
+<div class="foldopen" id="foldopen00034" data-start="" data-end="">
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classtest__gui_1_1GuiTests.html#ac97a9541b1ad1b1b66b68bb6bcf8ed86">   34</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__gui_1_1GuiTests.html#ac97a9541b1ad1b1b66b68bb6bcf8ed86">setUp</a>(self):</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classtest__gui_1_1GuiTests.html#aaf37d71a029170022b3c482866f6d936">   35</a></span>        self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#aaf37d71a029170022b3c482866f6d936">root</a> = <a class="code hl_function" href="namespacetest__gui.html#aea5028873013f6d9a54762323a199eaa">open_root</a>()</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordflow">if</span> self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#aaf37d71a029170022b3c482866f6d936">root</a> <span class="keywordflow">is</span> <span class="keywordtype">None</span>:</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>            self.skipTest(<span class="stringliteral">&quot;pas d&#39;écran disponible&quot;</span>)</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        self.addCleanup(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#aaf37d71a029170022b3c482866f6d936">root</a>.destroy)</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        spec = importlib.util.spec_from_file_location(<span class="stringliteral">&quot;gui_module&quot;</span>, os.path.join(helpers.SRC, <span class="stringliteral">&quot;gui&quot;</span>, <span class="stringliteral">&quot;gui.py&quot;</span>))</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classtest__gui_1_1GuiTests.html#ac537c42ecb906f4eda7d5c71830348fa">   40</a></span>        self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#ac537c42ecb906f4eda7d5c71830348fa">gui</a> = importlib.util.module_from_spec(spec)</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        spec.loader.exec_module(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#ac537c42ecb906f4eda7d5c71830348fa">gui</a>)</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classtest__gui_1_1GuiTests.html#a75c007d1e63a41b7c81807b6e6cc8e81">   42</a></span>        self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#a75c007d1e63a41b7c81807b6e6cc8e81">tmp</a> = tempfile.TemporaryDirectory()</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        self.addCleanup(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#a75c007d1e63a41b7c81807b6e6cc8e81">tmp</a>.cleanup)</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+</div>
+<div class="foldopen" id="foldopen00045" data-start="" data-end="">
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classtest__gui_1_1GuiTests.html#afa09e305d14d13868f2a023ac7c0e3d0">   45</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__gui_1_1GuiTests.html#afa09e305d14d13868f2a023ac7c0e3d0">test_window_opens_explores_and_closes</a>(self):</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#a75c007d1e63a41b7c81807b6e6cc8e81">tmp</a>.name, <span class="stringliteral">&quot;mp3&quot;</span>, <span class="stringliteral">&quot;un.mp3&quot;</span>)</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#a75c007d1e63a41b7c81807b6e6cc8e81">tmp</a>.name, <span class="stringliteral">&quot;flac&quot;</span>, os.path.join(<span class="stringliteral">&quot;sous&quot;</span>, <span class="stringliteral">&quot;deux.flac&quot;</span>))</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        <a class="code hl_function" href="namespacehelpers.html#ac5655011831757abda8b83d21e49ce71">helpers.write_text</a>(os.path.join(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#a75c007d1e63a41b7c81807b6e6cc8e81">tmp</a>.name, <span class="stringliteral">&quot;faux.mp3&quot;</span>))</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        app = self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#ac537c42ecb906f4eda7d5c71830348fa">gui</a>.MusicGUI(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#aaf37d71a029170022b3c482866f6d936">root</a>)</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        app.load_directory(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#a75c007d1e63a41b7c81807b6e6cc8e81">tmp</a>.name)</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#aaf37d71a029170022b3c482866f6d936">root</a>.update()</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        self.assertEqual(len(app.paths), 2)                           <span class="comment"># le faux MP3 est refusé</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        app.listbox.selection_set(0)</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        app.show_selected()</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#aaf37d71a029170022b3c482866f6d936">root</a>.update()</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        app.stop()</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="comment"># ----- pochettes (cover) -----</span></div>
+<div class="foldopen" id="foldopen00060" data-start="" data-end="">
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="classtest__gui_1_1GuiTests.html#a8cdfd9a08432a247af9b9b43d01da168">   60</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__gui_1_1GuiTests.html#a8cdfd9a08432a247af9b9b43d01da168">_open_with_track</a>(self, embed=False):</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="stringliteral">&quot;&quot;&quot;Ouvre la GUI sur un dossier contenant un MP3 (avec ou sans pochette intégrée).&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        path = <a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#a75c007d1e63a41b7c81807b6e6cc8e81">tmp</a>.name, <span class="stringliteral">&quot;mp3&quot;</span>, <span class="stringliteral">&quot;un.mp3&quot;</span>)</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keywordflow">if</span> embed:</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            <a class="code hl_function" href="namespacehelpers.html#aed54e65fd90dc3398645d3f6172b7e91">helpers.embed_cover</a>(path, helpers.JPEG_BYTES)</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        app = self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#ac537c42ecb906f4eda7d5c71830348fa">gui</a>.MusicGUI(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#aaf37d71a029170022b3c482866f6d936">root</a>)</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        self.addCleanup(app.stop)</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        app.load_directory(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#a75c007d1e63a41b7c81807b6e6cc8e81">tmp</a>.name)</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#aaf37d71a029170022b3c482866f6d936">root</a>.update()</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        app.listbox.selection_set(0)</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        app.show_selected()</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#aaf37d71a029170022b3c482866f6d936">root</a>.update()</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keywordflow">return</span> app, path</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
+</div>
+<div class="foldopen" id="foldopen00074" data-start="" data-end="">
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="classtest__gui_1_1GuiTests.html#a823551f0aad8c0963a7e92505bb8cb79">   74</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__gui_1_1GuiTests.html#a823551f0aad8c0963a7e92505bb8cb79">_fake_album_result</a>(self, app, path, cover):</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        <span class="stringliteral">&quot;&quot;&quot;Simule le retour de la recherche d&#39;album (réseau) avec une pochette téléchargée.&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        info = types.SimpleNamespace(title=<span class="stringliteral">&quot;Album&quot;</span>, artist=<span class="stringliteral">&quot;Artiste&quot;</span>, date=<span class="stringliteral">&quot;2026&quot;</span>, tracks=[])</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        meta = app._metadata_for(path)</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        app._album_result(app.request_serial, path, meta, info, <span class="keywordtype">None</span>, <span class="stringliteral">&quot;paroles&quot;</span>, cover, <span class="keywordtype">None</span>)</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+</div>
+<div class="foldopen" id="foldopen00080" data-start="" data-end="">
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="classtest__gui_1_1GuiTests.html#afc41b09af9ca001c116e1afcc316e146">   80</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__gui_1_1GuiTests.html#afc41b09af9ca001c116e1afcc316e146">test_embedded_cover_is_displayed_and_saved_in_album_folder</a>(self):</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        app, _ = self.<a class="code hl_function" href="classtest__gui_1_1GuiTests.html#a8cdfd9a08432a247af9b9b43d01da168">_open_with_track</a>(embed=<span class="keyword">True</span>)</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        self.assertIsNotNone(app.local_cover)</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        self.assertTrue(os.path.isfile(os.path.join(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#a75c007d1e63a41b7c81807b6e6cc8e81">tmp</a>.name, <span class="stringliteral">&quot;cover.jpg&quot;</span>)))</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+</div>
+<div class="foldopen" id="foldopen00085" data-start="" data-end="">
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classtest__gui_1_1GuiTests.html#adf3e666acdd90b6321a64fcb441cc0cb">   85</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__gui_1_1GuiTests.html#adf3e666acdd90b6321a64fcb441cc0cb">test_track_without_cover_has_no_cover_and_nothing_is_saved</a>(self):</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        app, _ = self.<a class="code hl_function" href="classtest__gui_1_1GuiTests.html#a8cdfd9a08432a247af9b9b43d01da168">_open_with_track</a>(embed=<span class="keyword">False</span>)</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        self.assertIsNone(app.local_cover)</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        self.assertFalse(os.path.exists(os.path.join(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#a75c007d1e63a41b7c81807b6e6cc8e81">tmp</a>.name, <span class="stringliteral">&quot;cover.jpg&quot;</span>)))</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
+</div>
+<div class="foldopen" id="foldopen00090" data-start="" data-end="">
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="classtest__gui_1_1GuiTests.html#a8d5995ba0b988b01fea7a66eb70a6e45">   90</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__gui_1_1GuiTests.html#a8d5995ba0b988b01fea7a66eb70a6e45">test_cover_already_saved_in_folder_is_reused</a>(self):</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keyword">with</span> open(os.path.join(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#a75c007d1e63a41b7c81807b6e6cc8e81">tmp</a>.name, <span class="stringliteral">&quot;cover.png&quot;</span>), <span class="stringliteral">&quot;wb&quot;</span>) <span class="keyword">as</span> handle:</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>            handle.write(helpers.PNG_BYTES)</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        app, _ = self.<a class="code hl_function" href="classtest__gui_1_1GuiTests.html#a8cdfd9a08432a247af9b9b43d01da168">_open_with_track</a>(embed=<span class="keyword">False</span>)</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>        self.assertIsNotNone(app.local_cover)</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span> </div>
+</div>
+<div class="foldopen" id="foldopen00096" data-start="" data-end="">
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="classtest__gui_1_1GuiTests.html#a32969f108d4879ace939a24eeee490b9">   96</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__gui_1_1GuiTests.html#a32969f108d4879ace939a24eeee490b9">test_downloaded_cover_is_saved_only_if_user_accepts</a>(self):</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keyword">from</span> <a class="code hl_namespace" href="namespacelibrary_1_1cover.html">library.cover</a> <span class="keyword">import</span> Cover</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        cover = Cover(data=helpers.JPEG_BYTES, mime=<span class="stringliteral">&quot;image/jpeg&quot;</span>, extension=<span class="stringliteral">&quot;.jpg&quot;</span>)</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        app, path = self.<a class="code hl_function" href="classtest__gui_1_1GuiTests.html#a8cdfd9a08432a247af9b9b43d01da168">_open_with_track</a>(embed=<span class="keyword">False</span>)</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        app._confirm_cover = <span class="keyword">lambda</span> c: <span class="keyword">True</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        self.<a class="code hl_function" href="classtest__gui_1_1GuiTests.html#a823551f0aad8c0963a7e92505bb8cb79">_fake_album_result</a>(app, path, cover)</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        self.assertIsNotNone(app.local_cover)</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        self.assertTrue(os.path.isfile(os.path.join(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#a75c007d1e63a41b7c81807b6e6cc8e81">tmp</a>.name, <span class="stringliteral">&quot;cover.jpg&quot;</span>)))</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span> </div>
+</div>
+<div class="foldopen" id="foldopen00105" data-start="" data-end="">
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="classtest__gui_1_1GuiTests.html#ad73780f78ac8ce03627bd603fd8ddeb4">  105</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__gui_1_1GuiTests.html#ad73780f78ac8ce03627bd603fd8ddeb4">test_downloaded_cover_refused_by_user_is_not_saved</a>(self):</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        <span class="keyword">from</span> <a class="code hl_namespace" href="namespacelibrary_1_1cover.html">library.cover</a> <span class="keyword">import</span> Cover</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        cover = Cover(data=helpers.JPEG_BYTES, mime=<span class="stringliteral">&quot;image/jpeg&quot;</span>, extension=<span class="stringliteral">&quot;.jpg&quot;</span>)</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>        app, path = self.<a class="code hl_function" href="classtest__gui_1_1GuiTests.html#a8cdfd9a08432a247af9b9b43d01da168">_open_with_track</a>(embed=<span class="keyword">False</span>)</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        app._confirm_cover = <span class="keyword">lambda</span> c: <span class="keyword">False</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        self.<a class="code hl_function" href="classtest__gui_1_1GuiTests.html#a823551f0aad8c0963a7e92505bb8cb79">_fake_album_result</a>(app, path, cover)</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        self.assertIsNone(app.local_cover)</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        self.assertFalse(os.path.exists(os.path.join(self.<a class="code hl_variable" href="classtest__gui_1_1GuiTests.html#a75c007d1e63a41b7c81807b6e6cc8e81">tmp</a>.name, <span class="stringliteral">&quot;cover.jpg&quot;</span>)))</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+</div>
+</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="keywordflow">if</span> __name__ == <span class="stringliteral">&quot;__main__&quot;</span>:</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    unittest.main()</div>
+<div class="ttc" id="aclasstest__gui_1_1GuiTests_html"><div class="ttname"><a href="classtest__gui_1_1GuiTests.html">test_gui.GuiTests</a></div><div class="ttdef"><b>Definition</b> <a href="test__gui_8py_source.html#l00033">test_gui.py:33</a></div></div>
+<div class="ttc" id="aclasstest__gui_1_1GuiTests_html_a32969f108d4879ace939a24eeee490b9"><div class="ttname"><a href="classtest__gui_1_1GuiTests.html#a32969f108d4879ace939a24eeee490b9">test_gui.GuiTests.test_downloaded_cover_is_saved_only_if_user_accepts</a></div><div class="ttdeci">test_downloaded_cover_is_saved_only_if_user_accepts(self)</div><div class="ttdef"><b>Definition</b> <a href="test__gui_8py_source.html#l00096">test_gui.py:96</a></div></div>
+<div class="ttc" id="aclasstest__gui_1_1GuiTests_html_a75c007d1e63a41b7c81807b6e6cc8e81"><div class="ttname"><a href="classtest__gui_1_1GuiTests.html#a75c007d1e63a41b7c81807b6e6cc8e81">test_gui.GuiTests.tmp</a></div><div class="ttdeci">tmp</div><div class="ttdef"><b>Definition</b> <a href="test__gui_8py_source.html#l00042">test_gui.py:42</a></div></div>
+<div class="ttc" id="aclasstest__gui_1_1GuiTests_html_a823551f0aad8c0963a7e92505bb8cb79"><div class="ttname"><a href="classtest__gui_1_1GuiTests.html#a823551f0aad8c0963a7e92505bb8cb79">test_gui.GuiTests._fake_album_result</a></div><div class="ttdeci">_fake_album_result(self, app, path, cover)</div><div class="ttdef"><b>Definition</b> <a href="test__gui_8py_source.html#l00074">test_gui.py:74</a></div></div>
+<div class="ttc" id="aclasstest__gui_1_1GuiTests_html_a8cdfd9a08432a247af9b9b43d01da168"><div class="ttname"><a href="classtest__gui_1_1GuiTests.html#a8cdfd9a08432a247af9b9b43d01da168">test_gui.GuiTests._open_with_track</a></div><div class="ttdeci">_open_with_track(self, embed=False)</div><div class="ttdef"><b>Definition</b> <a href="test__gui_8py_source.html#l00060">test_gui.py:60</a></div></div>
+<div class="ttc" id="aclasstest__gui_1_1GuiTests_html_a8d5995ba0b988b01fea7a66eb70a6e45"><div class="ttname"><a href="classtest__gui_1_1GuiTests.html#a8d5995ba0b988b01fea7a66eb70a6e45">test_gui.GuiTests.test_cover_already_saved_in_folder_is_reused</a></div><div class="ttdeci">test_cover_already_saved_in_folder_is_reused(self)</div><div class="ttdef"><b>Definition</b> <a href="test__gui_8py_source.html#l00090">test_gui.py:90</a></div></div>
+<div class="ttc" id="aclasstest__gui_1_1GuiTests_html_aaf37d71a029170022b3c482866f6d936"><div class="ttname"><a href="classtest__gui_1_1GuiTests.html#aaf37d71a029170022b3c482866f6d936">test_gui.GuiTests.root</a></div><div class="ttdeci">root</div><div class="ttdef"><b>Definition</b> <a href="test__gui_8py_source.html#l00035">test_gui.py:35</a></div></div>
+<div class="ttc" id="aclasstest__gui_1_1GuiTests_html_ac537c42ecb906f4eda7d5c71830348fa"><div class="ttname"><a href="classtest__gui_1_1GuiTests.html#ac537c42ecb906f4eda7d5c71830348fa">test_gui.GuiTests.gui</a></div><div class="ttdeci">gui</div><div class="ttdef"><b>Definition</b> <a href="test__gui_8py_source.html#l00040">test_gui.py:40</a></div></div>
+<div class="ttc" id="aclasstest__gui_1_1GuiTests_html_ac97a9541b1ad1b1b66b68bb6bcf8ed86"><div class="ttname"><a href="classtest__gui_1_1GuiTests.html#ac97a9541b1ad1b1b66b68bb6bcf8ed86">test_gui.GuiTests.setUp</a></div><div class="ttdeci">setUp(self)</div><div class="ttdef"><b>Definition</b> <a href="test__gui_8py_source.html#l00034">test_gui.py:34</a></div></div>
+<div class="ttc" id="aclasstest__gui_1_1GuiTests_html_ad73780f78ac8ce03627bd603fd8ddeb4"><div class="ttname"><a href="classtest__gui_1_1GuiTests.html#ad73780f78ac8ce03627bd603fd8ddeb4">test_gui.GuiTests.test_downloaded_cover_refused_by_user_is_not_saved</a></div><div class="ttdeci">test_downloaded_cover_refused_by_user_is_not_saved(self)</div><div class="ttdef"><b>Definition</b> <a href="test__gui_8py_source.html#l00105">test_gui.py:105</a></div></div>
+<div class="ttc" id="aclasstest__gui_1_1GuiTests_html_adf3e666acdd90b6321a64fcb441cc0cb"><div class="ttname"><a href="classtest__gui_1_1GuiTests.html#adf3e666acdd90b6321a64fcb441cc0cb">test_gui.GuiTests.test_track_without_cover_has_no_cover_and_nothing_is_saved</a></div><div class="ttdeci">test_track_without_cover_has_no_cover_and_nothing_is_saved(self)</div><div class="ttdef"><b>Definition</b> <a href="test__gui_8py_source.html#l00085">test_gui.py:85</a></div></div>
+<div class="ttc" id="aclasstest__gui_1_1GuiTests_html_afa09e305d14d13868f2a023ac7c0e3d0"><div class="ttname"><a href="classtest__gui_1_1GuiTests.html#afa09e305d14d13868f2a023ac7c0e3d0">test_gui.GuiTests.test_window_opens_explores_and_closes</a></div><div class="ttdeci">test_window_opens_explores_and_closes(self)</div><div class="ttdef"><b>Definition</b> <a href="test__gui_8py_source.html#l00045">test_gui.py:45</a></div></div>
+<div class="ttc" id="aclasstest__gui_1_1GuiTests_html_afc41b09af9ca001c116e1afcc316e146"><div class="ttname"><a href="classtest__gui_1_1GuiTests.html#afc41b09af9ca001c116e1afcc316e146">test_gui.GuiTests.test_embedded_cover_is_displayed_and_saved_in_album_folder</a></div><div class="ttdeci">test_embedded_cover_is_displayed_and_saved_in_album_folder(self)</div><div class="ttdef"><b>Definition</b> <a href="test__gui_8py_source.html#l00080">test_gui.py:80</a></div></div>
+<div class="ttc" id="anamespacehelpers_html_a8786c7130330acb7d1e7e9602349c88a"><div class="ttname"><a href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a></div><div class="ttdeci">copy_sample(folder, kind=&quot;mp3&quot;, name=None)</div><div class="ttdef"><b>Definition</b> <a href="helpers_8py_source.html#l00034">helpers.py:34</a></div></div>
+<div class="ttc" id="anamespacehelpers_html_ac5655011831757abda8b83d21e49ce71"><div class="ttname"><a href="namespacehelpers.html#ac5655011831757abda8b83d21e49ce71">helpers.write_text</a></div><div class="ttdeci">write_text(path, text=&quot;ceci n'est pas de la musique&quot;)</div><div class="ttdef"><b>Definition</b> <a href="helpers_8py_source.html#l00043">helpers.py:43</a></div></div>
+<div class="ttc" id="anamespacehelpers_html_aed54e65fd90dc3398645d3f6172b7e91"><div class="ttname"><a href="namespacehelpers.html#aed54e65fd90dc3398645d3f6172b7e91">helpers.embed_cover</a></div><div class="ttdeci">embed_cover(path, data, picture_type=3)</div><div class="ttdef"><b>Definition</b> <a href="helpers_8py_source.html#l00051">helpers.py:51</a></div></div>
+<div class="ttc" id="anamespacelibrary_1_1cover_html"><div class="ttname"><a href="namespacelibrary_1_1cover.html">library.cover</a></div><div class="ttdef"><b>Definition</b> <a href="cover_8py_source.html#l00001">cover.py:1</a></div></div>
+<div class="ttc" id="anamespacetest__gui_html_aea5028873013f6d9a54762323a199eaa"><div class="ttname"><a href="namespacetest__gui.html#aea5028873013f6d9a54762323a199eaa">test_gui.open_root</a></div><div class="ttdeci">open_root()</div><div class="ttdef"><b>Definition</b> <a href="test__gui_8py_source.html#l00020">test_gui.py:20</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_3ea08e3f1714c50f419f1b9049ef374a.html">tests-auto</a></li><li class="navelem"><a class="el" href="test__gui_8py.html">test_gui.py</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>

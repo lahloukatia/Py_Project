@@ -1,0 +1,9 @@
+<map id="test_gui.GuiTests.test_track_without_cover_has_no_cover_and_nothing_is_saved" name="test_gui.GuiTests.test_track_without_cover_has_no_cover_and_nothing_is_saved">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,16,244,71"/>
+<area shape="rect" id="Node000002" href="$classtest__gui_1_1GuiTests.html#a8cdfd9a08432a247af9b9b43d01da168" title=" " alt="" coords="292,23,429,63"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="244,41,278,41,278,46,244,46"/>
+<area shape="rect" id="Node000003" href="$namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a" title=" " alt="" coords="479,5,639,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="429,32,465,27,466,33,430,37"/>
+<area shape="rect" id="Node000004" href="$namespacehelpers.html#aed54e65fd90dc3398645d3f6172b7e91" title=" " alt="" coords="477,55,640,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="430,49,464,53,464,58,429,54"/>
+</map>

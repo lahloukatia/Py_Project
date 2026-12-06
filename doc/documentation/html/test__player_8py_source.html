@@ -1,0 +1,373 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Bibliothèque musicale MP3 / FLAC:  Fichier source de src/tests-auto/test_player.py</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Bibliothèque musicale MP3 / FLAC
+   </div>
+   <div id="projectbrief">Métadonnées, playlists XSPF, lecture, tags et albums (CLI + GUI) - L3 I Python 2026-2027</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Recherche');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function() { init_codefold(0); });
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('test__player_8py_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">test_player.py</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="test__player_8py.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespacetest__player.html">    1</a></span><span class="stringliteral">&quot;&quot;&quot;Tests de library/player.py : lecture audio et touches du clavier (q, espace, n).</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="stringliteral"></span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="stringliteral">Le son réel est testé avec le pilote audio « dummy » de SDL (aucune carte son nécessaire).</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="stringliteral">Les touches sont testées avec un faux lecteur et un faux clavier.</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="stringliteral">&quot;&quot;&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">import</span> io</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">import</span> os</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> sys</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">import</span> tempfile</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">import</span> unittest</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">from</span> unittest <span class="keyword">import</span> mock</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>os.environ.setdefault(<span class="stringliteral">&quot;SDL_AUDIODRIVER&quot;</span>, <span class="stringliteral">&quot;dummy&quot;</span>)</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>os.environ.setdefault(<span class="stringliteral">&quot;PYGAME_HIDE_SUPPORT_PROMPT&quot;</span>, <span class="stringliteral">&quot;1&quot;</span>)</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">import</span> helpers</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">from</span> library <span class="keyword">import</span> player</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">from</span> <a class="code hl_namespace" href="namespacelibrary_1_1metadata.html">library.metadata</a> <span class="keyword">import</span> MetadataError</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">from</span> <a class="code hl_namespace" href="namespacelibrary_1_1playlist.html">library.playlist</a> <span class="keyword">import</span> save_playlist</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">from</span> <a class="code hl_namespace" href="namespacelibrary_1_1metadata.html">library.metadata</a> <span class="keyword">import</span> extract_metadata</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keywordflow">try</span>:</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keyword">import</span> pygame  <span class="comment"># noqa: F401</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="namespacetest__player.html#a00f3c6338c6fb654a8583041cb9186ab">   24</a></span>    HAS_PYGAME = <span class="keyword">True</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keywordflow">except</span> ImportError:</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    HAS_PYGAME = <span class="keyword">False</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="foldopen" id="foldopen00029" data-start="" data-end="">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classtest__player_1_1FakePlayer.html">   29</a></span><span class="keyword">class </span><a class="code hl_class" href="classtest__player_1_1FakePlayer.html">FakePlayer</a>:</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="stringliteral">&quot;&quot;&quot;Faux lecteur : « joue » pendant `loops` tours de boucle, puis s&#39;arrête.&quot;&quot;&quot;</span></div>
+<div class="foldopen" id="foldopen00031" data-start="" data-end="">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classtest__player_1_1FakePlayer.html#a44289894850a0ca41c9c794d44ab6584">   31</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1FakePlayer.html#a44289894850a0ca41c9c794d44ab6584">__init__</a>(self, loops=1000):</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classtest__player_1_1FakePlayer.html#a602f8c0e42a1beb6262b86ca39a6a5e7">   32</a></span>        self.<a class="code hl_variable" href="classtest__player_1_1FakePlayer.html#a602f8c0e42a1beb6262b86ca39a6a5e7">loops</a> = loops</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classtest__player_1_1FakePlayer.html#a3fef1a6d53250483b328338d11b0d6f4">   33</a></span>        self.<a class="code hl_variable" href="classtest__player_1_1FakePlayer.html#a3fef1a6d53250483b328338d11b0d6f4">paused</a> = <span class="keyword">False</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classtest__player_1_1FakePlayer.html#afb8948e2c6ad34b7c7ba5266f01a6ab8">   34</a></span>        self.<a class="code hl_variable" href="classtest__player_1_1FakePlayer.html#afb8948e2c6ad34b7c7ba5266f01a6ab8">toggles</a> = 0</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+</div>
+<div class="foldopen" id="foldopen00036" data-start="" data-end="">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classtest__player_1_1FakePlayer.html#ab2a19552e4520bab23ec832981ff11e4">   36</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1FakePlayer.html#ab2a19552e4520bab23ec832981ff11e4">is_playing</a>(self):</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        self.<a class="code hl_variable" href="classtest__player_1_1FakePlayer.html#a602f8c0e42a1beb6262b86ca39a6a5e7">loops</a> -= 1</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="keywordflow">return</span> self.<a class="code hl_variable" href="classtest__player_1_1FakePlayer.html#a602f8c0e42a1beb6262b86ca39a6a5e7">loops</a> &gt; 0</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+</div>
+<div class="foldopen" id="foldopen00040" data-start="" data-end="">
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="classtest__player_1_1FakePlayer.html#a85c784d6a40a8ca7616f511931c8788a">   40</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1FakePlayer.html#a85c784d6a40a8ca7616f511931c8788a">toggle_pause</a>(self):</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        self.<a class="code hl_variable" href="classtest__player_1_1FakePlayer.html#afb8948e2c6ad34b7c7ba5266f01a6ab8">toggles</a> += 1</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        self.<a class="code hl_variable" href="classtest__player_1_1FakePlayer.html#a3fef1a6d53250483b328338d11b0d6f4">paused</a> = <span class="keywordflow">not</span> self.<a class="code hl_variable" href="classtest__player_1_1FakePlayer.html#a3fef1a6d53250483b328338d11b0d6f4">paused</a></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="keywordflow">return</span> self.<a class="code hl_variable" href="classtest__player_1_1FakePlayer.html#a3fef1a6d53250483b328338d11b0d6f4">paused</a></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+</div>
+</div>
+<div class="foldopen" id="foldopen00046" data-start="" data-end="">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classtest__player_1_1FakeKeys.html">   46</a></span><span class="keyword">class </span><a class="code hl_class" href="classtest__player_1_1FakeKeys.html">FakeKeys</a>:</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="stringliteral">&quot;&quot;&quot;Faux clavier : renvoie les touches une par une, puis None.&quot;&quot;&quot;</span></div>
+<div class="foldopen" id="foldopen00048" data-start="" data-end="">
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="classtest__player_1_1FakeKeys.html#a785ce03a37884ec2dc878eaba578bdde">   48</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1FakeKeys.html#a785ce03a37884ec2dc878eaba578bdde">__init__</a>(self, *keys):</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classtest__player_1_1FakeKeys.html#af737c2c5f19456d6af76beb284bfdea1">   49</a></span>        self.<a class="code hl_variable" href="classtest__player_1_1FakeKeys.html#af737c2c5f19456d6af76beb284bfdea1">keys</a> = list(keys)</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+</div>
+<div class="foldopen" id="foldopen00051" data-start="" data-end="">
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classtest__player_1_1FakeKeys.html#ac0537d64845f0d6ecfd2adef71fcbbcc">   51</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1FakeKeys.html#ac0537d64845f0d6ecfd2adef71fcbbcc">get_key</a>(self):</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        <span class="keywordflow">return</span> self.<a class="code hl_variable" href="classtest__player_1_1FakeKeys.html#af737c2c5f19456d6af76beb284bfdea1">keys</a>.pop(0) <span class="keywordflow">if</span> self.<a class="code hl_variable" href="classtest__player_1_1FakeKeys.html#af737c2c5f19456d6af76beb284bfdea1">keys</a> <span class="keywordflow">else</span> <span class="keywordtype">None</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+</div>
+</div>
+<div class="foldopen" id="foldopen00055" data-start="" data-end="">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classtest__player_1_1KeysTests.html">   55</a></span><span class="keyword">class </span><a class="code hl_class" href="classtest__player_1_1KeysTests.html">KeysTests</a>(unittest.TestCase):</div>
+<div class="foldopen" id="foldopen00056" data-start="" data-end="">
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="classtest__player_1_1KeysTests.html#a89ef43859009ae6e28c221f721201557">   56</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1KeysTests.html#a89ef43859009ae6e28c221f721201557">setUp</a>(self):</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>        patcher = mock.patch(<span class="stringliteral">&quot;library.player.time.sleep&quot;</span>)</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        patcher.start()</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        self.addCleanup(patcher.stop)</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+</div>
+<div class="foldopen" id="foldopen00061" data-start="" data-end="">
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classtest__player_1_1KeysTests.html#af98db87e753def03b7f23e7b45f1b45d">   61</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1KeysTests.html#af98db87e753def03b7f23e7b45f1b45d">test_q_quits</a>(self):</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        self.assertEqual(player._wait_end(<a class="code hl_class" href="classtest__player_1_1FakePlayer.html">FakePlayer</a>(), <a class="code hl_class" href="classtest__player_1_1FakeKeys.html">FakeKeys</a>(<span class="keywordtype">None</span>, <span class="stringliteral">&quot;q&quot;</span>)), player.QUIT)</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
+</div>
+<div class="foldopen" id="foldopen00064" data-start="" data-end="">
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classtest__player_1_1KeysTests.html#ae078187f2dbb96460a7692e8b0e4ec79">   64</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1KeysTests.html#ae078187f2dbb96460a7692e8b0e4ec79">test_escape_quits</a>(self):</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        self.assertEqual(player._wait_end(<a class="code hl_class" href="classtest__player_1_1FakePlayer.html">FakePlayer</a>(), <a class="code hl_class" href="classtest__player_1_1FakeKeys.html">FakeKeys</a>(<span class="stringliteral">&quot;\x1b&quot;</span>)), player.QUIT)</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+</div>
+<div class="foldopen" id="foldopen00067" data-start="" data-end="">
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="classtest__player_1_1KeysTests.html#a99c4f97b413021deeec5e72390dadd91">   67</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1KeysTests.html#a99c4f97b413021deeec5e72390dadd91">test_n_goes_to_next</a>(self):</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        self.assertEqual(player._wait_end(<a class="code hl_class" href="classtest__player_1_1FakePlayer.html">FakePlayer</a>(), <a class="code hl_class" href="classtest__player_1_1FakeKeys.html">FakeKeys</a>(<span class="stringliteral">&quot;n&quot;</span>)), player.NEXT)</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
+</div>
+<div class="foldopen" id="foldopen00070" data-start="" data-end="">
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classtest__player_1_1KeysTests.html#a4f7673e87961434a09c02f15265ca0e4">   70</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1KeysTests.html#a4f7673e87961434a09c02f15265ca0e4">test_space_toggles_pause_and_announces</a>(self):</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        fake, messages = <a class="code hl_class" href="classtest__player_1_1FakePlayer.html">FakePlayer</a>(loops=5), []</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        result = player._wait_end(fake, <a class="code hl_class" href="classtest__player_1_1FakeKeys.html">FakeKeys</a>(<span class="stringliteral">&quot; &quot;</span>, <span class="stringliteral">&quot; &quot;</span>), messages.append)</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        self.assertEqual(result, player.END)</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        self.assertEqual(fake.toggles, 2)</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        self.assertIn(<span class="stringliteral">&quot;pause&quot;</span>, messages[0])</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        self.assertIn(<span class="stringliteral">&quot;reprise&quot;</span>, messages[1])</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+</div>
+<div class="foldopen" id="foldopen00078" data-start="" data-end="">
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classtest__player_1_1KeysTests.html#a4aa730abbf4c6fc8c4befd00a347c00b">   78</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1KeysTests.html#a4aa730abbf4c6fc8c4befd00a347c00b">test_end_of_track_without_key</a>(self):</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        self.assertEqual(player._wait_end(<a class="code hl_class" href="classtest__player_1_1FakePlayer.html">FakePlayer</a>(loops=3), <a class="code hl_class" href="classtest__player_1_1FakeKeys.html">FakeKeys</a>()), player.END)</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>        self.assertEqual(player._wait_end(<a class="code hl_class" href="classtest__player_1_1FakePlayer.html">FakePlayer</a>(loops=3), <span class="keywordtype">None</span>), player.END)</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
+</div>
+<div class="foldopen" id="foldopen00082" data-start="" data-end="">
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classtest__player_1_1KeysTests.html#a92b20df9e368c31cc614ffcb34b79225">   82</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1KeysTests.html#a92b20df9e368c31cc614ffcb34b79225">test_unknown_keys_are_ignored</a>(self):</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        self.assertEqual(player._wait_end(<a class="code hl_class" href="classtest__player_1_1FakePlayer.html">FakePlayer</a>(loops=4), <a class="code hl_class" href="classtest__player_1_1FakeKeys.html">FakeKeys</a>(<span class="stringliteral">&quot;x&quot;</span>, <span class="stringliteral">&quot;z&quot;</span>, <span class="stringliteral">&quot;1&quot;</span>)), player.END)</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span> </div>
+</div>
+<div class="foldopen" id="foldopen00085" data-start="" data-end="">
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno"><a class="line" href="classtest__player_1_1KeysTests.html#aa118abdf2e2769691a89bfcca778b33e">   85</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1KeysTests.html#aa118abdf2e2769691a89bfcca778b33e">test_console_keys_do_nothing_without_terminal</a>(self):</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keyword">with</span> mock.patch.object(sys, <span class="stringliteral">&quot;stdin&quot;</span>, io.StringIO(<span class="stringliteral">&quot;&quot;</span>)):       <span class="comment"># pas un terminal (redirection, tests...)</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            <span class="keyword">with</span> player.ConsoleKeys() <span class="keyword">as</span> keys:</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>                self.assertFalse(keys.enabled)</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>                self.assertIsNone(keys.get_key())</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+</div>
+</div>
+<div class="foldopen" id="foldopen00092" data-start="" data-end="">
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno"><a class="line" href="classtest__player_1_1PlayFunctionsTests.html">   92</a></span><span class="keyword">class </span><a class="code hl_class" href="classtest__player_1_1PlayFunctionsTests.html">PlayFunctionsTests</a>(unittest.TestCase):</div>
+<div class="foldopen" id="foldopen00093" data-start="" data-end="">
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="classtest__player_1_1PlayFunctionsTests.html#a92382b5ed62819c58f7c09e5b1f0cc77">   93</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1PlayFunctionsTests.html#a92382b5ed62819c58f7c09e5b1f0cc77">setUp</a>(self):</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="classtest__player_1_1PlayFunctionsTests.html#afcc9aeb834420a8839e4eac7461c006d">   94</a></span>        self.<a class="code hl_variable" href="classtest__player_1_1PlayFunctionsTests.html#afcc9aeb834420a8839e4eac7461c006d">tmp</a> = tempfile.TemporaryDirectory()</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        self.addCleanup(self.<a class="code hl_variable" href="classtest__player_1_1PlayFunctionsTests.html#afcc9aeb834420a8839e4eac7461c006d">tmp</a>.cleanup)</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
+</div>
+<div class="foldopen" id="foldopen00097" data-start="" data-end="">
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="classtest__player_1_1PlayFunctionsTests.html#af615a620594fece26e50d6010422ebc3">   97</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1PlayFunctionsTests.html#af615a620594fece26e50d6010422ebc3">test_play_file_missing_file</a>(self):</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keyword">with</span> self.assertRaises(MetadataError):</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            player.play_file(os.path.join(self.<a class="code hl_variable" href="classtest__player_1_1PlayFunctionsTests.html#afcc9aeb834420a8839e4eac7461c006d">tmp</a>.name, <span class="stringliteral">&quot;absent.mp3&quot;</span>))</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
+</div>
+<div class="foldopen" id="foldopen00101" data-start="" data-end="">
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classtest__player_1_1PlayFunctionsTests.html#a448e8fba154d8e0b30c20b505e2743be">  101</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1PlayFunctionsTests.html#a448e8fba154d8e0b30c20b505e2743be">test_play_playlist_empty</a>(self):</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        empty = os.path.join(self.<a class="code hl_variable" href="classtest__player_1_1PlayFunctionsTests.html#afcc9aeb834420a8839e4eac7461c006d">tmp</a>.name, <span class="stringliteral">&quot;vide.xspf&quot;</span>)</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        save_playlist([], empty)</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <span class="keyword">with</span> self.assertRaises(player.PlayerError):</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>            player.play_playlist(empty)</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
+</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="preprocessor">@unittest.skipUnless(HAS_PYGAME, &quot;pygame n&#39;est pas installé&quot;)</span></div>
+<div class="foldopen" id="foldopen00108" data-start="" data-end="">
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="classtest__player_1_1PlayFunctionsTests.html#a2e8d64543c15ee0266fa5826bd3fd272">  108</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1PlayFunctionsTests.html#a2e8d64543c15ee0266fa5826bd3fd272">test_play_file_quit_key_stops_playback</a>(self):</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        path = <a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__player_1_1PlayFunctionsTests.html#afcc9aeb834420a8839e4eac7461c006d">tmp</a>.name, <span class="stringliteral">&quot;mp3&quot;</span>)</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        <span class="keyword">with</span> mock.patch(<span class="stringliteral">&quot;library.player.ConsoleKeys&quot;</span>) <span class="keyword">as</span> keys_class:</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>            keys_class.return_value.__enter__.return_value = <a class="code hl_class" href="classtest__player_1_1FakeKeys.html">FakeKeys</a>(<span class="stringliteral">&quot;q&quot;</span>)</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            finished = player.play_file(path, announce=<span class="keywordtype">None</span>)</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        self.assertFalse(finished)                                    <span class="comment"># l&#39;utilisateur a quitté</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>    <span class="preprocessor">@unittest.skipUnless(HAS_PYGAME, &quot;pygame n&#39;est pas installé&quot;)</span></div>
+<div class="foldopen" id="foldopen00116" data-start="" data-end="">
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="classtest__player_1_1PlayFunctionsTests.html#a2df585429398820dc127ef2d95839340">  116</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1PlayFunctionsTests.html#a2df585429398820dc127ef2d95839340">test_play_playlist_next_then_quit</a>(self):</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>        mp3 = <a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__player_1_1PlayFunctionsTests.html#afcc9aeb834420a8839e4eac7461c006d">tmp</a>.name, <span class="stringliteral">&quot;mp3&quot;</span>)</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        flac = <a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__player_1_1PlayFunctionsTests.html#afcc9aeb834420a8839e4eac7461c006d">tmp</a>.name, <span class="stringliteral">&quot;flac&quot;</span>)</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        broken = <a class="code hl_function" href="namespacehelpers.html#ac5655011831757abda8b83d21e49ce71">helpers.write_text</a>(os.path.join(self.<a class="code hl_variable" href="classtest__player_1_1PlayFunctionsTests.html#afcc9aeb834420a8839e4eac7461c006d">tmp</a>.name, <span class="stringliteral">&quot;faux.mp3&quot;</span>))</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        playlist = os.path.join(self.<a class="code hl_variable" href="classtest__player_1_1PlayFunctionsTests.html#afcc9aeb834420a8839e4eac7461c006d">tmp</a>.name, <span class="stringliteral">&quot;liste.xspf&quot;</span>)</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>        <span class="keyword">from</span> <a class="code hl_namespace" href="namespacelibrary_1_1metadata.html">library.metadata</a> <span class="keyword">import</span> AudioMetadata</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        save_playlist([extract_metadata(mp3), AudioMetadata(path=broken), extract_metadata(flac)], playlist)</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        messages = []</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        <span class="keyword">with</span> mock.patch(<span class="stringliteral">&quot;library.player.ConsoleKeys&quot;</span>) <span class="keyword">as</span> keys_class:</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>            keys_class.return_value.__enter__.return_value = <a class="code hl_class" href="classtest__player_1_1FakeKeys.html">FakeKeys</a>(<span class="stringliteral">&quot;n&quot;</span>, <span class="stringliteral">&quot;q&quot;</span>)</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>            played = player.play_playlist(playlist, announce=messages.append)</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>        self.assertEqual(played, 2)                                   <span class="comment"># mp3 (passé avec n), faux.mp3 ignoré, flac (q)</span></div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>        self.assertTrue(any(<span class="stringliteral">&quot;Ignoré&quot;</span> <span class="keywordflow">in</span> m <span class="keywordflow">for</span> m <span class="keywordflow">in</span> messages))</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        self.assertTrue(any(<span class="stringliteral">&quot;arrêtée&quot;</span> <span class="keywordflow">in</span> m <span class="keywordflow">for</span> m <span class="keywordflow">in</span> messages))</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span><span class="preprocessor">@unittest.skipUnless(HAS_PYGAME, &quot;pygame n&#39;est pas installé&quot;)</span></div>
+</div>
+</div>
+<div class="foldopen" id="foldopen00133" data-start="" data-end="">
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno"><a class="line" href="classtest__player_1_1AudioPlayerTests.html">  133</a></span><span class="keyword">class </span><a class="code hl_class" href="classtest__player_1_1AudioPlayerTests.html">AudioPlayerTests</a>(unittest.TestCase):</div>
+<div class="foldopen" id="foldopen00134" data-start="" data-end="">
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="classtest__player_1_1AudioPlayerTests.html#a2ad90f26652c7397201ceaa220a6511d">  134</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1AudioPlayerTests.html#a2ad90f26652c7397201ceaa220a6511d">setUp</a>(self):</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">  135</a></span>        self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a> = player.AudioPlayer()</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>        self.addCleanup(self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>.close)</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno"><a class="line" href="classtest__player_1_1AudioPlayerTests.html#a014685981f229dac43539e1a939361b7">  137</a></span>        self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a014685981f229dac43539e1a939361b7">tmp</a> = tempfile.TemporaryDirectory()</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>        self.addCleanup(self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a014685981f229dac43539e1a939361b7">tmp</a>.cleanup)</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> </div>
+</div>
+<div class="foldopen" id="foldopen00140" data-start="" data-end="">
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="classtest__player_1_1AudioPlayerTests.html#af73e30f6fb67d652381b50eaf1b677db">  140</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1AudioPlayerTests.html#af73e30f6fb67d652381b50eaf1b677db">test_play_pause_resume_stop</a>(self):</div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>        self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>.play(<a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a014685981f229dac43539e1a939361b7">tmp</a>.name, <span class="stringliteral">&quot;mp3&quot;</span>))</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>        self.assertTrue(self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>.is_playing())</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>        self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>.pause()</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>        self.assertTrue(self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>.is_playing())                     <span class="comment"># en pause = toujours « en cours »</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        self.assertTrue(self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>._paused)</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>        self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>.resume()</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>        self.assertFalse(self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>._paused)</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>        self.assertTrue(self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>.toggle_pause())</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>        self.assertFalse(self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>.toggle_pause())</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>        self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>.stop()</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>        self.assertFalse(self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>.is_playing())</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+</div>
+<div class="foldopen" id="foldopen00153" data-start="" data-end="">
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="classtest__player_1_1AudioPlayerTests.html#a387645549ddefc612449051690cc7bf0">  153</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1AudioPlayerTests.html#a387645549ddefc612449051690cc7bf0">test_play_flac</a>(self):</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>        self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>.play(<a class="code hl_function" href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a>(self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a014685981f229dac43539e1a939361b7">tmp</a>.name, <span class="stringliteral">&quot;flac&quot;</span>))</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>        self.assertTrue(self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>.is_playing())</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
+</div>
+<div class="foldopen" id="foldopen00157" data-start="" data-end="">
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="classtest__player_1_1AudioPlayerTests.html#acfc5e2de1f526606411b024568303e22">  157</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1AudioPlayerTests.html#acfc5e2de1f526606411b024568303e22">test_missing_file</a>(self):</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>        <span class="keyword">with</span> self.assertRaises(player.PlayerError):</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>            self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>.play(os.path.join(self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a014685981f229dac43539e1a939361b7">tmp</a>.name, <span class="stringliteral">&quot;absent.mp3&quot;</span>))</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+</div>
+<div class="foldopen" id="foldopen00161" data-start="" data-end="">
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno"><a class="line" href="classtest__player_1_1AudioPlayerTests.html#a8e53e44d51c1814cbb2d7079fee3f458">  161</a></span>    <span class="keyword">def </span><a class="code hl_function" href="classtest__player_1_1AudioPlayerTests.html#a8e53e44d51c1814cbb2d7079fee3f458">test_unreadable_file</a>(self):</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>        <span class="keyword">with</span> self.assertRaises(player.PlayerError):</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>            self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">player</a>.play(<a class="code hl_function" href="namespacehelpers.html#ac5655011831757abda8b83d21e49ce71">helpers.write_text</a>(os.path.join(self.<a class="code hl_variable" href="classtest__player_1_1AudioPlayerTests.html#a014685981f229dac43539e1a939361b7">tmp</a>.name, <span class="stringliteral">&quot;faux.mp3&quot;</span>)))</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span> </div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span> </div>
+</div>
+</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span><span class="keywordflow">if</span> __name__ == <span class="stringliteral">&quot;__main__&quot;</span>:</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    unittest.main()</div>
+<div class="ttc" id="aclasstest__player_1_1AudioPlayerTests_html"><div class="ttname"><a href="classtest__player_1_1AudioPlayerTests.html">test_player.AudioPlayerTests</a></div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00133">test_player.py:133</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1AudioPlayerTests_html_a014685981f229dac43539e1a939361b7"><div class="ttname"><a href="classtest__player_1_1AudioPlayerTests.html#a014685981f229dac43539e1a939361b7">test_player.AudioPlayerTests.tmp</a></div><div class="ttdeci">tmp</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00137">test_player.py:137</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1AudioPlayerTests_html_a2ad90f26652c7397201ceaa220a6511d"><div class="ttname"><a href="classtest__player_1_1AudioPlayerTests.html#a2ad90f26652c7397201ceaa220a6511d">test_player.AudioPlayerTests.setUp</a></div><div class="ttdeci">setUp(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00134">test_player.py:134</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1AudioPlayerTests_html_a387645549ddefc612449051690cc7bf0"><div class="ttname"><a href="classtest__player_1_1AudioPlayerTests.html#a387645549ddefc612449051690cc7bf0">test_player.AudioPlayerTests.test_play_flac</a></div><div class="ttdeci">test_play_flac(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00153">test_player.py:153</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1AudioPlayerTests_html_a85c6a64bdc9b35d809e52a43cda25fb9"><div class="ttname"><a href="classtest__player_1_1AudioPlayerTests.html#a85c6a64bdc9b35d809e52a43cda25fb9">test_player.AudioPlayerTests.player</a></div><div class="ttdeci">player</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00135">test_player.py:135</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1AudioPlayerTests_html_a8e53e44d51c1814cbb2d7079fee3f458"><div class="ttname"><a href="classtest__player_1_1AudioPlayerTests.html#a8e53e44d51c1814cbb2d7079fee3f458">test_player.AudioPlayerTests.test_unreadable_file</a></div><div class="ttdeci">test_unreadable_file(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00161">test_player.py:161</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1AudioPlayerTests_html_acfc5e2de1f526606411b024568303e22"><div class="ttname"><a href="classtest__player_1_1AudioPlayerTests.html#acfc5e2de1f526606411b024568303e22">test_player.AudioPlayerTests.test_missing_file</a></div><div class="ttdeci">test_missing_file(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00157">test_player.py:157</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1AudioPlayerTests_html_af73e30f6fb67d652381b50eaf1b677db"><div class="ttname"><a href="classtest__player_1_1AudioPlayerTests.html#af73e30f6fb67d652381b50eaf1b677db">test_player.AudioPlayerTests.test_play_pause_resume_stop</a></div><div class="ttdeci">test_play_pause_resume_stop(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00140">test_player.py:140</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1FakeKeys_html"><div class="ttname"><a href="classtest__player_1_1FakeKeys.html">test_player.FakeKeys</a></div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00046">test_player.py:46</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1FakeKeys_html_a785ce03a37884ec2dc878eaba578bdde"><div class="ttname"><a href="classtest__player_1_1FakeKeys.html#a785ce03a37884ec2dc878eaba578bdde">test_player.FakeKeys.__init__</a></div><div class="ttdeci">__init__(self, *keys)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00048">test_player.py:48</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1FakeKeys_html_ac0537d64845f0d6ecfd2adef71fcbbcc"><div class="ttname"><a href="classtest__player_1_1FakeKeys.html#ac0537d64845f0d6ecfd2adef71fcbbcc">test_player.FakeKeys.get_key</a></div><div class="ttdeci">get_key(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00051">test_player.py:51</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1FakeKeys_html_af737c2c5f19456d6af76beb284bfdea1"><div class="ttname"><a href="classtest__player_1_1FakeKeys.html#af737c2c5f19456d6af76beb284bfdea1">test_player.FakeKeys.keys</a></div><div class="ttdeci">keys</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00049">test_player.py:49</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1FakePlayer_html"><div class="ttname"><a href="classtest__player_1_1FakePlayer.html">test_player.FakePlayer</a></div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00029">test_player.py:29</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1FakePlayer_html_a3fef1a6d53250483b328338d11b0d6f4"><div class="ttname"><a href="classtest__player_1_1FakePlayer.html#a3fef1a6d53250483b328338d11b0d6f4">test_player.FakePlayer.paused</a></div><div class="ttdeci">paused</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00033">test_player.py:33</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1FakePlayer_html_a44289894850a0ca41c9c794d44ab6584"><div class="ttname"><a href="classtest__player_1_1FakePlayer.html#a44289894850a0ca41c9c794d44ab6584">test_player.FakePlayer.__init__</a></div><div class="ttdeci">__init__(self, loops=1000)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00031">test_player.py:31</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1FakePlayer_html_a602f8c0e42a1beb6262b86ca39a6a5e7"><div class="ttname"><a href="classtest__player_1_1FakePlayer.html#a602f8c0e42a1beb6262b86ca39a6a5e7">test_player.FakePlayer.loops</a></div><div class="ttdeci">loops</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00032">test_player.py:32</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1FakePlayer_html_a85c784d6a40a8ca7616f511931c8788a"><div class="ttname"><a href="classtest__player_1_1FakePlayer.html#a85c784d6a40a8ca7616f511931c8788a">test_player.FakePlayer.toggle_pause</a></div><div class="ttdeci">toggle_pause(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00040">test_player.py:40</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1FakePlayer_html_ab2a19552e4520bab23ec832981ff11e4"><div class="ttname"><a href="classtest__player_1_1FakePlayer.html#ab2a19552e4520bab23ec832981ff11e4">test_player.FakePlayer.is_playing</a></div><div class="ttdeci">is_playing(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00036">test_player.py:36</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1FakePlayer_html_afb8948e2c6ad34b7c7ba5266f01a6ab8"><div class="ttname"><a href="classtest__player_1_1FakePlayer.html#afb8948e2c6ad34b7c7ba5266f01a6ab8">test_player.FakePlayer.toggles</a></div><div class="ttdeci">toggles</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00034">test_player.py:34</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1KeysTests_html"><div class="ttname"><a href="classtest__player_1_1KeysTests.html">test_player.KeysTests</a></div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00055">test_player.py:55</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1KeysTests_html_a4aa730abbf4c6fc8c4befd00a347c00b"><div class="ttname"><a href="classtest__player_1_1KeysTests.html#a4aa730abbf4c6fc8c4befd00a347c00b">test_player.KeysTests.test_end_of_track_without_key</a></div><div class="ttdeci">test_end_of_track_without_key(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00078">test_player.py:78</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1KeysTests_html_a4f7673e87961434a09c02f15265ca0e4"><div class="ttname"><a href="classtest__player_1_1KeysTests.html#a4f7673e87961434a09c02f15265ca0e4">test_player.KeysTests.test_space_toggles_pause_and_announces</a></div><div class="ttdeci">test_space_toggles_pause_and_announces(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00070">test_player.py:70</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1KeysTests_html_a89ef43859009ae6e28c221f721201557"><div class="ttname"><a href="classtest__player_1_1KeysTests.html#a89ef43859009ae6e28c221f721201557">test_player.KeysTests.setUp</a></div><div class="ttdeci">setUp(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00056">test_player.py:56</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1KeysTests_html_a92b20df9e368c31cc614ffcb34b79225"><div class="ttname"><a href="classtest__player_1_1KeysTests.html#a92b20df9e368c31cc614ffcb34b79225">test_player.KeysTests.test_unknown_keys_are_ignored</a></div><div class="ttdeci">test_unknown_keys_are_ignored(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00082">test_player.py:82</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1KeysTests_html_a99c4f97b413021deeec5e72390dadd91"><div class="ttname"><a href="classtest__player_1_1KeysTests.html#a99c4f97b413021deeec5e72390dadd91">test_player.KeysTests.test_n_goes_to_next</a></div><div class="ttdeci">test_n_goes_to_next(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00067">test_player.py:67</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1KeysTests_html_aa118abdf2e2769691a89bfcca778b33e"><div class="ttname"><a href="classtest__player_1_1KeysTests.html#aa118abdf2e2769691a89bfcca778b33e">test_player.KeysTests.test_console_keys_do_nothing_without_terminal</a></div><div class="ttdeci">test_console_keys_do_nothing_without_terminal(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00085">test_player.py:85</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1KeysTests_html_ae078187f2dbb96460a7692e8b0e4ec79"><div class="ttname"><a href="classtest__player_1_1KeysTests.html#ae078187f2dbb96460a7692e8b0e4ec79">test_player.KeysTests.test_escape_quits</a></div><div class="ttdeci">test_escape_quits(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00064">test_player.py:64</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1KeysTests_html_af98db87e753def03b7f23e7b45f1b45d"><div class="ttname"><a href="classtest__player_1_1KeysTests.html#af98db87e753def03b7f23e7b45f1b45d">test_player.KeysTests.test_q_quits</a></div><div class="ttdeci">test_q_quits(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00061">test_player.py:61</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1PlayFunctionsTests_html"><div class="ttname"><a href="classtest__player_1_1PlayFunctionsTests.html">test_player.PlayFunctionsTests</a></div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00092">test_player.py:92</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1PlayFunctionsTests_html_a2df585429398820dc127ef2d95839340"><div class="ttname"><a href="classtest__player_1_1PlayFunctionsTests.html#a2df585429398820dc127ef2d95839340">test_player.PlayFunctionsTests.test_play_playlist_next_then_quit</a></div><div class="ttdeci">test_play_playlist_next_then_quit(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00116">test_player.py:116</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1PlayFunctionsTests_html_a2e8d64543c15ee0266fa5826bd3fd272"><div class="ttname"><a href="classtest__player_1_1PlayFunctionsTests.html#a2e8d64543c15ee0266fa5826bd3fd272">test_player.PlayFunctionsTests.test_play_file_quit_key_stops_playback</a></div><div class="ttdeci">test_play_file_quit_key_stops_playback(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00108">test_player.py:108</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1PlayFunctionsTests_html_a448e8fba154d8e0b30c20b505e2743be"><div class="ttname"><a href="classtest__player_1_1PlayFunctionsTests.html#a448e8fba154d8e0b30c20b505e2743be">test_player.PlayFunctionsTests.test_play_playlist_empty</a></div><div class="ttdeci">test_play_playlist_empty(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00101">test_player.py:101</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1PlayFunctionsTests_html_a92382b5ed62819c58f7c09e5b1f0cc77"><div class="ttname"><a href="classtest__player_1_1PlayFunctionsTests.html#a92382b5ed62819c58f7c09e5b1f0cc77">test_player.PlayFunctionsTests.setUp</a></div><div class="ttdeci">setUp(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00093">test_player.py:93</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1PlayFunctionsTests_html_af615a620594fece26e50d6010422ebc3"><div class="ttname"><a href="classtest__player_1_1PlayFunctionsTests.html#af615a620594fece26e50d6010422ebc3">test_player.PlayFunctionsTests.test_play_file_missing_file</a></div><div class="ttdeci">test_play_file_missing_file(self)</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00097">test_player.py:97</a></div></div>
+<div class="ttc" id="aclasstest__player_1_1PlayFunctionsTests_html_afcc9aeb834420a8839e4eac7461c006d"><div class="ttname"><a href="classtest__player_1_1PlayFunctionsTests.html#afcc9aeb834420a8839e4eac7461c006d">test_player.PlayFunctionsTests.tmp</a></div><div class="ttdeci">tmp</div><div class="ttdef"><b>Definition</b> <a href="test__player_8py_source.html#l00094">test_player.py:94</a></div></div>
+<div class="ttc" id="anamespacehelpers_html_a8786c7130330acb7d1e7e9602349c88a"><div class="ttname"><a href="namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a">helpers.copy_sample</a></div><div class="ttdeci">copy_sample(folder, kind=&quot;mp3&quot;, name=None)</div><div class="ttdef"><b>Definition</b> <a href="helpers_8py_source.html#l00034">helpers.py:34</a></div></div>
+<div class="ttc" id="anamespacehelpers_html_ac5655011831757abda8b83d21e49ce71"><div class="ttname"><a href="namespacehelpers.html#ac5655011831757abda8b83d21e49ce71">helpers.write_text</a></div><div class="ttdeci">write_text(path, text=&quot;ceci n'est pas de la musique&quot;)</div><div class="ttdef"><b>Definition</b> <a href="helpers_8py_source.html#l00043">helpers.py:43</a></div></div>
+<div class="ttc" id="anamespacelibrary_1_1metadata_html"><div class="ttname"><a href="namespacelibrary_1_1metadata.html">library.metadata</a></div><div class="ttdef"><b>Definition</b> <a href="metadata_8py_source.html#l00001">metadata.py:1</a></div></div>
+<div class="ttc" id="anamespacelibrary_1_1playlist_html"><div class="ttname"><a href="namespacelibrary_1_1playlist.html">library.playlist</a></div><div class="ttdef"><b>Definition</b> <a href="playlist_8py_source.html#l00001">playlist.py:1</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_3ea08e3f1714c50f419f1b9049ef374a.html">tests-auto</a></li><li class="navelem"><a class="el" href="test__player_8py.html">test_player.py</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>

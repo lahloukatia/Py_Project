@@ -1,0 +1,31 @@
+<map id="Graphe hiérarchique des classes" name="Graphe hiérarchique des classes">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,327,140,352"/>
+<area shape="rect" id="Node000001" href="$classtest__cli_1_1CliTests.html" title=" " alt="" coords="235,5,357,31"/>
+<area shape="poly" id="edge8_Node000000_Node000001" title=" " alt="" coords="73,312,82,255,100,182,115,143,134,105,157,70,186,40,209,26,234,19,235,24,211,31,190,44,162,74,139,108,120,145,106,183,87,256,79,313"/>
+<area shape="rect" id="Node000002" href="$classtest__cover_1_1DetectTests.html" title=" " alt="" coords="211,55,381,80"/>
+<area shape="poly" id="edge9_Node000000_Node000002" title=" " alt="" coords="76,312,87,264,108,204,140,142,161,114,186,89,210,76,213,80,190,93,165,117,144,145,112,206,92,266,81,313"/>
+<area shape="rect" id="Node000003" href="$classtest__cover_1_1DownloadTests.html" title=" " alt="" coords="201,104,391,129"/>
+<area shape="poly" id="edge10_Node000000_Node000003" title=" " alt="" coords="79,312,93,273,115,226,146,179,165,157,186,138,207,127,209,132,190,143,169,161,150,182,120,229,98,275,84,314"/>
+<area shape="rect" id="Node000004" href="$classtest__cover_1_1ExtractTests.html" title=" " alt="" coords="210,153,382,179"/>
+<area shape="poly" id="edge11_Node000000_Node000004" title=" " alt="" coords="84,313,123,249,152,216,187,188,210,176,212,181,189,192,156,220,128,253,88,316"/>
+<area shape="rect" id="Node000005" href="$classtest__cover_1_1SaveTests.html" title=" " alt="" coords="217,203,375,228"/>
+<area shape="poly" id="edge12_Node000000_Node000005" title=" " alt="" coords="92,315,133,274,159,254,187,237,216,226,218,231,189,242,162,258,136,278,95,318"/>
+<area shape="rect" id="Node000006" href="$classtest__explorer_1_1ExplorerTests.html" title=" " alt="" coords="197,252,395,277"/>
+<area shape="poly" id="edge13_Node000000_Node000006" title=" " alt="" coords="110,318,187,286,228,275,229,280,189,291,112,323"/>
+<area shape="rect" id="Node000007" href="$classtest__gui_1_1GuiTests.html" title=" " alt="" coords="229,301,363,327"/>
+<area shape="poly" id="edge14_Node000000_Node000007" title=" " alt="" coords="153,328,229,319,230,324,154,333"/>
+<area shape="rect" id="Node000008" href="$classtest__metadata_1_1MetadataTests.html" title=" " alt="" coords="188,351,404,376"/>
+<area shape="poly" id="edge15_Node000000_Node000008" title=" " alt="" coords="154,345,188,349,187,354,153,351"/>
+<area shape="rect" id="Node000009" href="$classtest__player_1_1AudioPlayerTests.html" title=" " alt="" coords="191,400,401,425"/>
+<area shape="poly" id="edge16_Node000000_Node000009" title=" " alt="" coords="114,355,189,385,234,397,233,402,187,390,112,360"/>
+<area shape="rect" id="Node000010" href="$classtest__player_1_1KeysTests.html" title=" " alt="" coords="215,449,377,475"/>
+<area shape="poly" id="edge17_Node000000_Node000010" title=" " alt="" coords="96,360,137,399,189,434,222,447,220,452,187,439,134,403,93,364"/>
+<area shape="rect" id="Node000011" href="$classtest__player_1_1PlayFunctionsTests.html" title=" " alt="" coords="202,499,390,539"/>
+<area shape="poly" id="edge18_Node000000_Node000011" title=" " alt="" coords="89,363,129,424,157,456,190,484,213,497,211,501,186,488,153,460,125,427,85,365"/>
+<area shape="rect" id="Node000012" href="$classtest__playlist_1_1PlaylistTests.html" title=" " alt="" coords="203,564,389,589"/>
+<area shape="poly" id="edge19_Node000000_Node000012" title=" " alt="" coords="83,365,96,406,118,456,149,507,168,530,190,549,211,562,209,566,186,553,164,533,144,510,113,459,91,408,78,366"/>
+<area shape="rect" id="Node000013" href="$classtest__tags_1_1TagsTests.html" title=" " alt="" coords="222,613,370,639"/>
+<area shape="poly" id="edge20_Node000000_Node000013" title=" " alt="" coords="80,365,91,415,111,478,143,544,164,573,190,599,205,609,223,616,221,621,203,613,186,603,160,577,138,546,106,480,85,416,75,366"/>
+<area shape="rect" id="Node000014" href="$classtest__webapi_1_1WebApiTests.html" title=" " alt="" coords="203,663,389,688"/>
+<area shape="poly" id="edge21_Node000000_Node000014" title=" " alt="" coords="78,366,86,425,104,501,118,541,137,581,161,617,190,648,209,660,206,665,186,652,157,620,132,583,113,543,99,503,81,425,73,366"/>
+</map>

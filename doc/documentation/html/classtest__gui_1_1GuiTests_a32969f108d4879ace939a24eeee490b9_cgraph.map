@@ -1,0 +1,11 @@
+<map id="test_gui.GuiTests.test_downloaded_cover_is_saved_only_if_user_accepts" name="test_gui.GuiTests.test_downloaded_cover_is_saved_only_if_user_accepts">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,30,220,85"/>
+<area shape="rect" id="Node000002" href="$classtest__gui_1_1GuiTests.html#a823551f0aad8c0963a7e92505bb8cb79" title=" " alt="" coords="268,5,417,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,40,254,35,255,40,221,45"/>
+<area shape="rect" id="Node000003" href="$classtest__gui_1_1GuiTests.html#a8cdfd9a08432a247af9b9b43d01da168" title=" " alt="" coords="274,69,411,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="221,70,261,75,260,81,220,75"/>
+<area shape="rect" id="Node000004" href="$namespacehelpers.html#a8786c7130330acb7d1e7e9602349c88a" title=" " alt="" coords="467,51,627,77"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="411,78,453,73,453,78,412,83"/>
+<area shape="rect" id="Node000005" href="$namespacehelpers.html#aed54e65fd90dc3398645d3f6172b7e91" title=" " alt="" coords="465,101,628,126"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="412,95,452,100,451,105,411,100"/>
+</map>

@@ -18,6 +18,7 @@ le CLI et la GUI sont deux façons d'utiliser les mêmes modules.
 | | `tags.py` | Modifie et enregistre les tags (mutagen, noms communs MP3/FLAC) |
 | | `webapi.py` | Infos d'album (MusicBrainz) et paroles (LRCLIB), sans clé d'API |
 | | `player.py` | Lecture audio (pygame) : `AudioPlayer` non bloquant, fonctions console avec touches |
+| | `cover.py` | Pochettes d'album : extraction de l'image intégrée, enregistrement dans le dossier, téléchargement |
 | `src/cli` | `cli.py` | Ligne de commande : `-f -d -o -e -s -a -t -p -h` |
 | `src/gui` | `gui.py` | Interface Tkinter (classe `MusicGUI`) |
 
