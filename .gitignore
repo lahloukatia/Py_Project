@@ -6,3 +6,7 @@ __pycache__/
 .venv/
 .idea/
 .vscode/
+
+# Fichiers audio de test (petits sons synthétiques) : à garder dans le dépôt
+!src/tests-auto/data/*.mp3
+!src/tests-auto/data/*.flac
