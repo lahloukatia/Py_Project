@@ -11,7 +11,14 @@ import threading
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
-import webbrowser
+import unicodedata
+from io import BytesIO
+from urllib.request import Request, urlopen
+
+try:
+    from PIL import Image, ImageTk
+except ImportError:
+    Image = ImageTk = None
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -19,15 +26,15 @@ from library import explorer
 from library.metadata import MetadataError, extract_metadata
 from library.playlist import load_playlist, save_playlist, tracks_from_paths
 from library.tags import TAG_LABELS, TagError, current_tags, write_tags
-from library.webapi import fetch_album_info
+from library.webapi import fetch_album_info, get_lyrics, USER_AGENT
 from library.player import AudioPlayer, PlayerError
 
-CREME = "#F5EBDD"
-BEIGE = "#E8D5BE"
-CARAMEL = "#C7A98B"
-MARRON = "#8B6248"
-CHOCOLAT = "#4E3528"
-BLANC = "#FFF9F1"
+CREME = "#FAF7F2"
+BEIGE = "#F2E5E3"
+CARAMEL = "#B52B38"
+MARRON = "#801C2A"
+CHOCOLAT = "#52151D"
+BLANC = "#FFFDFA"
 
 
 def friendly_error(error):
@@ -53,6 +60,11 @@ class MusicGUI:
         self.album_info = None
         self.cover_photo = None
         self.request_serial = 0
+        self.album_path = None
+        self.album_meta = None
+        self.album_track = None
+        self.full_album = False
+        self.selected_album_path = None
         self.status_var = tk.StringVar(value="Choisissez un dossier ou ouvrez une playlist XSPF.")
         self.now_var = tk.StringVar(value="Aucune lecture en cours")
         self._configure_style()
@@ -67,12 +79,15 @@ class MusicGUI:
         style.configure("TFrame", background=CREME)
         style.configure("TLabel", background=CREME, foreground=CHOCOLAT, font=("Arial", 10))
         style.configure("Title.TLabel", font=("Arial", 20, "bold"), background=CREME, foreground=CHOCOLAT)
-        style.configure("TButton", font=("Arial", 10, "bold"), padding=(10, 8), background=CARAMEL, foreground=CHOCOLAT)
-        style.map("TButton", background=[("active", BEIGE), ("disabled", BEIGE)])
+        style.configure("TButton", font=("Arial", 10, "bold"), padding=(10, 8), background=CARAMEL, foreground=BLANC)
+        style.map("TButton", background=[("active", BEIGE), ("disabled", BEIGE)], foreground=[("active", CHOCOLAT), ("disabled", CHOCOLAT)])
+        style.configure("Secondary.TButton", background=BEIGE, foreground=CHOCOLAT)
         style.configure("TNotebook", background=CREME)
         style.configure("TNotebook.Tab", background=BEIGE, foreground=CHOCOLAT, padding=(12, 8))
         style.map("TNotebook.Tab",
                   background=[("selected", CARAMEL)],
+                  foreground=[("selected", BLANC)],
+                  expand=[("selected", (0, 0, 0, 0))],
                   padding=[("selected", (12, 8))])
 
     def _build(self):
@@ -140,7 +155,18 @@ class MusicGUI:
         album_toolbar.pack(fill="x", pady=(8, 5), padx=8)
         self.album_btn = ttk.Button(album_toolbar, text="Rechercher l'album", command=self.search_album)
         self.album_btn.pack(side="left", padx=(0, 8))
-        ttk.Button(album_toolbar, text="Ouvrir la pochette", command=self.open_cover).pack(side="left")
+        self.toggle_btn = ttk.Button(album_toolbar, text="Afficher tout l’album", command=self.toggle_album, state="disabled", style="Secondary.TButton")
+        self.toggle_btn.pack(side="left")
+        summary = ttk.Frame(album_tab)
+        summary.pack(fill="x", padx=8, pady=8)
+        self.cover_label = tk.Label(summary, text="♪", bg=BEIGE, fg=MARRON, font=("Arial", 24), width=7, height=3)
+        self.cover_label.pack(side="left", padx=(0, 12))
+        details = ttk.Frame(summary)
+        details.pack(side="left", fill="both", expand=True)
+        self.album_heading = ttk.Label(details, text="Aucun morceau", font=("Arial", 15, "bold"), wraplength=300)
+        self.album_heading.pack(anchor="w")
+        self.album_details = ttk.Label(details, text="", wraplength=300, justify="left")
+        self.album_details.pack(anchor="w", pady=5)
         self.album_text = self._text_area(album_tab)
         self._set_text(self.album_text, "Sélectionnez un morceau, puis cliquez sur « Rechercher l'album ».\nLa recherche des paroles peut prendre du temps.")
 
@@ -183,9 +209,8 @@ class MusicGUI:
         self.stop()
         self.paths = list(paths)
         self.track_meta.clear()
-        self.album_info = None
-        self.cover_photo = None
-        self.request_serial += 1
+        self.selected_album_path = None
+        self._reset_album()
         self.listbox.delete(0, "end")
         for path in self.paths:
             self.listbox.insert("end", os.path.basename(path))
@@ -302,8 +327,17 @@ class MusicGUI:
             meta = self._metadata_for(path)
         except MetadataError as exc:
             self._set_text(self.meta_text, friendly_error(exc))
+            self.selected_album_path = None
+            self._reset_album()
             return
         self._set_text(self.meta_text, str(meta) + f"\nChemin complet : {meta.path}")
+        if path != self.selected_album_path:
+            self.selected_album_path = path
+            self._reset_album()
+            self.album_heading.configure(text=meta.title or Path(path).stem)
+            self.album_details.configure(text=f"{meta.artist}\nAlbum : {meta.album or 'Inconnu'}\nDurée : {meta.duration_str}")
+            if self.notebook.index(self.notebook.select()) == 1 and meta.album:
+                self.search_album()
 
     def _ensure_player(self):
         """Crée le lecteur audio à la première utilisation."""
@@ -314,18 +348,36 @@ class MusicGUI:
     def play_selected(self):
         """Joue le morceau sélectionné."""
         path = self.selected_path()
+        print("Morceau sélectionné :", path)
+
         if not path:
-            messagebox.showinfo("Lecture", "Sélectionnez d'abord un morceau.", parent=self.root)
+            messagebox.showinfo(
+                "Lecture",
+                "Sélectionnez d'abord un morceau.",
+                parent=self.root
+            )
             return
+
         try:
             extract_metadata(path)
             self._ensure_player().play(path)
+
+            print("Lecture lancée")
+            print("Lecteur actif :", self.player.is_playing())
+
         except (PlayerError, MetadataError, OSError) as exc:
-            messagebox.showerror("Lecture impossible", friendly_error(exc), parent=self.root)
+            print("Erreur de lecture :", exc)
+            messagebox.showerror(
+                "Lecture impossible",
+                friendly_error(exc),
+                parent=self.root
+            )
             return
+
         self.playing_index = self.selected_index()
         self.paused = False
         self.now_var.set(f"Lecture : {os.path.basename(path)}")
+        print("Index du morceau :", self.playing_index)
 
     def pause(self):
         """Met la lecture en pause."""
@@ -414,16 +466,33 @@ class MusicGUI:
                 messagebox.showerror("Écriture impossible", friendly_error(exc), parent=dialog)
                 return
             self.track_meta[path] = updated
+            self.selected_album_path = None
             self.show_selected()
             self.status_var.set(f"Tags enregistrés : {os.path.basename(path)}")
             dialog.destroy()
         ttk.Button(dialog, text="Enregistrer les modifications", command=save).pack(pady=14)
 
+    def _reset_album(self):
+        """Invalide les résultats précédents et réinitialise la vue."""
+        self.request_serial += 1
+        self.album_info = self.album_meta = self.album_track = None
+        self.full_album = False
+        self.cover_label.configure(image="", text="♪", font=("Arial", 24), width=7, height=3)
+        self.cover_photo = None
+        self.album_heading.configure(text="Aucun morceau")
+        self.album_details.configure(text="")
+        self.album_btn.configure(state="normal")
+        self.toggle_btn.configure(state="disabled", text="Afficher tout l’album")
+        self._set_text(self.album_text, "Cliquez sur « Rechercher l’album ».")
+
+    @staticmethod
+    def _normalize_title(title):
+        return "".join(c for c in unicodedata.normalize("NFKD", title.casefold()) if c.isalnum())
+
     def search_album(self):
-        """Lance en arrière-plan la recherche de l'album et des paroles via les API Web."""
+        """Récupère les pistes, la pochette et les paroles du seul morceau choisi."""
         path = self.selected_path()
         if not path:
-            messagebox.showinfo("Album", "Sélectionnez d'abord un morceau.", parent=self.root)
             return
         try:
             meta = self._metadata_for(path)
@@ -431,46 +500,85 @@ class MusicGUI:
             messagebox.showerror("Album", friendly_error(exc), parent=self.root)
             return
         if not meta.album:
-            messagebox.showwarning("Album inconnu", "Le morceau ne possède pas de tag album. Vous pouvez le renseigner avec « Modifier les tags ».", parent=self.root)
+            messagebox.showinfo("Album", "Le tag album est manquant.", parent=self.root)
             return
-        self.request_serial += 1
+        self._reset_album()
         serial = self.request_serial
+        self.album_heading.configure(text=meta.title or Path(path).stem)
+        self.album_details.configure(text=f"{meta.artist}\nAlbum : {meta.album}\nDurée : {meta.duration_str}")
         self.album_btn.configure(state="disabled")
-        self._set_text(self.album_text, f"Recherche de « {meta.album} »…\nTéléchargement des informations et des paroles, veuillez patienter.")
+        self._set_text(self.album_text, "Recherche de l’album et des paroles…")
 
         def worker():
-            """Tâche du thread de recherche : interroge les API Web puis renvoie le résultat à l'interface."""
             try:
-                info = fetch_album_info(meta.album_artist or meta.artist, meta.album, with_lyrics=True)
-                result = (info, None)
+                info = fetch_album_info(meta.album_artist or meta.artist, meta.album, with_lyrics=False)
+                title = meta.title or Path(path).stem
+                track = next((t for t in info.tracks if self._normalize_title(t.title) == self._normalize_title(title)), None)
+                lyrics = get_lyrics(meta.artist or info.artist, track.title if track else title)
+                if track:
+                    track.lyrics = lyrics
+                cover = None
+                if Image is not None and info.cover_url:
+                    try:
+                        request = Request(info.cover_url, headers={"User-Agent": USER_AGENT})
+                        with urlopen(request, timeout=10) as response:
+                            data = response.read(10_000_001)
+                        if len(data) <= 10_000_000:
+                            with Image.open(BytesIO(data)) as img:
+                                img.thumbnail((130, 130))
+                                cover = img.convert("RGB")
+                    except Exception:
+                        pass
+                result = (info, track, lyrics, cover, None)
             except Exception as exc:
-                result = (None, exc)
-            self.root.after(0, lambda: self._album_result(serial, *result))
-
+                result = (None, None, None, None, exc)
+            try:
+                self.root.after(0, lambda: self._album_result(serial, path, meta, *result))
+            except (RuntimeError, tk.TclError):
+                pass
         threading.Thread(target=worker, daemon=True).start()
 
-    def _album_result(self, serial, info, error):
-        """Affiche l'album trouvé et les paroles (ignoré si une recherche plus récente a été lancée)."""
-        if serial != self.request_serial:
+    def _album_result(self, serial, path, meta, info, track, lyrics, cover, error):
+        if serial != self.request_serial or path != self.selected_path():
             return
         self.album_btn.configure(state="normal")
         if error:
             self._set_text(self.album_text, f"Recherche impossible : {friendly_error(error)}")
             return
-        self.album_info = info
-        lines = [str(info), "", "PAROLES", "=" * 35]
-        for track in info.tracks:
-            lines.extend(["", f"{track.position}. {track.title}", "-" * 30,
-                          track.lyrics or "(Paroles introuvables)"])
-        self._set_text(self.album_text, "\n".join(lines))
+        self.album_info, self.album_meta, self.album_track = info, meta, track
+        self.album_lyrics = lyrics
+        if cover is not None:
+            self.cover_photo = ImageTk.PhotoImage(cover, master=self.root)
+            self.cover_label.configure(image=self.cover_photo, text="", width=130, height=130)
+        else:
+            self.cover_label.configure(text="Sans\npochette", font=("Arial", 10), width=15, height=7)
+        self.toggle_btn.configure(state="normal")
+        self._render_album()
         self.status_var.set(f"Album trouvé : {info.title} — {len(info.tracks)} piste(s)")
 
-    def open_cover(self):
-        """Ouvre l'URL de la pochette de l'album dans le navigateur."""
-        if not self.album_info or not self.album_info.cover_url:
-            messagebox.showinfo("Pochette", "Aucune pochette disponible. Recherchez d'abord un album.", parent=self.root)
-            return
-        webbrowser.open(self.album_info.cover_url)
+    def toggle_album(self):
+        if self.album_info is not None:
+            self.full_album = not self.full_album
+            self._render_album()
+
+    def _render_album(self):
+        info, meta = self.album_info, self.album_meta
+        if self.full_album:
+            self.toggle_btn.configure(text="Revenir au morceau")
+            self.album_heading.configure(text=info.title)
+            self.album_details.configure(text=f"{info.artist}\n{len(info.tracks)} morceaux • {info.date or 'Date inconnue'}")
+            lines = ["MORCEAUX DE L’ALBUM", ""]
+            for track in info.tracks:
+                minutes, seconds = divmod(int(round(track.duration or 0)), 60)
+                marker = "▶" if track is self.album_track else "  "
+                lines.append(f"{marker} {track.position}. {track.title}   [{minutes}:{seconds:02d}]\n")
+            self._set_text(self.album_text, "\n".join(lines))
+        else:
+            self.toggle_btn.configure(text="Afficher tout l’album")
+            title = meta.title or Path(meta.path).stem
+            self.album_heading.configure(text=title)
+            self.album_details.configure(text=f"{meta.artist or info.artist}\nAlbum : {info.title}\nDurée : {meta.duration_str}")
+            self._set_text(self.album_text, f"PAROLES DE {title}\n\n{self.album_lyrics or 'Paroles introuvables.'}")
 
     def close(self):
         """Arrête le lecteur et ferme la fenêtre."""
