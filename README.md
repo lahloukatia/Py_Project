@@ -39,7 +39,7 @@ une API Web. Elle s'utilise en **console (CLI)** et en **interface graphique (GU
 ## Installation
 
 Python 3.10 ou plus récent est conseillé. Tkinter est fourni avec Python (sous Ubuntu/Debian :
-`sudo apt install python3-tk`).
+`sudo apt install python3-tk python3-pil.imagetk`).
 
     pip install -r requirements.txt        # mutagen, pygame, Pillow
 
